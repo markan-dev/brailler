@@ -81,10 +81,14 @@ footer {
 	width: 2em;
 }
 
-.switch-mode-btn .status-bar {
+.status-bar {
 	user-select: none;
 	background-color: var(--status-bg-color);
 	width: 90%;
+}
+
+.switch-mode-btn:focus {
+	outline: 1px solid var(--mode-color);
 }
 
 .mode-display {
