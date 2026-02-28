@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Brailler</title>
+		<link rel="stylesheet" href="style.css">
+		<script defer src="main.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>Brailler</header>
+			<div class="input-container">
+				<textarea class="textarea input" id="input-textarea" cols="30" rows="15"></textarea>
+				<button id="switch-mode-btn" class="switch-mode-btn">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+						<path d="M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z"/>
+					</svg>
+				</button>
+				<textarea class="textarea output" id="output-textarea" readonly cols="30" rows="15"></textarea>
+			</div>
+			<div class="status-bar">
+				<div id="mode-display" class="mode-display">
+					NORMAL
+				</div>
+			</div>
+		</main>
+		<footer>
+			Author: <a class="footer-link" href="https://codeberg.org/markan">Marek Kandulski</a>
+		</footer>
+	</body>
+</html>

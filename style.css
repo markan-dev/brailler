@@ -1,0 +1,100 @@
+:root {
+	--bg-color: #282c34;
+	--border-color: #404653;
+	--font-color: #aab1be;
+	--mode-color: #61afef;
+	--status-bg-color: #30353e;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-flow: column;
+	font-family: monospace;
+	color: var(--font-color);
+	font-weight: 500;
+	background-color: var(--bg-color);
+}
+
+*,
+*::after,
+*::before {
+	box-sizing: border-box;
+}
+
+header {
+	font-size: xxx-large;
+	text-align: center;
+}
+
+main {
+	flex: 1 0 auto;
+	display: flex;
+	flex-flow: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1em;
+}
+
+footer {
+	display: flex;
+	gap: 1em;
+	font-size: small;
+	justify-content: center;
+}
+
+.input-container {
+	width: 90%;
+	display: flex;
+	align-items: center;
+	gap: 1em;
+}
+
+.textarea {
+	flex: 1 0 auto;
+	color: inherit;
+	font-size: x-large;
+	background-color: transparent;
+	resize: none;
+	border: 1px solid var(--border-color);
+	padding: 0.5em;
+	outline: none;
+}
+
+.textarea:focus-visible {
+	border-color: var(--mode-color);
+}
+
+.switch-mode-btn {
+	display: grid;
+	place-content: center;
+	width: 3em;
+	aspect-ratio: 1 / 1;
+	background-color: var(--mode-color);
+	color: inherit;
+	border: 1px solid var(--border-color);
+}
+
+.switch-mode-btn svg {
+	fill: var(--bg-color);
+	width: 2em;
+}
+
+.switch-mode-btn .status-bar {
+	user-select: none;
+	background-color: var(--status-bg-color);
+	width: 90%;
+}
+
+.mode-display {
+	padding: 0.1em 0.6em;
+	background-color: var(--mode-color);
+	font-size: x-large;
+	color: var(--bg-color);
+	width: fit-content;
+}
+
+.footer-link {
+	color: inherit;
+}
