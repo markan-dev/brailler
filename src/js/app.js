@@ -71,6 +71,7 @@ const handleInputChange = (app) => (e) => {
 
 	const [inputNodes, outputNodes] = createTokenNodes(inputTokens, outputTokens);
 	const carretOffset = getCarretOffset(app.input);
+	inputNodes.appendChild(document.createElement("br"));
 	setChildrenNodes(app.input, inputNodes);
 	setCarretOffset(app.input, carretOffset);
 	setChildrenNodes(app.output, outputNodes);
