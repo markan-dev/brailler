@@ -300,9 +300,9 @@ const switchMode = (app) => () => {
 		app.inputMode = InputMode.BRAILLE;
 	}
 
-	[app.output.innerHTML, app.input.innerHTML] = [
-		app.input.innerHTML,
-		app.output.innerHTML,
+	[app.output.children, app.input.children] = [
+		app.input.children,
+		app.output.children,
 	];
 
 	app.input.focus();
