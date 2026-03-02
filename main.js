@@ -1,10 +1,8 @@
 class Token {
 	type;
 	value;
-	id;
 
-	constructor(id, type, value) {
-		this.id = id;
+	constructor(type, value) {
 		this.type = type;
 		this.value = value;
 	}
@@ -22,21 +20,21 @@ const InputMode = Object.freeze({
 
 class NormalTranslator {
 	lex(input) {
-		return input;
+		return input.split("").map((word) => new Token(TokenType.WORD, word));
 	}
 
 	translate(tokens) {
-		return `TRANSLATED ${tokens}`;
+		return tokens;
 	}
 }
 
 class BrailleTranslator {
 	lex(input) {
-		return input;
+		return input.split("").map((word) => new Token(TokenType.WORD, word));
 	}
 
 	translate(tokens) {
-		return `TRANSLATED ${tokens}`;
+		return tokens;
 	}
 }
 
@@ -45,7 +43,14 @@ const TRANSLATORS = Object.freeze({
 	[InputMode.BRAILLE]: new BrailleTranslator(),
 });
 
+const TOKEN_CLASSES = {
+	[TokenType.NUMBER]: "number",
+	[TokenType.WORD]: "word",
+};
+
 const BRAILLE_ASCII_POSITION = 0x2800;
+const HOVERED_TOKEN_CLASS = "hovered";
+const INPUT_MODE_COLOR_PROP_NAME = "--mode-color";
 
 const CONFIG = {
 	modeColors: {
@@ -53,109 +58,310 @@ const CONFIG = {
 		[InputMode.BRAILLE]: "#97C278",
 	},
 	letters: {
-		" ": 0b000000,
-		a: 0b100000,
-		b: 0b110000,
-		c: 0b100100,
-		d: 0b100110,
-		e: 0b100010,
-		f: 0b110100,
-		g: 0b110110,
-		h: 0b110010,
-		i: 0b010100,
-		j: 0b010110,
-		k: 0b101000,
-		l: 0b111000,
-		m: 0b101100,
-		n: 0b101110,
-		o: 0b101010,
-		p: 0b111100,
-		q: 0b111110,
-		r: 0b111010,
-		s: 0b011100,
-		t: 0b011110,
-		u: 0b101001,
-		v: 0b111001,
-		w: 0b010111,
-		x: 0b101101,
-		y: 0b101111,
-		z: 0b101011,
-		ą: 0b100001,
-		ć: 0b100101,
-		ę: 0b100011,
-		ł: 0b110001,
-		ń: 0b100111,
-		ó: 0b001101,
-		ś: 0b010101,
-		ź: 0b011101,
-		ż: 0b111101,
+		" ": brailleChar(`
+			. .
+			. .
+			. .
+		`),
+		a: brailleChar(`
+			0 .
+			. .
+			. .
+		`),
+		b: brailleChar(`
+			0 .
+			0 .
+			. .
+		`),
+		c: brailleChar(`
+			0 0
+			. .
+			. .
+		`),
+		d: brailleChar(`
+			0 0
+			. 0
+			. .
+		`),
+		e: brailleChar(`
+			0 .
+			. 0
+			. .
+		`),
+		f: brailleChar(`
+			0 0
+			0 .
+			. .
+		`),
+		g: brailleChar(`
+			0 0
+			0 0
+			. .
+		`),
+		h: brailleChar(`
+			0 .
+			0 0
+			. .
+		`),
+		i: brailleChar(`
+			. 0
+			0 .
+			. .
+		`),
+		j: brailleChar(`
+			. 0
+			0 0
+			. .
+		`),
+		k: brailleChar(`
+			0 .
+			. .
+			0 .
+		`),
+		l: brailleChar(`
+			0 .
+			0 .
+			0 .
+		`),
+		m: brailleChar(`
+			0 0
+			. .
+			0 .
+		`),
+		n: brailleChar(`
+			0 0
+			. 0
+			0 .
+		`),
+		o: brailleChar(`
+			0 .
+			. 0
+			0 .
+		`),
+		p: brailleChar(`
+			0 0
+			0 .
+			0 .
+		`),
+		q: brailleChar(`
+			0 0
+			0 0
+			0 .
+		`),
+		r: brailleChar(`
+			0 .
+			0 0
+			0 .
+		`),
+		s: brailleChar(`
+			. 0
+			0 .
+			0 .
+		`),
+		t: brailleChar(`
+			. 0
+			0 0
+			0 .
+		`),
+		u: brailleChar(`
+			0 .
+			. .
+			0 0
+		`),
+		v: brailleChar(`
+			0 .
+			0 .
+			0 0
+		`),
+		w: brailleChar(`
+			. 0
+			0 0
+			. 0
+		`),
+		x: brailleChar(`
+			0 0
+			. .
+			0 0
+		`),
+		y: brailleChar(`
+			0 0
+			. 0
+			0 0
+		`),
+		z: brailleChar(`
+			0 .
+			. 0
+			0 0
+		`),
+		ą: brailleChar(`
+			0 .
+			. .
+			. 0
+		`),
+		ć: brailleChar(`
+			0 0
+			. .
+			. 0
+		`),
+		ę: brailleChar(`
+			0 .
+			. 0
+			. 0
+		`),
+		ł: brailleChar(`
+			0 .
+			0 .
+			. 0
+		`),
+		ń: brailleChar(`
+			0 0
+			. 0
+			. 0
+		`),
+		ó: brailleChar(`
+			. 0
+			. .
+			0 0
+		`),
+		ś: brailleChar(`
+			. 0
+			0 .
+			. 0
+		`),
+		ź: brailleChar(`
+			. 0
+			0 .
+			0 0
+		`),
+		ż: brailleChar(`
+			0 0
+			0 .
+			0 0
+		`),
 	},
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+function brailleChar(pattern, emptyChar = ".") {
+	const grid = pattern.replace(/\s/g, "");
+	return (
+		((grid[0] !== emptyChar) << 5) |
+		((grid[1] !== emptyChar) << 2) |
+		((grid[2] !== emptyChar) << 4) |
+		((grid[3] !== emptyChar) << 1) |
+		((grid[4] !== emptyChar) << 3) |
+		(grid[5] !== emptyChar)
+	);
+}
+
+document.addEventListener("DOMContentLoaded", main);
+
+function main() {
 	new App(InputMode.NORMAL);
-});
+}
 
 class App {
-	#_inputMode;
-	#inputTextarea;
-	#outputTextarea;
-	#switchModeBtn;
-	#modeDisplay;
+	#inputMode;
+	input;
+	output;
+	switchModeBtn;
+	mode;
 
 	constructor(inputMode) {
-		this.#inputTextarea = document.getElementById("input-textarea");
-		this.#outputTextarea = document.getElementById("output-textarea");
-		this.#modeDisplay = document.getElementById("mode-display");
-		this.#switchModeBtn = document.getElementById("switch-mode-btn");
+		this.input = document.getElementById("input");
+		this.output = document.getElementById("output");
+		this.mode = document.getElementById("mode-display");
+		this.switchModeBtn = document.getElementById("switch-mode-btn");
 
 		this.inputMode = inputMode;
 
-		this.#inputTextarea.addEventListener(
-			"input",
-			this.#handleInputChange.bind(this),
-		);
+		this.input.addEventListener("input", handleInputChange(this));
 
-		this.#switchModeBtn.addEventListener("click", this.#switchMode.bind(this));
-		this.#inputTextarea.focus();
+		this.switchModeBtn.addEventListener("click", switchMode(this));
+		this.switchModeBtn.addEventListener("keydown", handleBtnClick);
 	}
 
 	set inputMode(mode) {
-		this.#_inputMode = mode;
-		this.#modeDisplay.textContent = mode;
+		this.#inputMode = mode;
+		this.mode.textContent = mode;
 
 		const modeColor = CONFIG.modeColors[mode];
-		document.body.style.setProperty("--mode-color", modeColor);
+		document.body.style.setProperty(INPUT_MODE_COLOR_PROP_NAME, modeColor);
 	}
 
 	get inputMode() {
-		return this.#_inputMode;
-	}
-
-	#handleInputChange({ target }) {
-		const inputText = target.value;
-		const translator = TRANSLATORS[this.inputMode];
-		const inputTokens = translator.lex(inputText);
-		const outputTokens = translator.translate(inputTokens);
-
-		displayTokens(this.#inputTextarea, inputTokens);
-		displayTokens(this.#outputTextarea, outputTokens);
-	}
-
-	#switchMode() {
-		if (this.inputMode === InputMode.BRAILLE) {
-			this.inputMode = InputMode.NORMAL;
-		} else {
-			this.inputMode = InputMode.BRAILLE;
-		}
-		this.#inputTextarea.focus();
-		[this.#outputTextarea.value, this.#inputTextarea.value] = [
-			this.#inputTextarea.value,
-			this.#outputTextarea.value,
-		];
+		return this.#inputMode;
 	}
 }
 
-function displayTokens(node, tokens) {
-	node.value = tokens;
+const switchMode = (app) => () => {
+	if (app.inputMode === InputMode.BRAILLE) {
+		app.inputMode = InputMode.NORMAL;
+	} else {
+		app.inputMode = InputMode.BRAILLE;
+	}
+
+	[app.output.innerHTML, app.input.innerHTML] = [
+		app.input.innerHTML,
+		app.output.innerHTML,
+	];
+
+	app.input.focus();
+};
+
+function handleBtnClick(e) {
+	if (["Enter", " "].includes(e.key)) {
+		e.target.click();
+		e.preventDefault();
+	}
+}
+
+const handleInputChange = (app) => (e) => {
+	const inputText = e.target.textContent;
+	const translator = TRANSLATORS[app.inputMode];
+	const inputTokens = translator.lex(inputText);
+	const outputTokens = translator.translate(inputTokens);
+
+	const [inputNodes, outputNodes] = createTokenNodes(inputTokens, outputTokens);
+	setChildrenNodes(app.input, inputNodes);
+	setChildrenNodes(app.output, outputNodes);
+};
+
+function setChildrenNodes(node, children) {
+	node.innerHTML = "";
+	children.forEach((c) => {
+		node.appendChild(c);
+	});
+}
+
+function createTokenNode(t) {
+	const node = document.createElement("span");
+	node.textContent = t.value;
+	node.classList.add("token", TOKEN_CLASSES[t.type]);
+	return node;
+}
+
+function createTokenNodes(inputTokens, outputTokens) {
+	const inputNodes = inputTokens.map(createTokenNode);
+	const outputNodes = outputTokens.map(createTokenNode);
+	for (const [i, node] of Object.entries(inputNodes)) {
+		const outputNode = outputNodes[i];
+		const highlight = (state) => (_) => {
+			toggleClass(node, state, HOVERED_TOKEN_CLASS);
+			toggleClass(outputNode, state, HOVERED_TOKEN_CLASS);
+		};
+
+		node.addEventListener("mouseover", highlight(true));
+		outputNode.addEventListener("mouseover", highlight(true));
+		node.addEventListener("mouseout", highlight(false));
+		outputNode.addEventListener("mouseout", highlight(false));
+	}
+	return [inputNodes, outputNodes];
+}
+
+function toggleClass(node, includes, cls) {
+	if (includes) {
+		node.classList.add(cls);
+	} else {
+		node.classList.remove(cls);
+	}
 }

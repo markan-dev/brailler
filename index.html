@@ -10,14 +10,14 @@
 	<body>
 		<main>
 			<header>Brailler</header>
-			<div class="input-container">
-				<textarea class="textarea input" id="input-textarea" cols="30" rows="15"></textarea>
-				<button id="switch-mode-btn" class="switch-mode-btn">
+			<div class="translator">
+				<pre class="input" autofocus contenteditable spellcheck="false" id="input"></pre>
+				<div tabindex=0 id="switch-mode-btn" class="switch-mode-btn">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 						<path d="M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z"/>
 					</svg>
-				</button>
-				<textarea class="textarea output" id="output-textarea" readonly cols="30" rows="15"></textarea>
+				</div>
+				<pre class="input" id="output"></pre>
 			</div>
 			<div class="status-bar">
 				<div id="mode-display" class="mode-display">

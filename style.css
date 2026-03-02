@@ -1,7 +1,7 @@
 :root {
 	--bg-color: #282c34;
 	--border-color: #404653;
-	--font-color: #aab1be;
+	--font-color: #ccd3df;
 	--mode-color: #61afef;
 	--status-bg-color: #30353e;
 }
@@ -44,25 +44,27 @@ footer {
 	justify-content: center;
 }
 
-.input-container {
+.translator {
 	width: 90%;
 	display: flex;
 	align-items: center;
 	gap: 1em;
 }
 
-.textarea {
-	flex: 1 0 auto;
-	color: inherit;
+.input {
+	flex: 1 0 0;
+	height: 16em;
 	font-size: x-large;
-	background-color: transparent;
-	resize: none;
-	border: 1px solid var(--border-color);
 	padding: 0.5em;
+	margin: 0;
+	border: 1px solid var(--border-color);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	overflow-y: scroll;
 	outline: none;
 }
 
-.textarea:focus-visible {
+.input:focus-visible {
 	border-color: var(--mode-color);
 }
 
@@ -74,10 +76,12 @@ footer {
 	background-color: var(--mode-color);
 	color: inherit;
 	border: 1px solid var(--border-color);
+	cursor: pointer;
 }
 
 .switch-mode-btn svg {
 	fill: var(--bg-color);
+	outline: none;
 	width: 2em;
 }
 
@@ -87,8 +91,12 @@ footer {
 	width: 90%;
 }
 
-.switch-mode-btn:focus {
+.switch-mode-btn:focus-visible {
 	outline: 1px solid var(--mode-color);
+}
+
+.switch-mode-btn:hover {
+	border-color: var(--mode-color);
 }
 
 .mode-display {
@@ -101,4 +109,28 @@ footer {
 
 .footer-link {
 	color: inherit;
+	text-decoration: none;
+	outline: none;
+	cursor: pointer;
+}
+
+.footer-link:focus-visible {
+	text-decoration: underline;
+}
+
+.footer-link:hover {
+	font-weight: bold;
+}
+
+.token.number {
+	--highlight-color: lightgreen;
+}
+
+.token.word {
+	--highlight-color: aqua;
+}
+
+.token.hovered {
+	color: var(--highlight-color);
+	text-decoration: underline;
 }
