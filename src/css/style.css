@@ -1,8 +1,10 @@
 :root {
 	--bg-color: #282c34;
 	--border-color: #404653;
+	--braille-mode-color: #97c278;
 	--font-color: #ccd3df;
-	--mode-color: #61afef;
+	--highlight-color: #c678dd;
+	--normal-mode-color: #61afef;
 	--status-bg-color: #30353e;
 }
 
@@ -23,29 +25,43 @@ body {
 	box-sizing: border-box;
 }
 
-header {
+main {
+	flex: 1 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.banner {
+	margin: 0;
+	font-weight: normal;
 	font-size: xxx-large;
 	text-align: center;
 }
 
-main {
-	flex: 1 0 auto;
-	display: flex;
-	flex-flow: column;
-	justify-content: center;
-	align-items: center;
-	gap: 1em;
+.translator[data-input-mode="NORMAL"] {
+	--mode-color: var(--normal-mode-color);
 }
 
-footer {
+.translator[data-input-mode="BRAILLE"] {
+	--mode-color: var(--braille-mode-color);
+}
+
+.translator {
+	display: flex;
+	flex-flow: column;
+	gap: 1em;
+	width: 90%;
+}
+
+.footer {
 	display: flex;
 	gap: 1em;
 	font-size: small;
 	justify-content: center;
 }
 
-.translator {
-	width: 90%;
+.input-container {
 	display: flex;
 	align-items: center;
 	gap: 1em;
@@ -55,6 +71,7 @@ footer {
 	flex: 1 0 0;
 	height: 16em;
 	font-size: x-large;
+	font-family: inherit;
 	padding: 0.5em;
 	margin: 0;
 	border: 1px solid var(--border-color);
@@ -88,7 +105,6 @@ footer {
 .status-bar {
 	user-select: none;
 	background-color: var(--status-bg-color);
-	width: 90%;
 }
 
 .switch-mode-btn:focus-visible {
@@ -120,14 +136,6 @@ footer {
 
 .footer-link:hover {
 	font-weight: bold;
-}
-
-.token.number {
-	--highlight-color: lightgreen;
-}
-
-.token.word {
-	--highlight-color: aqua;
 }
 
 .token.hovered {
