@@ -69,7 +69,7 @@ main {
 
 .input {
 	flex: 1 0 0;
-	height: 60vw;
+	height: 50vh;
 	font-size: x-large;
 	font-family: inherit;
 	padding: 0.5em;
