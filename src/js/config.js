@@ -1,5 +1,5 @@
 function brailleChar(pattern, emptyChar = ".") {
-	const grid = pattern.replace(/\s/, "");
+	const grid = pattern.replace(/\s/g, "");
 	return (
 		(grid[0] !== emptyChar) |
 		((grid[1] !== emptyChar) << 3) |
