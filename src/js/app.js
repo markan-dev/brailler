@@ -52,6 +52,7 @@ const switchMode = (app) => () => {
 	}
 
 	app.input.textContent = app.output.textContent;
+	setCaretOffset(app.input, app.input.textContent.length);
 	app.input.dispatchEvent(new Event("input"));
 	app.input.focus();
 };
@@ -70,9 +71,8 @@ const handleInputChange = (app) => (e) => {
 	const outputTokens = translator.translate(inputTokens);
 
 	const [inputNodes, outputNodes] = createTokenNodes(inputTokens, outputTokens);
-	const carretOffset = getCarretOffset(app.input);
-	inputNodes.appendChild(document.createElement("br"));
+	const caretOffset = getCaretOffset(app.input);
 	setChildrenNodes(app.input, inputNodes);
-	setCarretOffset(app.input, carretOffset);
+	setCaretOffset(app.input, caretOffset);
 	setChildrenNodes(app.output, outputNodes);
 };

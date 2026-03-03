@@ -142,7 +142,7 @@ main {
 	font-weight: bold;
 }
 
-.token.hovered {
+.token:not(.UNKNOWN).hovered {
 	background-color: var(--highlight-color);
 	color: var(--bg-color);
 	cursor: default;

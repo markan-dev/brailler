@@ -1,62 +1,39 @@
-function selectionOffset(container, carretNode, offset) {
-	if (carretNode.nodeType === Node.TEXT_NODE) {
-		carretNode = carretNode.parentNode;
-	}
-
-	if (carretNode === container) {
-		return offset;
-	}
-
-	let index = 0;
-
-	for (const child of container.children) {
-		if (child === carretNode) {
-			return index + offset;
-		}
-		index += child.textContent.length;
-	}
-
-	return null;
-}
-
-function getCarretOffset(node) {
+function getCaretOffset(node) {
 	const selection = window.getSelection();
-	if (selection.rangeCount === 0) {
-		return null;
-	}
-
 	const range = selection.getRangeAt(0);
-
-	const start = selectionOffset(node, range.startContainer, range.startOffset);
-	const end = selectionOffset(node, range.endContainer, range.endOffset);
-
-	if ([start, end].some((i) => i === null)) {
-		return null;
-	}
-
-	return Math.max(start, end);
+	range.collapse();
+	const absoluteRange = document.createRange();
+	absoluteRange.selectNodeContents(node);
+	absoluteRange.setEnd(range.startContainer, range.startOffset);
+	return absoluteRange.toString().length;
 }
 
-function setCarretOffset(node, offset) {
-	let carretOffset = offset;
-	let carretNode = node;
+function setCaretOffset(node, offset) {
+	if (offset === node.textContent.length) {
+		const selection = document.getSelection();
+		const range = selection.getRangeAt(0);
+		range.selectNodeContents(node);
+		range.collapse();
+		return;
+	}
+
+	let caretOffset = offset;
+	let caretNode = node;
 	for (const child of node.children) {
-		carretNode = child;
+		caretNode = child;
 		const childLength = child.textContent.length;
-		if (childLength >= carretOffset) {
+		if (childLength >= caretOffset) {
 			break;
 		}
-		carretOffset -= childLength;
+		caretOffset -= childLength;
 	}
 
-	setSelection(carretNode, carretOffset);
+	setSelection(caretNode.firstChild ?? caretNode, caretOffset);
 }
 
-function setSelection(carretNode, carretOffset) {
+function setSelection(node, offset) {
 	const selection = window.getSelection();
-	const range = document.createRange();
-	range.setStart(carretNode, carretOffset);
-	range.collapse(true);
-	selection.removeAllRanges();
-	selection.addRange(range);
+	const range = selection.getRangeAt(0);
+	range.setEnd(node, offset);
+	range.collapse();
 }

@@ -5,10 +5,10 @@ function setChildrenNodes(node, children) {
 	});
 }
 
-function toggleClass(node, includes, cls) {
+const toggleClass = (includes, cls) => (node) => {
 	if (includes) {
 		node.classList.add(cls);
 	} else {
 		node.classList.remove(cls);
 	}
-}
+};
