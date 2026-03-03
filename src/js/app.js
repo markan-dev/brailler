@@ -1,10 +1,5 @@
 const INPUT_MODE_ATTR_NAME = "data-input-mode";
 
-const InputMode = Object.freeze({
-	NORMAL: "NORMAL",
-	BRAILLE: "BRAILLE",
-});
-
 const TRANSLATORS = Object.freeze({
 	[InputMode.NORMAL]: new NormalTranslator(),
 	[InputMode.BRAILLE]: new BrailleTranslator(),

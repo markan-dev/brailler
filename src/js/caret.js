@@ -1,39 +1,41 @@
 function getCaretOffset(node) {
-	const selection = window.getSelection();
-	const range = selection.getRangeAt(0);
+	const range = getSelectionRange();
 	range.collapse();
-	const absoluteRange = document.createRange();
-	absoluteRange.selectNodeContents(node);
-	absoluteRange.setEnd(range.startContainer, range.startOffset);
-	return absoluteRange.toString().length;
+	const startRange = document.createRange();
+	startRange.selectNodeContents(node);
+	startRange.setEnd(range.startContainer, range.startOffset);
+	return startRange.toString().length;
+}
+
+function getSelectionRange() {
+	const selection = window.getSelection();
+	return selection.getRangeAt(0);
 }
 
 function setCaretOffset(node, offset) {
+	const range = getSelectionRange();
+
 	if (offset === node.textContent.length) {
-		const selection = document.getSelection();
-		const range = selection.getRangeAt(0);
 		range.selectNodeContents(node);
-		range.collapse();
-		return;
+	} else {
+		const [startContainer, startOffset] = findCaretNode(node, offset);
+		range.setEnd(startContainer, startOffset);
 	}
 
-	let caretOffset = offset;
-	let caretNode = node;
-	for (const child of node.children) {
-		caretNode = child;
-		const childLength = child.textContent.length;
-		if (childLength >= caretOffset) {
-			break;
-		}
-		caretOffset -= childLength;
-	}
-
-	setSelection(caretNode.firstChild ?? caretNode, caretOffset);
+	range.collapse();
 }
 
-function setSelection(node, offset) {
-	const selection = window.getSelection();
-	const range = selection.getRangeAt(0);
-	range.setEnd(node, offset);
-	range.collapse();
+function findCaretNode(node, offset) {
+	let startOffset = offset;
+	let startContainer = node;
+	for (const child of node.children) {
+		startContainer = child;
+		const childLength = child.textContent.length;
+		if (childLength >= startOffset) {
+			break;
+		}
+		startOffset -= childLength;
+	}
+
+	return [startContainer.firstChild ?? startContainer, startOffset];
 }
