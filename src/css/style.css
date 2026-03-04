@@ -6,6 +6,9 @@
 	--highlight-color: #c678dd;
 	--normal-mode-color: #61afef;
 	--status-bg-color: #30353e;
+	--braille-font-family: serif;
+	--font-family: monospace;
+	--box-shadow: 0 0 5px 0 #222222;
 }
 
 body {
@@ -13,7 +16,7 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-flow: column;
-	font-family: monospace;
+	font-family: var(--font-family);
 	color: var(--font-color);
 	font-weight: 500;
 	background-color: var(--bg-color);
@@ -33,10 +36,12 @@ main {
 }
 
 .banner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 2em;
 	margin: 0;
 	font-weight: normal;
-	font-size: xxx-large;
-	text-align: center;
 }
 
 .translator[data-input-mode="NORMAL"] {
@@ -79,10 +84,11 @@ main {
 	word-wrap: break-word;
 	overflow-y: scroll;
 	outline: none;
+	box-shadow: var(--box-shadow);
 }
 
 .input.right {
-	font-family: serif;
+	font-family: var(--braille-font-family);
 }
 
 .input:focus-visible {
@@ -98,6 +104,7 @@ main {
 	color: inherit;
 	border: 1px solid var(--border-color);
 	cursor: pointer;
+	box-shadow: var(--box-shadow);
 }
 
 .switch-mode-btn svg {
@@ -142,8 +149,27 @@ main {
 	font-weight: bold;
 }
 
-.token:not(.UNKNOWN).hovered {
+.token:not(.UNKNOWN).hovered,
+.title .braille {
 	background-color: var(--highlight-color);
 	color: var(--bg-color);
 	cursor: default;
+}
+
+.title .normal {
+	font-size: xxx-large;
+}
+
+.title .braille {
+	display: none;
+	font-size: xx-large;
+	font-family: var(--braille-font-family);
+}
+
+.title:hover .braille {
+	display: initial;
+}
+
+.title:hover .normal {
+	display: none;
 }

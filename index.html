@@ -21,9 +21,14 @@
 	<body>
 		<main>
 			<div class="translator" id="translator">
-				<h1 class="banner">Brailler</h1>
+				<h1 class="banner">
+					<span class="title">
+						<span class="normal">Brailler</span>
+						<span class="braille">⠠⠃⠗⠁⠊⠇⠇⠑⠗</span>
+					</span>
+				</h1>
 				<div class="input-container">
-					<pre class="input" autofocus contenteditable spellcheck="false" id="input"></pre>
+					<pre class="input left" autofocus contenteditable spellcheck="false" id="input"></pre>
 					<div tabindex=0 id="switch-mode-btn" class="switch-mode-btn">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 							<path d="M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z"/>
@@ -32,9 +37,7 @@
 					<pre class="input right" id="output"></pre>
 				</div>
 				<div class="status-bar">
-					<div id="mode-display" class="mode-display">
-						NORMAL
-					</div>
+					<div id="mode-display" class="mode-display"></div>
 				</div>
 			</div>
 		</main>
