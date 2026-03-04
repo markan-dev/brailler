@@ -72,8 +72,7 @@ main {
 
 .footer {
 	display: flex;
-	gap: 1rem;
-	font-size: small;
+	gap: 0.5rem;
 	justify-content: center;
 }
 

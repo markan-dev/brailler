@@ -1,5 +1,3 @@
-const HOVERED_TOKEN_CLASS = "hovered";
-
 const TokenType = Object.freeze({
 	WORD: "WORD",
 	NUMBER: "NUMBER",
@@ -30,7 +28,7 @@ function createTokenNodes(inputTokens, outputTokens) {
 		const outputNode = outputNodes[i];
 		const nodes = [inputNode, outputNode];
 		const hover = (state) => (_) =>
-			nodes.forEach(toggleClass(state, HOVERED_TOKEN_CLASS));
+			nodes.forEach(toggleClass(state, "hovered"));
 
 		for (const node of nodes) {
 			node.addEventListener("mouseover", hover(true));
