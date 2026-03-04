@@ -1,14 +1,15 @@
 :root {
 	--bg-color: #282c34;
 	--border-color: #404653;
-	--braille-mode-color: #97c278;
+	--border: 2px solid var(--border-color);
+	--box-shadow: 0 0 5px 0 #222222;
+	--braille-font-family: serif;
+	--braille-mode-color: #e06c75;
 	--font-color: #ccd3df;
-	--highlight-color: #c678dd;
+	--font-family: monospace;
+	--highlight-color: #e5c07b;
 	--normal-mode-color: #61afef;
 	--status-bg-color: #30353e;
-	--braille-font-family: serif;
-	--font-family: monospace;
-	--box-shadow: 0 0 5px 0 #222222;
 }
 
 body {
@@ -35,13 +36,25 @@ main {
 	justify-content: center;
 }
 
+::selection {
+	background-color: var(--border-color);
+	color: var(--font-color);
+}
+
 .banner {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 2em;
+	height: 2rem;
 	margin: 0;
 	font-weight: normal;
+}
+
+.translator {
+	display: flex;
+	flex-flow: column;
+	gap: 1rem;
+	width: 90%;
 }
 
 .translator[data-input-mode="NORMAL"] {
@@ -52,16 +65,14 @@ main {
 	--mode-color: var(--braille-mode-color);
 }
 
-.translator {
-	display: flex;
-	flex-flow: column;
-	gap: 1em;
-	width: 90%;
+.translator[data-input-mode="NORMAL"] .input.right,
+.translator[data-input-mode="BRAILLE"] .input.left {
+	font-family: var(--braille-font-family);
 }
 
 .footer {
 	display: flex;
-	gap: 1em;
+	gap: 1rem;
 	font-size: small;
 	justify-content: center;
 }
@@ -69,7 +80,9 @@ main {
 .input-container {
 	display: flex;
 	align-items: center;
-	gap: 1em;
+	justify-content: center;
+	gap: 1rem;
+	position: relative;
 }
 
 .input {
@@ -77,18 +90,15 @@ main {
 	height: 50vh;
 	font-size: x-large;
 	font-family: inherit;
-	padding: 0.5em;
+	padding: 0.5rem;
 	margin: 0;
-	border: 1px solid var(--border-color);
+	border: var(--border);
 	white-space: pre-wrap;
 	word-wrap: break-word;
 	overflow-y: scroll;
 	outline: none;
 	box-shadow: var(--box-shadow);
-}
-
-.input.right {
-	font-family: var(--braille-font-family);
+	cursor: default;
 }
 
 .input:focus-visible {
@@ -98,11 +108,11 @@ main {
 .switch-mode-btn {
 	display: grid;
 	place-content: center;
-	width: 3em;
+	width: 3rem;
 	aspect-ratio: 1 / 1;
 	background-color: var(--mode-color);
 	color: inherit;
-	border: 1px solid var(--border-color);
+	border: var(--border);
 	cursor: pointer;
 	box-shadow: var(--box-shadow);
 }
@@ -110,7 +120,7 @@ main {
 .switch-mode-btn svg {
 	fill: var(--bg-color);
 	outline: none;
-	width: 2em;
+	width: 2rem;
 }
 
 .status-bar {
@@ -119,7 +129,7 @@ main {
 }
 
 .switch-mode-btn:focus-visible {
-	outline: 1px solid var(--mode-color);
+	outline: 2px solid var(--mode-color);
 }
 
 .switch-mode-btn:hover {
@@ -127,7 +137,7 @@ main {
 }
 
 .mode-display {
-	padding: 0.1em 0.6em;
+	padding: 0.1rem 0.6rem;
 	background-color: var(--mode-color);
 	font-size: x-large;
 	color: var(--bg-color);
@@ -151,9 +161,8 @@ main {
 
 .token:not(.UNKNOWN).hovered,
 .title .braille {
-	background-color: var(--highlight-color);
-	color: var(--bg-color);
-	cursor: default;
+	color: var(--highlight-color);
+	text-decoration: underline;
 }
 
 .title .normal {
@@ -172,4 +181,24 @@ main {
 
 .title:hover .normal {
 	display: none;
+}
+
+.braille-input-display {
+	position: absolute;
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(3, 1.2rem);
+	grid-auto-columns: 1.2rem;
+	gap: 0.7rem;
+	bottom: 0.7rem;
+}
+
+.braille-input-display .dot {
+	border: var(--border);
+	border-radius: 50%;
+	box-shadow: var(--box-shadow);
+}
+
+.braille-input-display .dot.active {
+	background-color: var(--braille-mode-color);
 }
