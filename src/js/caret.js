@@ -9,7 +9,12 @@ function getCaretOffset(node) {
 
 function getSelectionRange() {
 	const selection = window.getSelection();
-	return selection.getRangeAt(0);
+	if (selection.rangeCount > 0) {
+		return selection.getRangeAt(0);
+	}
+	const range = document.createRange();
+	selection.addRange(range);
+	return range;
 }
 
 function setCaretOffset(node, offset) {

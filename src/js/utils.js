@@ -1,8 +1,8 @@
-function setChildrenNodes(node, children) {
-	node.innerHTML = "";
-	children.forEach((c) => {
-		node.appendChild(c);
-	});
+function handleBtnClick(e) {
+	if (["Enter", " "].includes(e.key)) {
+		e.target.click();
+		e.preventDefault();
+	}
 }
 
 const toggleClass = (includes, cls) => (node) => {

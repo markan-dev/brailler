@@ -1,37 +1,60 @@
-const INPUT_MODE_ATTR_NAME = "data-input-mode";
-
-const TRANSLATORS = Object.freeze({
-	[InputMode.NORMAL]: new NormalTranslator(),
-	[InputMode.BRAILLE]: new BrailleTranslator(),
-});
-
 class App {
 	#inputMode;
-	translator;
+
 	input;
+	modeDisplay;
 	output;
 	switchModeBtn;
-	mode;
+	translatorNode;
 
-	constructor(inputMode) {
+	constructor() {
 		this.translator = document.getElementById("translator");
+		this.modeDisplay = document.getElementById("mode-display");
 		this.input = document.getElementById("input");
 		this.output = document.getElementById("output");
-		this.mode = document.getElementById("mode-display");
 		this.switchModeBtn = document.getElementById("switch-mode-btn");
 
-		this.inputMode = inputMode;
-
 		this.input.addEventListener("input", handleInputChange(this));
-
 		this.switchModeBtn.addEventListener("click", switchMode(this));
 		this.switchModeBtn.addEventListener("keydown", handleBtnClick);
+
+		this.inputMode = getStorageItem("inputMode") ?? InputMode.NORMAL;
+		this.inputValue = getStorageItem("inputValue") ?? "";
 	}
 
-	set inputMode(mode) {
-		this.#inputMode = mode;
-		this.mode.textContent = mode;
-		this.translator.setAttribute(INPUT_MODE_ATTR_NAME, mode);
+	lex(input) {
+		if (this.inputMode === InputMode.BRAILLE) {
+			return brailleLexer(input);
+		}
+		return normalLexer(input);
+	}
+
+	translate(tokens) {
+		if (this.inputMode === InputMode.BRAILLE) {
+			return brailleTranslator(tokens);
+		}
+		return normalTranslator(tokens);
+	}
+
+	set inputValue(value) {
+		this.input.textContent = value;
+		setCaretOffset(this.input, value.length);
+		this.input.dispatchEvent(new Event("input"));
+	}
+
+	get inputValue() {
+		return this.input.textContent;
+	}
+
+	get outputValue() {
+		return this.output.textContent;
+	}
+
+	set inputMode(inputMode) {
+		setStorageItem("inputMode", inputMode);
+		this.#inputMode = inputMode;
+		this.modeDisplay.textContent = inputMode;
+		this.translator.setAttribute("data-input-mode", inputMode);
 	}
 
 	get inputMode() {
@@ -39,35 +62,25 @@ class App {
 	}
 }
 
-const switchMode = (app) => () => {
+const switchMode = (app) => (_) => {
 	if (app.inputMode === InputMode.BRAILLE) {
 		app.inputMode = InputMode.NORMAL;
 	} else {
 		app.inputMode = InputMode.BRAILLE;
 	}
-
-	app.input.textContent = app.output.textContent;
-	setCaretOffset(app.input, app.input.textContent.length);
-	app.input.dispatchEvent(new Event("input"));
+	app.inputValue = app.outputValue;
 	app.input.focus();
 };
 
-function handleBtnClick(e) {
-	if (["Enter", " "].includes(e.key)) {
-		e.target.click();
-		e.preventDefault();
-	}
-}
-
-const handleInputChange = (app) => (e) => {
-	const inputText = e.target.textContent;
-	const translator = TRANSLATORS[app.inputMode];
-	const inputTokens = translator.lex(inputText);
-	const outputTokens = translator.translate(inputTokens);
+const handleInputChange = (app) => (_) => {
+	setStorageItem("inputValue", app.inputValue);
+	const inputTokens = app.lex(app.inputValue);
+	const outputTokens = app.translate(inputTokens);
 
 	const [inputNodes, outputNodes] = createTokenNodes(inputTokens, outputTokens);
+
 	const caretOffset = getCaretOffset(app.input);
-	setChildrenNodes(app.input, inputNodes);
+	app.input.replaceChildren(...inputNodes);
 	setCaretOffset(app.input, caretOffset);
-	setChildrenNodes(app.output, outputNodes);
+	app.output.replaceChildren(...outputNodes);
 };
