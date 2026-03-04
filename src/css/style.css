@@ -4,8 +4,9 @@
 	--border: 2px solid var(--border-color);
 	--box-shadow: 0 0 5px 0 #222222;
 	--braille-font-family: serif;
-	--braille-mode-color: #e06c75;
-	--font-color: #ccd3df;
+	--braille-mode-color: #98c379;
+	--braille-dot-color: #e06c75;
+	--font-color: #c7cbd3;
 	--font-family: monospace;
 	--highlight-color: #e5c07b;
 	--normal-mode-color: #61afef;
@@ -122,11 +123,6 @@ main {
 	width: 2rem;
 }
 
-.status-bar {
-	user-select: none;
-	background-color: var(--status-bg-color);
-}
-
 .switch-mode-btn:focus-visible {
 	outline: 2px solid var(--mode-color);
 }
@@ -135,12 +131,23 @@ main {
 	border-color: var(--mode-color);
 }
 
-.mode-display {
-	padding: 0.1rem 0.6rem;
-	background-color: var(--mode-color);
+.status-bar {
 	font-size: x-large;
+	user-select: none;
+	background-color: var(--status-bg-color);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.mode-display {
+	background-color: var(--mode-color);
 	color: var(--bg-color);
-	width: fit-content;
+}
+
+.mode-display,
+.char-count-display {
+	padding: 0.1rem 0.6rem;
 }
 
 .footer-link {
@@ -199,5 +206,5 @@ main {
 }
 
 .braille-input-display .dot.active {
-	background-color: var(--braille-mode-color);
+	background-color: var(--braille-dot-color);
 }

@@ -1,18 +1,13 @@
 class App {
 	#inputMode;
 
-	input;
-	modeDisplay;
-	output;
-	switchModeBtn;
-	translatorNode;
-
 	constructor() {
 		this.translator = document.getElementById("translator");
-		this.modeDisplay = document.getElementById("mode-display");
 		this.input = document.getElementById("input");
-		this.output = document.getElementById("output");
 		this.switchModeBtn = document.getElementById("switch-mode-btn");
+		this.output = document.getElementById("output");
+		this.charCountDisplay = document.getElementById("char-count-display");
+		this.modeDisplay = document.getElementById("mode-display");
 
 		this.input.addEventListener("input", handleInputChange(this));
 		this.switchModeBtn.addEventListener("click", switchMode(this));
@@ -50,6 +45,10 @@ class App {
 		return this.output.textContent;
 	}
 
+	set charCount(value) {
+		this.charCountDisplay.textContent = value;
+	}
+
 	set inputMode(inputMode) {
 		setStorageItem("inputMode", inputMode);
 		this.#inputMode = inputMode;
@@ -74,6 +73,7 @@ const switchMode = (app) => (_) => {
 
 const handleInputChange = (app) => (_) => {
 	setStorageItem("inputValue", app.inputValue);
+	app.charCount = app.inputValue.length;
 	const inputTokens = app.lex(app.inputValue);
 	const outputTokens = app.translate(inputTokens);
 
