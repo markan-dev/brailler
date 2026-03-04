@@ -1,3 +1,13 @@
+const TRANSLATORS = Object.freeze({
+	[InputMode.NORMAL]: normalTranslator,
+	[InputMode.BRAILLE]: brailleTranslator,
+});
+
+const LEXERS = Object.freeze({
+	[InputMode.NORMAL]: normalLexer,
+	[InputMode.BRAILLE]: brailleLexer,
+});
+
 class App {
 	#inputMode;
 
@@ -17,18 +27,12 @@ class App {
 		this.inputValue = getStorageItem("inputValue") ?? "";
 	}
 
-	lex(input) {
-		if (this.inputMode === InputMode.BRAILLE) {
-			return brailleLexer(input);
-		}
-		return normalLexer(input);
+	lex(...args) {
+		return LEXERS[this.inputMode](...args);
 	}
 
-	translate(tokens) {
-		if (this.inputMode === InputMode.BRAILLE) {
-			return brailleTranslator(tokens);
-		}
-		return normalTranslator(tokens);
+	translate(...args) {
+		return TRANSLATORS[this.inputMode](...args);
 	}
 
 	set inputValue(value) {
