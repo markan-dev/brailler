@@ -39,13 +39,10 @@ class App {
 
 	set inputValue(value) {
 		const prevCaretPos = this.caretPosition;
-		const filtered = value
-			.split("")
-			.filter(CHAR_VALIDATORS[this.inputMode])
-			.join("");
-
-		setStorageItem("inputValue", filtered);
+		const filtered = filterString(value, CHAR_VALIDATORS[this.inputMode]);
 		this.charCountDisplay.textContent = filtered.length;
+		setStorageItem("inputValue", filtered);
+
 		const inputTokens = LEXERS[this.inputMode](filtered);
 		const outputTokens = TRANSLATORS[this.inputMode](inputTokens);
 		const [inputNodes, outputNodes] = createTokenNodes(
@@ -139,7 +136,7 @@ class App {
 	#createBrailleKeys(keys) {
 		const display = document.getElementById("braille-input-display");
 		const dots = Array.from(display.getElementsByClassName("dot"));
-		return keys.map((name, i) => new BrailleKey(name, dots[i]));
+		return zip(keys, dots).map(([key, dot]) => new BrailleKey(key, dot));
 	}
 
 	#switchMode() {

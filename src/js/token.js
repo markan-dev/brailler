@@ -25,8 +25,7 @@ function createTokenNodes(inputTokens, outputTokens) {
 	const inputNodes = inputTokens.map(createTokenNode);
 	const outputNodes = outputTokens.map(createTokenNode);
 
-	for (const [i, inputNode] of Object.entries(inputNodes)) {
-		const outputNode = outputNodes[i];
+	for (const [inputNode, outputNode] of zip(inputNodes, outputNodes)) {
 		const nodes = [inputNode, outputNode];
 		const hover = (includes) => (_) => {
 			for (const node of nodes) toggleClass(node, "hovered", includes);
