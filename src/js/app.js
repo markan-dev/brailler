@@ -72,8 +72,7 @@ class App {
 		this.translator.setAttribute("data-input-mode", value);
 
 		for (const key of this.#brailleKeys) {
-			key.pressed = false;
-			key.wasPressed = false;
+			key.reset();
 		}
 	}
 
@@ -91,15 +90,12 @@ class App {
 		}
 
 		if (e.key === " ") {
-			this.#writeInput(brailleCharFromOffset(0));
+			this.#inputWrite(brailleCharFromLetter(" "));
 			return;
 		}
 
 		for (const key of this.#brailleKeys) {
-			if (key.name === e.key) {
-				key.pressed = true;
-				key.wasPressed = true;
-			}
+			key.keydown(e.key);
 		}
 	}
 
@@ -109,20 +105,15 @@ class App {
 		}
 
 		for (const key of this.#brailleKeys) {
-			if (key.name === e.key) {
-				key.pressed = false;
-			}
+			key.keyup(e.key);
 		}
 
 		if (
 			this.#brailleKeys.every((key) => !key.pressed) &&
 			this.#brailleKeys.some((key) => key.wasPressed)
 		) {
-			const charOffset = this.#brailleKeys
-				.map((key) => key.wasPressed)
-				.reduce((offset, wasPressed, i) => offset | (wasPressed << i));
-
-			this.#writeInput(brailleCharFromOffset(charOffset));
+			const dots = this.#brailleKeys.map((key) => key.wasPressed);
+			this.#inputWrite(brailleCharFromDots(dots));
 
 			for (const key of this.#brailleKeys) {
 				key.wasPressed = false;
@@ -130,14 +121,10 @@ class App {
 		}
 	}
 
-	#writeInput(value) {
+	#inputWrite(value) {
 		const prevValueLength = this.inputValue.length;
 		const caretPos = getCaretPosition(this.input);
-		this.inputValue =
-			this.inputValue.slice(0, caretPos) +
-			value +
-			this.inputValue.slice(caretPos);
-
+		this.inputValue = withSubstr(this.inputValue, value, caretPos);
 		const offset = this.inputValue.length - prevValueLength;
 		setCaretPosition(this.input, caretPos + offset);
 	}

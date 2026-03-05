@@ -5,195 +5,198 @@ function brailleCharFromOffset(offset) {
 	return String.fromCharCode(BRAILLE_ASCII_POSITION + offset);
 }
 
-function brailleChar(pattern, emptyChar = ".") {
-	const grid = pattern.replace(/\s/g, "");
-	return (
-		(grid[0] !== emptyChar) |
-		((grid[1] !== emptyChar) << 3) |
-		((grid[2] !== emptyChar) << 1) |
-		((grid[3] !== emptyChar) << 4) |
-		((grid[4] !== emptyChar) << 2) |
-		((grid[5] !== emptyChar) << 5)
-	);
+function brailleCharFromDots(dots) {
+	const offset = dots.reduce((offset, dot, i) => offset | (dot << i));
+	return brailleCharFromOffset(offset);
 }
 
-const BRAILLE_CHAR_OFFSETS = {
-	" ": brailleChar(`
+function brailleCharFromPattern(pattern, emptyChar = ".") {
+	const grid = pattern.replace(/\s/g, "");
+	const dots = [0, 2, 4, 1, 3, 5].map((i) => grid[i] !== emptyChar);
+	return brailleCharFromDots(dots);
+}
+
+function brailleCharFromLetter(c) {
+	return BRAILLE_CHARS[c];
+}
+
+const BRAILLE_CHARS = {
+	" ": brailleCharFromPattern(`
 		. .
 		. .
 		. .
 	`),
-	a: brailleChar(`
+	a: brailleCharFromPattern(`
 		0 .
 		. .
 		. .
 	`),
-	b: brailleChar(`
+	b: brailleCharFromPattern(`
 		0 .
 		0 .
 		. .
 	`),
-	c: brailleChar(`
+	c: brailleCharFromPattern(`
 		0 0
 		. .
 		. .
 	`),
-	d: brailleChar(`
+	d: brailleCharFromPattern(`
 		0 0
 		. 0
 		. .
 	`),
-	e: brailleChar(`
+	e: brailleCharFromPattern(`
 		0 .
 		. 0
 		. .
 	`),
-	f: brailleChar(`
+	f: brailleCharFromPattern(`
 		0 0
 		0 .
 		. .
 	`),
-	g: brailleChar(`
+	g: brailleCharFromPattern(`
 		0 0
 		0 0
 		. .
 	`),
-	h: brailleChar(`
+	h: brailleCharFromPattern(`
 		0 .
 		0 0
 		. .
 	`),
-	i: brailleChar(`
+	i: brailleCharFromPattern(`
 		. 0
 		0 .
 		. .
 	`),
-	j: brailleChar(`
+	j: brailleCharFromPattern(`
 		. 0
 		0 0
 		. .
 	`),
-	k: brailleChar(`
+	k: brailleCharFromPattern(`
 		0 .
 		. .
 		0 .
 	`),
-	l: brailleChar(`
+	l: brailleCharFromPattern(`
 		0 .
 		0 .
 		0 .
 	`),
-	m: brailleChar(`
+	m: brailleCharFromPattern(`
 		0 0
 		. .
 		0 .
 	`),
-	n: brailleChar(`
+	n: brailleCharFromPattern(`
 		0 0
 		. 0
 		0 .
 	`),
-	o: brailleChar(`
+	o: brailleCharFromPattern(`
 		0 .
 		. 0
 		0 .
 	`),
-	p: brailleChar(`
+	p: brailleCharFromPattern(`
 		0 0
 		0 .
 		0 .
 	`),
-	q: brailleChar(`
+	q: brailleCharFromPattern(`
 		0 0
 		0 0
 		0 .
 	`),
-	r: brailleChar(`
+	r: brailleCharFromPattern(`
 		0 .
 		0 0
 		0 .
 	`),
-	s: brailleChar(`
+	s: brailleCharFromPattern(`
 		. 0
 		0 .
 		0 .
 	`),
-	t: brailleChar(`
+	t: brailleCharFromPattern(`
 		. 0
 		0 0
 		0 .
 	`),
-	u: brailleChar(`
+	u: brailleCharFromPattern(`
 		0 .
 		. .
 		0 0
 	`),
-	v: brailleChar(`
+	v: brailleCharFromPattern(`
 		0 .
 		0 .
 		0 0
 	`),
-	w: brailleChar(`
+	w: brailleCharFromPattern(`
 		. 0
 		0 0
 		. 0
 	`),
-	x: brailleChar(`
+	x: brailleCharFromPattern(`
 		0 0
 		. .
 		0 0
 	`),
-	y: brailleChar(`
+	y: brailleCharFromPattern(`
 		0 0
 		. 0
 		0 0
 	`),
-	z: brailleChar(`
+	z: brailleCharFromPattern(`
 		0 .
 		. 0
 		0 0
 	`),
-	ą: brailleChar(`
+	ą: brailleCharFromPattern(`
 		0 .
 		. .
 		. 0
 	`),
-	ć: brailleChar(`
+	ć: brailleCharFromPattern(`
 		0 0
 		. .
 		. 0
 	`),
-	ę: brailleChar(`
+	ę: brailleCharFromPattern(`
 		0 .
 		. 0
 		. 0
 	`),
-	ł: brailleChar(`
+	ł: brailleCharFromPattern(`
 		0 .
 		0 .
 		. 0
 	`),
-	ń: brailleChar(`
+	ń: brailleCharFromPattern(`
 		0 0
 		. 0
 		. 0
 	`),
-	ó: brailleChar(`
+	ó: brailleCharFromPattern(`
 		. 0
 		. .
 		0 0
 	`),
-	ś: brailleChar(`
+	ś: brailleCharFromPattern(`
 		. 0
 		0 .
 		. 0
 	`),
-	ź: brailleChar(`
+	ź: brailleCharFromPattern(`
 		. 0
 		0 .
 		0 0
 	`),
-	ż: brailleChar(`
+	ż: brailleCharFromPattern(`
 		0 0
 		0 .
 		0 0
