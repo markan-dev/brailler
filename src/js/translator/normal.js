@@ -5,8 +5,8 @@ function normalTranslator(tokens) {
 }
 
 function charToBraille(c) {
-	if (c in CONFIG.letters) {
-		return String.fromCharCode(BRAILLE_ASCII_POSITION + CONFIG.letters[c]);
+	if (c in BRAILLE_CHAR_OFFSETS) {
+		return brailleCharFromOffset(BRAILLE_CHAR_OFFSETS[c]);
 	}
 	return c;
 }

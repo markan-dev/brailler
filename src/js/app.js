@@ -17,7 +17,7 @@ class App {
 	#inputMode;
 	#brailleKeys;
 
-	constructor() {
+	constructor(inputMode, brailleKeys) {
 		this.translator = document.getElementById("translator");
 		this.input = document.getElementById("input");
 		this.switchModeBtn = document.getElementById("switch-mode-btn");
@@ -31,8 +31,8 @@ class App {
 		this.switchModeBtn.addEventListener("click", this.#switchMode.bind(this));
 		this.switchModeBtn.addEventListener("keydown", handleBtnClick);
 
-		this.#brailleKeys = this.#createBrailleKeys();
-		this.inputMode = getStorageItem("inputMode") ?? InputMode.NORMAL;
+		this.#brailleKeys = this.#createBrailleKeys(brailleKeys);
+		this.inputMode = getStorageItem("inputMode") ?? inputMode;
 		this.inputValue = getStorageItem("inputValue") ?? "";
 		setCaretPosition(this.input, this.inputValue.length);
 	}
@@ -45,9 +45,7 @@ class App {
 			.join("");
 
 		setStorageItem("inputValue", filtered);
-		this.input.textContent = filtered;
 		this.charCountDisplay.textContent = filtered.length;
-
 		const inputTokens = LEXERS[this.inputMode](filtered);
 		const outputTokens = TRANSLATORS[this.inputMode](inputTokens);
 		const [inputNodes, outputNodes] = createTokenNodes(
@@ -59,8 +57,8 @@ class App {
 		this.output.replaceChildren(...outputNodes);
 
 		const offset = filtered.length - value.length;
-		const caretPos = clamp(prevCaretPos + offset, 0, filtered.length);
-		setCaretPosition(this.input, caretPos);
+		const caretPos = prevCaretPos + offset;
+		setCaretPosition(this.input, clamp(caretPos, 0, filtered.length));
 	}
 
 	get inputValue() {
@@ -83,8 +81,8 @@ class App {
 		return this.#inputMode;
 	}
 
-	#handleInputChange(_) {
-		this.inputValue = this.inputValue;
+	#handleInputChange(e) {
+		this.inputValue = e.target.textContent;
 	}
 
 	#handleInputKeydown(e) {
@@ -142,15 +140,12 @@ class App {
 
 		const offset = this.inputValue.length - prevValueLength;
 		setCaretPosition(this.input, caretPos + offset);
-		caretPos;
 	}
 
-	#createBrailleKeys() {
+	#createBrailleKeys(keys) {
 		const display = document.getElementById("braille-input-display");
 		const dots = Array.from(display.getElementsByClassName("dot"));
-		return CONFIG.brailleInputModeKeys.map(
-			(name, i) => new BrailleKey(name, dots[i]),
-		);
+		return keys.map((name, i) => new BrailleKey(name, dots[i]));
 	}
 
 	#switchMode() {
@@ -163,26 +158,5 @@ class App {
 		this.inputValue = this.output.textContent;
 		setCaretPosition(this.input, this.inputValue.length);
 		this.input.focus();
-	}
-}
-
-class BrailleKey {
-	#dot;
-	#wasPressed;
-
-	constructor(name, dot) {
-		this.name = name;
-		this.pressed = false;
-		this.#wasPressed = false;
-		this.#dot = dot;
-	}
-
-	set wasPressed(value) {
-		this.#wasPressed = value;
-		toggleClass(this.#dot, "active", value);
-	}
-
-	get wasPressed() {
-		return this.#wasPressed;
 	}
 }
