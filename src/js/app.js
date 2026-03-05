@@ -34,11 +34,11 @@ class App {
 		this.#brailleKeys = this.#createBrailleKeys(brailleKeys);
 		this.inputMode = getStorageItem("inputMode") ?? inputMode;
 		this.inputValue = getStorageItem("inputValue") ?? "";
-		setCaretPosition(this.input, this.inputValue.length);
+		this.caretPosition = this.inputValue.length;
 	}
 
 	set inputValue(value) {
-		const prevCaretPos = getCaretPosition(this.input);
+		const prevCaretPos = this.caretPosition;
 		const filtered = value
 			.split("")
 			.filter(CHAR_VALIDATORS[this.inputMode])
@@ -57,8 +57,7 @@ class App {
 		this.output.replaceChildren(...outputNodes);
 
 		const offset = filtered.length - value.length;
-		const caretPos = prevCaretPos + offset;
-		setCaretPosition(this.input, clamp(caretPos, 0, filtered.length));
+		this.caretPosition = clamp(prevCaretPos + offset, 0, filtered.length);
 	}
 
 	get inputValue() {
@@ -78,6 +77,14 @@ class App {
 
 	get inputMode() {
 		return this.#inputMode;
+	}
+
+	set caretPosition(value) {
+		setCaretPosition(this.input, value);
+	}
+
+	get caretPosition() {
+		return getCaretPosition(this.input);
 	}
 
 	#handleInputChange(e) {
@@ -123,10 +130,10 @@ class App {
 
 	#inputWrite(value) {
 		const prevValueLength = this.inputValue.length;
-		const caretPos = getCaretPosition(this.input);
-		this.inputValue = withSubstr(this.inputValue, value, caretPos);
+		const prevCaretPos = this.caretPosition;
+		this.inputValue = withSubstr(this.inputValue, value, prevCaretPos);
 		const offset = this.inputValue.length - prevValueLength;
-		setCaretPosition(this.input, caretPos + offset);
+		this.caretPosition = prevCaretPos + offset;
 	}
 
 	#createBrailleKeys(keys) {
@@ -143,7 +150,7 @@ class App {
 		}
 
 		this.inputValue = this.output.textContent;
-		setCaretPosition(this.input, this.inputValue.length);
+		this.caretPosition = this.inputValue.length;
 		this.input.focus();
 	}
 }
