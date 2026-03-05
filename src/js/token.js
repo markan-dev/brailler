@@ -24,11 +24,13 @@ function createTokenNode(t) {
 function createTokenNodes(inputTokens, outputTokens) {
 	const inputNodes = inputTokens.map(createTokenNode);
 	const outputNodes = outputTokens.map(createTokenNode);
+
 	for (const [i, inputNode] of Object.entries(inputNodes)) {
 		const outputNode = outputNodes[i];
 		const nodes = [inputNode, outputNode];
-		const hover = (state) => (_) =>
-			nodes.forEach(toggleClass(state, "hovered"));
+		const hover = (includes) => (_) => {
+			for (const node of nodes) toggleClass(node, "hovered", includes);
+		};
 
 		for (const node of nodes) {
 			node.addEventListener("mouseover", hover(true));

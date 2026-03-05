@@ -8,6 +8,11 @@ const LEXERS = Object.freeze({
 	[InputMode.BRAILLE]: brailleLexer,
 });
 
+const CHAR_VALIDATORS = {
+	[InputMode.NORMAL]: normalCharValidator,
+	[InputMode.BRAILLE]: brailleCharValidator,
+};
+
 class App {
 	#inputMode;
 
@@ -19,38 +24,43 @@ class App {
 		this.charCountDisplay = document.getElementById("char-count-display");
 		this.modeDisplay = document.getElementById("mode-display");
 
-		this.input.addEventListener("input", handleInputChange(this));
-		this.switchModeBtn.addEventListener("click", switchMode(this));
+		this.input.addEventListener("input", () => this.#handleInputChange());
+		this.switchModeBtn.addEventListener("click", () => this.#switchMode());
 		this.switchModeBtn.addEventListener("keydown", handleBtnClick);
 
 		this.inputMode = getStorageItem("inputMode") ?? InputMode.NORMAL;
 		this.inputValue = getStorageItem("inputValue") ?? "";
-	}
-
-	lex(...args) {
-		return LEXERS[this.inputMode](...args);
-	}
-
-	translate(...args) {
-		return TRANSLATORS[this.inputMode](...args);
+		setCaretPosition(this.input, this.inputValue.length);
 	}
 
 	set inputValue(value) {
-		this.input.textContent = value;
-		setCaretOffset(this.input, value.length);
-		this.input.dispatchEvent(new Event("input"));
+		const prevCaretPos = getCaretPosition(this.input);
+		const filtered = value
+			.split("")
+			.filter(CHAR_VALIDATORS[this.inputMode])
+			.join("");
+
+		setStorageItem("inputValue", filtered);
+		this.input.textContent = filtered;
+		this.charCountDisplay.textContent = filtered.length;
+
+		const inputTokens = LEXERS[this.inputMode](filtered);
+		const outputTokens = TRANSLATORS[this.inputMode](inputTokens);
+		const [inputNodes, outputNodes] = createTokenNodes(
+			inputTokens,
+			outputTokens,
+		);
+
+		this.input.replaceChildren(...inputNodes);
+		this.output.replaceChildren(...outputNodes);
+
+		const offset = value.length - filtered.length;
+		const caretPos = clamp(prevCaretPos - offset, 0, filtered.length);
+		setCaretPosition(this.input, caretPos);
 	}
 
 	get inputValue() {
 		return this.input.textContent;
-	}
-
-	get outputValue() {
-		return this.output.textContent;
-	}
-
-	set charCount(value) {
-		this.charCountDisplay.textContent = value;
 	}
 
 	set inputMode(inputMode) {
@@ -63,28 +73,19 @@ class App {
 	get inputMode() {
 		return this.#inputMode;
 	}
-}
 
-const switchMode = (app) => (_) => {
-	if (app.inputMode === InputMode.BRAILLE) {
-		app.inputMode = InputMode.NORMAL;
-	} else {
-		app.inputMode = InputMode.BRAILLE;
+	#handleInputChange() {
+		this.inputValue = this.inputValue;
 	}
-	app.inputValue = app.outputValue;
-	app.input.focus();
-};
 
-const handleInputChange = (app) => (_) => {
-	setStorageItem("inputValue", app.inputValue);
-	app.charCount = app.inputValue.length;
-	const inputTokens = app.lex(app.inputValue);
-	const outputTokens = app.translate(inputTokens);
-
-	const [inputNodes, outputNodes] = createTokenNodes(inputTokens, outputTokens);
-
-	const caretOffset = getCaretOffset(app.input);
-	app.input.replaceChildren(...inputNodes);
-	setCaretOffset(app.input, caretOffset);
-	app.output.replaceChildren(...outputNodes);
-};
+	#switchMode() {
+		if (this.inputMode === InputMode.BRAILLE) {
+			this.inputMode = InputMode.NORMAL;
+		} else {
+			this.inputMode = InputMode.BRAILLE;
+		}
+		this.inputValue = this.output.textContent;
+		setCaretPosition(this.input, this.inputValue.length);
+		this.input.focus();
+	}
+}

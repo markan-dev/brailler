@@ -1,4 +1,4 @@
-function getCaretOffset(node) {
+function getCaretPosition(node) {
 	const range = getSelectionRange();
 	range.collapse();
 	const startRange = document.createRange();
@@ -17,7 +17,7 @@ function getSelectionRange() {
 	return range;
 }
 
-function setCaretOffset(node, offset) {
+function setCaretPosition(node, offset) {
 	const range = getSelectionRange();
 
 	if (offset === node.textContent.length) {

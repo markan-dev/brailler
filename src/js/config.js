@@ -11,6 +11,7 @@ function brailleChar(pattern, emptyChar = ".") {
 }
 
 const CONFIG = {
+	brailleInputModeKeys: ["s", "d", "f", "j", "k", "l"],
 	letters: {
 		" ": brailleChar(`
 			. .

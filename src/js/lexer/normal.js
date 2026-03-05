@@ -1,5 +1,3 @@
-const BRAILLE_ASCII_POSITION = 0x2800;
-
 function normalLexer(input) {
 	const tokens = [];
 	let i = 0;
