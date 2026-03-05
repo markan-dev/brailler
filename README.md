@@ -1,8 +1,18 @@
 # Brailler
 
+<!--toc:start-->
+- [Brailler](#brailler)
+  - [Features](#features)
+  - [Usage](#usage)
+  - [License](#license)
+<!--toc:end-->
+
 **Brailler** provides instant, seamless translation between Braille and black
 print. It also allows Braille input using the F/D/S and J/K/L keys, matching the
 Perkins-style Braille keyboard for authentic practice.
+
+> [!WARNING]
+> This project is currently under development.
 
 ## Features
 
@@ -16,9 +26,6 @@ Perkins-style Braille keyboard for authentic practice.
 ## Usage
 
 Just open the [index.html](index.html).
-
-> [!WARNING]
-> This project is currently under development.
 
 ## License
 
