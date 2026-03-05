@@ -6,6 +6,10 @@ function isBrailleChar(char) {
 	return code >= BRAILLE_ASCII_POSITION && code <= BRAILLE_ASCII_END;
 }
 
+function brailleCharFromOffset(offset) {
+	return String.fromCharCode(BRAILLE_ASCII_POSITION + offset);
+}
+
 function brailleCharValidator(char) {
 	return isBrailleChar(char) || char === "\n";
 }

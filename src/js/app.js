@@ -15,6 +15,7 @@ const CHAR_VALIDATORS = {
 
 class App {
 	#inputMode;
+	#brailleKeys;
 
 	constructor() {
 		this.translator = document.getElementById("translator");
@@ -24,10 +25,13 @@ class App {
 		this.charCountDisplay = document.getElementById("char-count-display");
 		this.modeDisplay = document.getElementById("mode-display");
 
-		this.input.addEventListener("input", () => this.#handleInputChange());
-		this.switchModeBtn.addEventListener("click", () => this.#switchMode());
+		this.input.addEventListener("input", this.#handleInputChange.bind(this));
+		this.input.addEventListener("keydown", this.#handleInputKeydown.bind(this));
+		this.input.addEventListener("keyup", this.#handleInputKeyup.bind(this));
+		this.switchModeBtn.addEventListener("click", this.#switchMode.bind(this));
 		this.switchModeBtn.addEventListener("keydown", handleBtnClick);
 
+		this.#brailleKeys = this.#createBrailleKeys();
 		this.inputMode = getStorageItem("inputMode") ?? InputMode.NORMAL;
 		this.inputValue = getStorageItem("inputValue") ?? "";
 		setCaretPosition(this.input, this.inputValue.length);
@@ -54,8 +58,8 @@ class App {
 		this.input.replaceChildren(...inputNodes);
 		this.output.replaceChildren(...outputNodes);
 
-		const offset = value.length - filtered.length;
-		const caretPos = clamp(prevCaretPos - offset, 0, filtered.length);
+		const offset = filtered.length - value.length;
+		const caretPos = clamp(prevCaretPos + offset, 0, filtered.length);
 		setCaretPosition(this.input, caretPos);
 	}
 
@@ -63,19 +67,90 @@ class App {
 		return this.input.textContent;
 	}
 
-	set inputMode(inputMode) {
-		setStorageItem("inputMode", inputMode);
-		this.#inputMode = inputMode;
-		this.modeDisplay.textContent = inputMode;
-		this.translator.setAttribute("data-input-mode", inputMode);
+	set inputMode(value) {
+		setStorageItem("inputMode", value);
+		this.#inputMode = value;
+		this.modeDisplay.textContent = value;
+		this.translator.setAttribute("data-input-mode", value);
+
+		for (const key of this.#brailleKeys) {
+			key.pressed = false;
+			key.wasPressed = false;
+		}
 	}
 
 	get inputMode() {
 		return this.#inputMode;
 	}
 
-	#handleInputChange() {
+	#handleInputChange(_) {
 		this.inputValue = this.inputValue;
+	}
+
+	#handleInputKeydown(e) {
+		if (this.inputMode !== InputMode.BRAILLE) {
+			return;
+		}
+
+		if (e.key === " ") {
+			this.#writeInput(brailleCharFromOffset(0));
+			return;
+		}
+
+		for (const key of this.#brailleKeys) {
+			if (key.name === e.key) {
+				key.pressed = true;
+				key.wasPressed = true;
+			}
+		}
+	}
+
+	#handleInputKeyup(e) {
+		if (this.inputMode !== InputMode.BRAILLE) {
+			return;
+		}
+
+		for (const key of this.#brailleKeys) {
+			if (key.name === e.key) {
+				key.pressed = false;
+			}
+		}
+
+		if (
+			this.#brailleKeys.every((key) => !key.pressed) &&
+			this.#brailleKeys.some((key) => key.wasPressed)
+		) {
+			const charOffset = this.#brailleKeys
+				.map((key) => key.wasPressed)
+				.reduce((offset, wasPressed, i) => offset | (wasPressed << i));
+
+			this.#writeInput(brailleCharFromOffset(charOffset));
+
+			for (const key of this.#brailleKeys) {
+				key.wasPressed = false;
+			}
+		}
+	}
+
+	#writeInput(value) {
+		const prevValueLength = this.inputValue.length;
+		const caretPos = getCaretPosition(this.input);
+		this.inputValue =
+			this.inputValue.slice(0, caretPos) +
+			value +
+			this.inputValue.slice(caretPos);
+
+		const offset = this.inputValue.length - prevValueLength;
+		setCaretPosition(this.input, caretPos + offset);
+		caretPos;
+	}
+
+	#createBrailleKeys() {
+		const display = document.getElementById("braille-input-display");
+		const dots = Array.from(display.getElementsByClassName("dot"));
+		return CONFIG.brailleInputModeKeys.map(
+			(name, i) => new BrailleKey(name, dots[i]),
+		);
 	}
 
 	#switchMode() {
@@ -84,8 +159,30 @@ class App {
 		} else {
 			this.inputMode = InputMode.BRAILLE;
 		}
+
 		this.inputValue = this.output.textContent;
 		setCaretPosition(this.input, this.inputValue.length);
 		this.input.focus();
+	}
+}
+
+class BrailleKey {
+	#dot;
+	#wasPressed;
+
+	constructor(name, dot) {
+		this.name = name;
+		this.pressed = false;
+		this.#wasPressed = false;
+		this.#dot = dot;
+	}
+
+	set wasPressed(value) {
+		this.#wasPressed = value;
+		toggleClass(this.#dot, "active", value);
+	}
+
+	get wasPressed() {
+		return this.#wasPressed;
 	}
 }
