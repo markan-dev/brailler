@@ -91,7 +91,15 @@
 	padding: 0.1rem 0.6rem;
 }
 
-.translator .token:not(.UNKNOWN).hovered,
+.translator .token.UNKNOWN {
+	--highlight-color: var(--error-color);
+}
+
+.translator .token.WHITESPACE {
+	--highlight-color: transparent;
+}
+
+.translator .token.hovered,
 .translator .title .braille {
 	color: var(--highlight-color);
 	text-decoration: underline;

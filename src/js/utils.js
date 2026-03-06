@@ -28,3 +28,11 @@ function toggleClass(node, cls, includes) {
 		node.classList.remove(cls);
 	}
 }
+
+function readMatching(input, pos, regex) {
+	let value = input[pos++];
+	while (pos < input.length && regex.test(input[pos])) {
+		value += input[pos++];
+	}
+	return value;
+}
