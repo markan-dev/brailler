@@ -1,6 +1,5 @@
 # TO-DO
 
-- split styles
 - grid
 - normal -> black-print
 - black-print lexer

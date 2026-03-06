@@ -1,5 +1,10 @@
 @import "./banner.css";
+@import "./braille_input_display.css";
 @import "./footer.css";
+@import "./input.css";
+@import "./status_bar.css";
+@import "./switch_mode_btn.css";
+@import "./token.css";
 @import "./translator.css";
 @import "./vars.css";
 

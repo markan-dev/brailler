@@ -1,0 +1,24 @@
+.translator[data-input-mode="NORMAL"] .input.right,
+.translator[data-input-mode="BRAILLE"] .input.left {
+	font-family: var(--braille-font-family);
+}
+
+.input {
+	flex: 1 0 0;
+	height: 50vh;
+	font-size: x-large;
+	font-family: inherit;
+	padding: 0.5rem;
+	margin: 0;
+	border: var(--border);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	overflow-y: scroll;
+	outline: none;
+	box-shadow: var(--box-shadow);
+	cursor: default;
+}
+
+.input:focus-visible {
+	border-color: var(--mode-color);
+}

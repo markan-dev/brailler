@@ -1,0 +1,25 @@
+.token.NUMBER {
+	color: #d19a66;
+}
+
+.token.OPERATOR {
+	color: #c678dd;
+}
+
+.token {
+	--highlight-color: #e5c07b;
+}
+
+.token.UNKNOWN {
+	--highlight-color: #e06c75;
+}
+
+.token.WHITESPACE {
+	--highlight-color: transparent;
+}
+
+.token.hovered,
+.title .braille {
+	color: var(--highlight-color);
+	text-decoration: underline;
+}

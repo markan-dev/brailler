@@ -1,0 +1,18 @@
+.status-bar {
+	font-size: x-large;
+	user-select: none;
+	background-color: var(--status-bg-color);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.status-bar .mode-display {
+	background-color: var(--mode-color);
+	color: var(--bg-color);
+}
+
+.status-bar .mode-display,
+.status-bar .char-count-display {
+	padding: 0.1rem 0.6rem;
+}

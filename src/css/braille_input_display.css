@@ -1,0 +1,19 @@
+.braille-input-display {
+	position: absolute;
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(3, 1.2rem);
+	grid-auto-columns: 1.2rem;
+	gap: 0.7rem;
+	bottom: 0.7rem;
+}
+
+.braille-input-display .dot {
+	border: var(--border);
+	border-radius: 50%;
+	box-shadow: var(--box-shadow);
+}
+
+.braille-input-display .dot.active {
+	background-color: var(--braille-dot-color);
+}
