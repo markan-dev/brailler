@@ -1,8 +1,6 @@
 # TO-DO
 
-- grid
-- normal -> black-print
-- black-print lexer
-- black-print translator
+- blackprint lexer
+- blackprint translator
 - braille lexer
 - braille translator

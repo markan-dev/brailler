@@ -1,4 +1,4 @@
-const NORMAL_TOKEN_REGEXES = {
+const BLACKPRINT_TOKEN_REGEXES = Object.freeze({
 	[TokenType.WORD]: /[a-ząćęłńóśźż]/i,
 	[TokenType.NUMBER]: /\d/,
 	[TokenType.WHITESPACE]: /\s/,
@@ -6,14 +6,14 @@ const NORMAL_TOKEN_REGEXES = {
 	[TokenType.OPERATOR]: /[+\-*/]/,
 	[TokenType.PUNCTATION]: /[.,:;]/,
 	[TokenType.PARENTHESIS]: /[()]/,
-};
+});
 
-function normalLexer(input) {
+function blackprintLexer(input) {
 	const tokens = [];
 	let i = 0;
 	while (i < input.length) {
 		let value = "";
-		for (const [tokenType, regex] of Object.entries(NORMAL_TOKEN_REGEXES)) {
+		for (const [tokenType, regex] of Object.entries(BLACKPRINT_TOKEN_REGEXES)) {
 			if (regex.test(input[i])) {
 				value = readMatching(input, i, regex);
 				tokens.push(new Token(tokenType, value));

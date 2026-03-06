@@ -1,17 +1,17 @@
 const TRANSLATORS = Object.freeze({
-	[InputMode.NORMAL]: normalTranslator,
+	[InputMode.BLACKPRINT]: blackprintTranslator,
 	[InputMode.BRAILLE]: brailleTranslator,
 });
 
 const LEXERS = Object.freeze({
-	[InputMode.NORMAL]: normalLexer,
+	[InputMode.BLACKPRINT]: blackprintLexer,
 	[InputMode.BRAILLE]: brailleLexer,
 });
 
-const CHAR_VALIDATORS = {
-	[InputMode.NORMAL]: normalCharValidator,
+const CHAR_VALIDATORS = Object.freeze({
+	[InputMode.BLACKPRINT]: blackprintCharValidator,
 	[InputMode.BRAILLE]: brailleCharValidator,
-};
+});
 
 class App {
 	#inputMode;
@@ -66,6 +66,8 @@ class App {
 		this.#inputMode = value;
 		this.modeDisplay.textContent = value;
 		this.translator.setAttribute("data-input-mode", value);
+		toggleClass(this.input, "braille", value === InputMode.BRAILLE);
+		toggleClass(this.output, "braille", value !== InputMode.BRAILLE);
 
 		for (const key of this.#brailleKeys) {
 			key.reset();
@@ -141,7 +143,7 @@ class App {
 
 	#switchMode() {
 		if (this.inputMode === InputMode.BRAILLE) {
-			this.inputMode = InputMode.NORMAL;
+			this.inputMode = InputMode.BLACKPRINT;
 		} else {
 			this.inputMode = InputMode.BRAILLE;
 		}

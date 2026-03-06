@@ -15,11 +15,11 @@
 		<script src="./src/js/token_type.js"></script>
 		<script src="./src/js/token.js"></script>
 		<script src="./src/js/char_validator/braille.js"></script>
-		<script src="./src/js/char_validator/normal.js"></script>
+		<script src="./src/js/char_validator/blackprint.js"></script>
 		<script src="./src/js/lexer/braille.js"></script>
-		<script src="./src/js/lexer/normal.js"></script>
+		<script src="./src/js/lexer/blackprint.js"></script>
 		<script src="./src/js/translator/braille.js"></script>
-		<script src="./src/js/translator/normal.js"></script>
+		<script src="./src/js/translator/blackprint.js"></script>
 		<script src="./src/js/app.js"></script>
 		<script defer src="./src/js/main.js"></script>
 	</head>
@@ -28,18 +28,18 @@
 			<div class="translator" id="translator">
 				<h1 class="banner">
 					<span class="title">
-						<span class="normal">Brailler</span>
+						<span class="blackprint">Brailler</span>
 						<span class="braille">⠠⠃⠗⠁⠊⠇⠇⠑⠗</span>
 					</span>
 				</h1>
 				<div class="input-container">
-					<pre class="input left" autofocus contenteditable spellcheck="false" id="input"></pre>
+					<pre class="input" autofocus contenteditable spellcheck="false" id="input"></pre>
 					<div title="Switch mode" tabindex=0 id="switch-mode-btn" class="switch-mode-btn">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 							<path d="M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z"/>
 						</svg>
 					</div>
-					<pre class="input right" id="output"></pre>
+					<pre class="input" id="output"></pre>
 					<div id="braille-input-display" class="braille-input-display">
 						<div class="dot"></div>
 						<div class="dot"></div>

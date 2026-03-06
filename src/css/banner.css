@@ -11,7 +11,7 @@
 	cursor: default;
 }
 
-.banner .title .normal {
+.banner .title .blackprint {
 	font-size: xxx-large;
 }
 
@@ -25,6 +25,6 @@
 	display: initial;
 }
 
-.banner .title:hover .normal {
+.banner .title:hover .blackprint {
 	display: none;
 }

@@ -20,7 +20,7 @@ function brailleCharFromLetter(c) {
 	return BRAILLE_CHARS[c];
 }
 
-const BRAILLE_CHARS = {
+const BRAILLE_CHARS = Object.freeze({
 	" ": brailleCharFromPattern(`
 		. .
 		. .
@@ -201,4 +201,4 @@ const BRAILLE_CHARS = {
 		0 .
 		0 0
 	`),
-};
+});

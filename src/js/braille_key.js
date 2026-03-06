@@ -4,9 +4,12 @@ class BrailleKey {
 
 	constructor(name, dot) {
 		this.name = name;
+		this.#dot = dot;
+
 		this.pressed = false;
 		this.#wasPressed = false;
-		this.#dot = dot;
+
+		this.#dot.title = this.name;
 	}
 
 	set wasPressed(value) {

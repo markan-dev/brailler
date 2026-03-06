@@ -1,8 +1,3 @@
-.translator[data-input-mode="NORMAL"] .input.right,
-.translator[data-input-mode="BRAILLE"] .input.left {
-	font-family: var(--braille-font-family);
-}
-
 .input {
 	flex: 1 0 0;
 	height: 50vh;
@@ -17,6 +12,10 @@
 	outline: none;
 	box-shadow: var(--box-shadow);
 	cursor: default;
+}
+
+.input.braille {
+	font-family: var(--braille-font-family);
 }
 
 .input:focus-visible {

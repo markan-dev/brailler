@@ -5,8 +5,8 @@
 	width: 90%;
 }
 
-.translator[data-input-mode="NORMAL"] {
-	--mode-color: var(--normal-mode-color);
+.translator[data-input-mode="BLACKPRINT"] {
+	--mode-color: var(--blackprint-mode-color);
 }
 
 .translator[data-input-mode="BRAILLE"] {

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", main);
 
 function main() {
-	new App(InputMode.NORMAL, ["f", "d", "s", "j", "k", "l"]);
+	new App(InputMode.BLACKPRINT, ["f", "d", "s", "j", "k", "l"]);
 }

@@ -1,4 +1,4 @@
 const InputMode = Object.freeze({
-	NORMAL: "NORMAL",
+	BLACKPRINT: "BLACKPRINT",
 	BRAILLE: "BRAILLE",
 });

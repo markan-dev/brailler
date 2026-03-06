@@ -8,10 +8,10 @@ class Token {
 	}
 }
 
-function createTokenNode(t) {
+function createTokenNode(token) {
 	const node = document.createElement("span");
-	node.textContent = t.value;
-	node.classList.add("token", t.type);
+	node.textContent = token.value;
+	node.classList.add("token", token.type);
 	return node;
 }
 
