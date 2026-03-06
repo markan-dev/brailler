@@ -1,13 +1,3 @@
-const TokenType = Object.freeze({
-	WORD: "WORD",
-	NUMBER: "NUMBER",
-	WHITESPACE: "WHITESPACE",
-	OPERATOR: "OPERATOR",
-	PUNCTATION: "PUNCTATION",
-	PARENTHESIS: "PARENTHESIS",
-	UNKNOWN: "UNKNOWN",
-});
-
 class Token {
 	type;
 	value;

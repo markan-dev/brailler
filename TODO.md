@@ -1,6 +1,5 @@
 # TO-DO
 
-- TokenType separate file
 - split styles
 - grid
 - normal -> black-print
