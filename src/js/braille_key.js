@@ -39,3 +39,9 @@ class BrailleKey {
 		}
 	}
 }
+
+function createBrailleKeys(keyNames) {
+	const display = document.getElementById("braille-input-display");
+	const dots = Array.from(display.getElementsByClassName("dot"));
+	return zip(keyNames, dots).map(([key, dot]) => new BrailleKey(key, dot));
+}

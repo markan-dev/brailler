@@ -16,8 +16,10 @@ const CHAR_VALIDATORS = Object.freeze({
 class App {
 	#inputMode;
 	#brailleKeys;
+	#storeInputMode;
+	#storeInputValue;
 
-	constructor(inputMode, brailleKeys) {
+	constructor(config) {
 		this.translator = document.getElementById("translator");
 		this.input = document.getElementById("input");
 		this.switchModeBtn = document.getElementById("switch-mode-btn");
@@ -31,9 +33,11 @@ class App {
 		this.switchModeBtn.addEventListener("click", this.#switchMode.bind(this));
 		this.switchModeBtn.addEventListener("keydown", handleBtnClick);
 
-		this.#brailleKeys = this.#createBrailleKeys(brailleKeys);
-		this.inputMode = getStorageItem("inputMode") ?? inputMode;
-		this.inputValue = getStorageItem("inputValue") ?? "";
+		this.#brailleKeys = createBrailleKeys(config.brailleKeyNames);
+		this.#storeInputMode = config.storeInputMode;
+		this.#storeInputValue = config.storeInputValue;
+		this.inputMode = config.inputMode;
+		this.inputValue = config.inputValue;
 		this.caretPosition = this.inputValue.length;
 	}
 
@@ -41,7 +45,7 @@ class App {
 		const prevCaretPos = this.caretPosition;
 		const filtered = filterString(value, CHAR_VALIDATORS[this.inputMode]);
 		this.charCountDisplay.textContent = filtered.length;
-		setStorageItem("inputValue", filtered);
+		this.#storeInputValue(filtered);
 
 		const inputTokens = LEXERS[this.inputMode](filtered);
 		const outputTokens = TRANSLATORS[this.inputMode](inputTokens);
@@ -62,10 +66,11 @@ class App {
 	}
 
 	set inputMode(value) {
-		setStorageItem("inputMode", value);
 		this.#inputMode = value;
 		this.modeDisplay.textContent = value;
 		this.translator.setAttribute("data-input-mode", value);
+		this.#storeInputMode(value);
+
 		toggleClass(this.input, "braille", value === InputMode.BRAILLE);
 		toggleClass(this.output, "braille", value !== InputMode.BRAILLE);
 
@@ -133,12 +138,6 @@ class App {
 		this.inputValue = withSubstr(this.inputValue, value, prevCaretPos);
 		const offset = this.inputValue.length - prevValueLength;
 		this.caretPosition = prevCaretPos + offset;
-	}
-
-	#createBrailleKeys(keys) {
-		const display = document.getElementById("braille-input-display");
-		const dots = Array.from(display.getElementsByClassName("dot"));
-		return zip(keys, dots).map(([key, dot]) => new BrailleKey(key, dot));
 	}
 
 	#switchMode() {

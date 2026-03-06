@@ -20,185 +20,191 @@ function brailleCharFromLetter(c) {
 	return BRAILLE_CHARS[c];
 }
 
-const BRAILLE_CHARS = Object.freeze({
-	" ": brailleCharFromPattern(`
+function createBrailleChars(patterns) {
+	return Object.fromEntries(
+		Object.entries(patterns).map(([c, p]) => [c, brailleCharFromPattern(p)]),
+	);
+}
+
+const BRAILLE_CHARS = createBrailleChars({
+	" ": `
 		. .
 		. .
 		. .
-	`),
-	a: brailleCharFromPattern(`
+	`,
+	a: `
 		0 .
 		. .
 		. .
-	`),
-	b: brailleCharFromPattern(`
+	`,
+	b: `
 		0 .
 		0 .
 		. .
-	`),
-	c: brailleCharFromPattern(`
+	`,
+	c: `
 		0 0
 		. .
 		. .
-	`),
-	d: brailleCharFromPattern(`
+	`,
+	d: `
 		0 0
 		. 0
 		. .
-	`),
-	e: brailleCharFromPattern(`
+	`,
+	e: `
 		0 .
 		. 0
 		. .
-	`),
-	f: brailleCharFromPattern(`
+	`,
+	f: `
 		0 0
 		0 .
 		. .
-	`),
-	g: brailleCharFromPattern(`
+	`,
+	g: `
 		0 0
 		0 0
 		. .
-	`),
-	h: brailleCharFromPattern(`
+	`,
+	h: `
 		0 .
 		0 0
 		. .
-	`),
-	i: brailleCharFromPattern(`
+	`,
+	i: `
 		. 0
 		0 .
 		. .
-	`),
-	j: brailleCharFromPattern(`
+	`,
+	j: `
 		. 0
 		0 0
 		. .
-	`),
-	k: brailleCharFromPattern(`
+	`,
+	k: `
 		0 .
 		. .
 		0 .
-	`),
-	l: brailleCharFromPattern(`
+	`,
+	l: `
 		0 .
 		0 .
 		0 .
-	`),
-	m: brailleCharFromPattern(`
+	`,
+	m: `
 		0 0
 		. .
 		0 .
-	`),
-	n: brailleCharFromPattern(`
+	`,
+	n: `
 		0 0
 		. 0
 		0 .
-	`),
-	o: brailleCharFromPattern(`
+	`,
+	o: `
 		0 .
 		. 0
 		0 .
-	`),
-	p: brailleCharFromPattern(`
+	`,
+	p: `
 		0 0
 		0 .
 		0 .
-	`),
-	q: brailleCharFromPattern(`
+	`,
+	q: `
 		0 0
 		0 0
 		0 .
-	`),
-	r: brailleCharFromPattern(`
+	`,
+	r: `
 		0 .
 		0 0
 		0 .
-	`),
-	s: brailleCharFromPattern(`
+	`,
+	s: `
 		. 0
 		0 .
 		0 .
-	`),
-	t: brailleCharFromPattern(`
+	`,
+	t: `
 		. 0
 		0 0
 		0 .
-	`),
-	u: brailleCharFromPattern(`
+	`,
+	u: `
 		0 .
 		. .
 		0 0
-	`),
-	v: brailleCharFromPattern(`
+	`,
+	v: `
 		0 .
 		0 .
 		0 0
-	`),
-	w: brailleCharFromPattern(`
+	`,
+	w: `
 		. 0
 		0 0
 		. 0
-	`),
-	x: brailleCharFromPattern(`
+	`,
+	x: `
 		0 0
 		. .
 		0 0
-	`),
-	y: brailleCharFromPattern(`
+	`,
+	y: `
 		0 0
 		. 0
 		0 0
-	`),
-	z: brailleCharFromPattern(`
+	`,
+	z: `
 		0 .
 		. 0
 		0 0
-	`),
-	ą: brailleCharFromPattern(`
+	`,
+	ą: `
 		0 .
 		. .
 		. 0
-	`),
-	ć: brailleCharFromPattern(`
+	`,
+	ć: `
 		0 0
 		. .
 		. 0
-	`),
-	ę: brailleCharFromPattern(`
+	`,
+	ę: `
 		0 .
 		. 0
 		. 0
-	`),
-	ł: brailleCharFromPattern(`
+	`,
+	ł: `
 		0 .
 		0 .
 		. 0
-	`),
-	ń: brailleCharFromPattern(`
+	`,
+	ń: `
 		0 0
 		. 0
 		. 0
-	`),
-	ó: brailleCharFromPattern(`
+	`,
+	ó: `
 		. 0
 		. .
 		0 0
-	`),
-	ś: brailleCharFromPattern(`
+	`,
+	ś: `
 		. 0
 		0 .
 		. 0
-	`),
-	ź: brailleCharFromPattern(`
+	`,
+	ź: `
 		. 0
 		0 .
 		0 0
-	`),
-	ż: brailleCharFromPattern(`
+	`,
+	ż: `
 		0 0
 		0 .
 		0 0
-	`),
+	`,
 });
