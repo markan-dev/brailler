@@ -1,3 +1,3 @@
 function blackprintCharValidator(char) {
-	return /[\w\d\n +\-*/.,:;()]/.test(char);
+	return /[a-ząćęłńóśźż\d\n +\-*/.,:;()]/i.test(char);
 }
