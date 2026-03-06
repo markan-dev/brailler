@@ -1,9 +1,10 @@
 # TO-DO
 
+- TokenType separate file
+- split styles
+- grid
 - normal -> black-print
-- logo
-
-- braille lexer
-- braille translator
 - black-print lexer
 - black-print translator
+- braille lexer
+- braille translator
