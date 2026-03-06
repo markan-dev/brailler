@@ -1,7 +1,11 @@
 const NORMAL_TOKEN_REGEXES = {
-	[TokenType.WORD]: /[A-Za-ząćęłńóśźż]/,
+	[TokenType.WORD]: /[a-ząćęłńóśźż]/i,
 	[TokenType.NUMBER]: /\d/,
 	[TokenType.WHITESPACE]: /\s/,
+
+	[TokenType.OPERATOR]: /[+\-*/]/,
+	[TokenType.PUNCTATION]: /[.,:;]/,
+	[TokenType.PARENTHESIS]: /[()]/,
 };
 
 function normalLexer(input) {

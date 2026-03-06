@@ -91,8 +91,20 @@
 	padding: 0.1rem 0.6rem;
 }
 
+.translator .token.NUMBER {
+	color: #d19a66;
+}
+
+.translator .token.OPERATOR {
+	color: #c678dd;
+}
+
+.translator .token {
+	--highlight-color: #e5c07b;
+}
+
 .translator .token.UNKNOWN {
-	--highlight-color: var(--error-color);
+	--highlight-color: #e06c75;
 }
 
 .translator .token.WHITESPACE {
