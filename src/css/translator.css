@@ -13,7 +13,7 @@
 	--mode-color: var(--braille-mode-color);
 }
 
-.translator .input-container {
+.translator .input-section {
 	display: flex;
 	align-items: center;
 	justify-content: center;
