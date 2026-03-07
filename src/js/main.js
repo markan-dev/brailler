@@ -7,7 +7,7 @@ function getInputValue() {
 function getInputMode() {
 	const mode = getStorageItem("inputMode");
 	const validValues = Object.values(InputMode);
-	return validValues.includes(mode) ? mode : InputMode.BLACKPRINT;
+	return validValues.includes(mode) ? mode : InputMode.BRAILLE;
 }
 
 function main() {
