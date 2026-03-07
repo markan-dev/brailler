@@ -1,30 +1,26 @@
-.banner {
+.title {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	height: 2rem;
-	margin: 0;
 	font-weight: normal;
-}
-
-.banner .title {
 	cursor: default;
 }
 
-.banner .title .blackprint {
+.title .blackprint {
 	font-size: xxx-large;
 }
 
-.banner .title .braille {
+.title .braille {
 	display: none;
 	font-size: xx-large;
 	font-family: var(--braille-font-family);
 }
 
-.banner .title:hover .braille {
+.title:hover .braille {
 	display: initial;
 }
 
-.banner .title:hover .blackprint {
+.title:hover .blackprint {
 	display: none;
 }
