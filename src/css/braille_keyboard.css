@@ -1,0 +1,23 @@
+.braille-keyboard {
+	--dot-size: 1.8rem;
+	align-self: center;
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(3, var(--dot-size));
+	grid-auto-columns: var(--dot-size);
+	gap: 0.8rem;
+}
+
+.braille-keyboard .dot {
+	border: var(--border);
+	border-radius: 50%;
+	box-shadow: var(--box-shadow);
+	display: grid;
+	place-content: center;
+	font-weight: bold;
+}
+
+.braille-keyboard .dot.active {
+	background-color: var(--braille-dot-color);
+	color: var(--bg-color);
+}

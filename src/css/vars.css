@@ -2,13 +2,14 @@
 	--bg-color: #282c34;
 	--border-color: #404653;
 	--border: 2px solid var(--border-color);
-	--box-shadow: 0 0 5px 0 #222222;
+	--box-shadow: 0 0 5px 0 #232327;
 	--braille-font-family: serif;
-	--braille-mode-color: #98c379;
+	--literary-notation-color: #61afef;
+	--matematical-notation-color: #98c379;
+	--chemical-notation-color: #c678dd;
 	--braille-dot-color: #e06c75;
 	--font-color: #c7cbd3;
 	--font-family: monospace;
 	--highlight-color: #e5c07b;
-	--blackprint-mode-color: #61afef;
 	--status-bg-color: #30353e;
 }

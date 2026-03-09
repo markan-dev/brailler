@@ -1,10 +1,14 @@
 # TO-DO
 
-- copying text to clipboard
-- importing from file
-- exporting to file
+- notation switcher
+- token hover
+- copied feedback
+- better braille font
+- download as brf file
+- load brf file
 - help modal
+- line numbers
+- auto scroll
 
-- blackprint translator
 - braille lexer
 - braille translator

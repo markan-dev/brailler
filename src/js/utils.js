@@ -14,14 +14,15 @@ function filterString(str, filter) {
 	return str.split("").filter(filter).join("");
 }
 
-function handleBtnClick(e) {
-	if (["Enter", " "].includes(e.key)) {
-		e.target.click();
-		e.preventDefault();
-	}
+function setStorageItem(key, value) {
+	localStorage.setItem(key, JSON.stringify(value));
 }
 
-function toggleClass(node, cls, includes) {
+function getStorageItem(key) {
+	return JSON.parse(localStorage.getItem(key));
+}
+
+function setClass(node, cls, includes) {
 	if (includes) {
 		node.classList.add(cls);
 	} else {
@@ -29,10 +30,8 @@ function toggleClass(node, cls, includes) {
 	}
 }
 
-function readMatching(input, pos, regex) {
-	let value = input[pos++];
-	while (pos < input.length && regex.test(input[pos])) {
-		value += input[pos++];
+function addEventListeners(node, listeners) {
+	for (const [type, callback] of Object.entries(listeners)) {
+		node.addEventListener(type, callback);
 	}
-	return value;
 }

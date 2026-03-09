@@ -1,0 +1,5 @@
+const Notation = Object.freeze({
+	LITERARY: "LITERARY",
+	MATHEMATICAL: "MATHEMATICAL",
+	CHEMICAL: "CHEMICAL",
+});

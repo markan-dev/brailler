@@ -1,0 +1,7 @@
+.preview {
+	padding: 0.5rem;
+	cursor: default;
+	overflow-y: scroll;
+	border: var(--border);
+	box-shadow: var(--box-shadow);
+}

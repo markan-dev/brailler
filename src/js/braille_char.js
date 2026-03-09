@@ -20,6 +20,14 @@ function brailleCharFromLetter(c) {
 	return BRAILLE_CHARS[c];
 }
 
+function isBrailleChar(char) {
+	if (char === "\n") {
+		return true;
+	}
+	const code = char.codePointAt(0);
+	return code >= BRAILLE_ASCII_POSITION && code <= BRAILLE_ASCII_END;
+}
+
 function createBrailleChars(patterns) {
 	return Object.fromEntries(
 		Object.entries(patterns).map(([c, p]) => [c, brailleCharFromPattern(p)]),

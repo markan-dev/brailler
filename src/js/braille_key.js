@@ -9,12 +9,12 @@ class BrailleKey {
 		this.pressed = false;
 		this.#wasPressed = false;
 
-		this.#dot.title = this.name;
+		this.#dot.textContent = this.name.toUpperCase();
 	}
 
 	set wasPressed(value) {
 		this.#wasPressed = value;
-		toggleClass(this.#dot, "active", value);
+		setClass(this.#dot, "active", value);
 	}
 
 	get wasPressed() {
@@ -38,10 +38,4 @@ class BrailleKey {
 			this.pressed = false;
 		}
 	}
-}
-
-function createBrailleKeys(keyNames) {
-	const display = document.getElementById("braille-input-display");
-	const dots = Array.from(display.getElementsByClassName("dot"));
-	return zip(keyNames, dots).map(([key, dot]) => new BrailleKey(key, dot));
 }

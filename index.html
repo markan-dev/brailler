@@ -6,51 +6,57 @@
 		<title>Brailler</title>
 		<link rel="stylesheet" href="./src/css/style.css">
 		<link rel="icon" href="./src/img/logo.png">
-		<script src="./src/js/storage.js"></script>
 		<script src="./src/js/utils.js"></script>
+		<script src="./src/js/signal.js"></script>
 		<script src="./src/js/file.js"></script>
-		<script src="./src/js/input_mode.js"></script>
+		<script src="./src/js/preview.js"></script>
+		<script src="./src/js/notation.js"></script>
 		<script src="./src/js/braille_key.js"></script>
+		<script src="./src/js/braille_keyboard.js"></script>
+		<script src="./src/js/braille_textarea.js"></script>
 		<script src="./src/js/braille_char.js"></script>
+		<script src="./src/js/status_bar.js"></script>
 		<script src="./src/js/caret.js"></script>
 		<script src="./src/js/token_type.js"></script>
 		<script src="./src/js/token.js"></script>
-		<script src="./src/js/char_validator/braille.js"></script>
-		<script src="./src/js/char_validator/blackprint.js"></script>
-		<script src="./src/js/lexer/braille.js"></script>
-		<script src="./src/js/lexer/blackprint.js"></script>
-		<script src="./src/js/translator/braille.js"></script>
-		<script src="./src/js/translator/blackprint.js"></script>
-		<script src="./src/js/app.js"></script>
+		<script src="./src/js/lex.js"></script>
+		<script src="./src/js/translate.js"></script>
 		<script defer src="./src/js/main.js"></script>
 	</head>
 	<body>
 		<main>
-			<div class="translator" id="translator">
+			<div class="translator">
 				<div class="title">
-					<span class="blackprint">Brailler</span>
-					<span class="braille">⠠⠃⠗⠁⠊⠇⠇⠑⠗</span>
-				</div>
-				<div class="input-section">
-					<pre class="input" autofocus contenteditable spellcheck="false" id="input"></pre>
-					<div title="Switch mode" tabindex=0 id="switch-mode-btn" class="switch-mode-btn">
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-							<path d="M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z"/>
-						</svg>
-					</div>
-					<pre class="input" id="output"></pre>
-					<div id="braille-input-display" class="braille-input-display">
-						<div class="dot"></div>
-						<div class="dot"></div>
-						<div class="dot"></div>
-						<div class="dot"></div>
-						<div class="dot"></div>
-						<div class="dot"></div>
+					<div class="title-text">
+						<span class="blackprint">Brailler</span>
+						<span class="braille">⠠⠃⠗⠁⠊⠇⠇⠑⠗</span>
 					</div>
 				</div>
-				<div class="status-bar">
-					<div id="mode-display" class="mode-display"></div>
-					<div id="char-count-display" class="char-count-display"></div>
+				<section class="input-section">
+					<div id="braille-textarea" class="braille-textarea">
+						<pre class="content" autofocus contenteditable spellcheck="false"></pre>
+						<div class="action-buttons">
+							<div class="button clear-button" title="Clear">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+							</div>
+							<div class="button copy-button" title="Copy to clipboard">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
+							</div>
+						</div>
+					</div>
+					<div id="braille-keyboard" class="braille-keyboard">
+						<div class="dot"></div>
+						<div class="dot"></div>
+						<div class="dot"></div>
+						<div class="dot"></div>
+						<div class="dot"></div>
+						<div class="dot"></div>
+					</div>
+					<div id="preview" class="preview"></div>
+				</section>
+				<div id="status-bar" class="status-bar">
+					<div class="notation"></div>
+					<div class="char-count"></div>
 				</div>
 			</div>
 		</main>

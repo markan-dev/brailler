@@ -7,12 +7,12 @@
 	align-items: center;
 }
 
-.status-bar .mode-display {
+.status-bar .notation {
 	background-color: var(--mode-color);
 	color: var(--bg-color);
 }
 
-.status-bar .mode-display,
-.status-bar .char-count-display {
+.status-bar .notation,
+.status-bar .char-count {
 	padding: 0.1rem 0.6rem;
 }

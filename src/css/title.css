@@ -7,20 +7,20 @@
 	cursor: default;
 }
 
-.title .blackprint {
+.title-text .blackprint {
 	font-size: xxx-large;
 }
 
-.title .braille {
+.title-text .braille {
 	display: none;
 	font-size: xx-large;
 	font-family: var(--braille-font-family);
 }
 
-.title:hover .braille {
+.title-text:hover .braille {
 	display: initial;
 }
 
-.title:hover .blackprint {
+.title-text:hover .blackprint {
 	display: none;
 }

@@ -1,0 +1,31 @@
+.braille-textarea {
+	position: relative;
+	box-shadow: var(--box-shadow);
+}
+
+.braille-textarea .content {
+	position: absolute;
+	inset: 0;
+	font-size: x-large;
+	font-family: var(--braille-font-family);
+	padding: 0.5rem;
+	margin: 0;
+	border: var(--border);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	overflow-y: scroll;
+	outline: none;
+	cursor: default;
+}
+
+.braille-textarea .action-buttons {
+	display: none;
+}
+
+.braille-textarea:hover .action-buttons {
+	display: flex;
+}
+
+.braille-textarea .content:focus-visible {
+	border-color: var(--mode-color);
+}

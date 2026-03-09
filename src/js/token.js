@@ -6,34 +6,11 @@ class Token {
 		this.type = type;
 		this.value = value;
 	}
-}
 
-function createTokenNode(token) {
-	const node = document.createElement("span");
-	node.textContent = token.value;
-	node.classList.add("token", token.type);
-	return node;
-}
-
-function createTokenNodes(inputTokens, outputTokens) {
-	const inputNodes = inputTokens.map(createTokenNode);
-	const outputNodes = outputTokens.map(createTokenNode);
-
-	for (const [inputNode, outputNode] of zip(inputNodes, outputNodes)) {
-		const nodes = [inputNode, outputNode];
-		const hover = (includes) => (_) => {
-			for (const node of nodes) toggleClass(node, "hovered", includes);
-		};
-
-		for (const node of nodes) {
-			node.addEventListener("mouseover", hover(true));
-			node.addEventListener("mouseout", hover(false));
-		}
+	asNode() {
+		const node = document.createElement("span");
+		node.textContent = this.value;
+		node.classList.add("token", this.type);
+		return node;
 	}
-
-	return [inputNodes, outputNodes].map(withBr);
-}
-
-function withBr(nodes) {
-	return [...nodes, document.createElement("br")];
 }
