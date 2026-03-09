@@ -4,11 +4,12 @@
 - token hover
 - copied feedback
 - better braille font
+- undo history
+- line numbers
+- auto scroll
 - download as brl file
 - load brl file
 - help modal
-- line numbers
-- auto scroll
 
 - braille lexer
 - braille translator
