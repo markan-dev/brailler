@@ -27,5 +27,5 @@
 }
 
 .braille-textarea .content:focus-visible {
-	border-color: var(--mode-color);
+	border-color: var(--notation-color);
 }
