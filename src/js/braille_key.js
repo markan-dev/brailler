@@ -3,7 +3,7 @@ class BrailleKey {
 	#wasPressed;
 
 	constructor(name, dot) {
-		this.name = name;
+		this.name = name.toLowerCase();
 		this.#dot = dot;
 
 		this.pressed = false;
@@ -27,14 +27,14 @@ class BrailleKey {
 	}
 
 	keydown(keyName) {
-		if (keyName === this.name) {
+		if (keyName.toLowerCase() === this.name) {
 			this.pressed = true;
 			this.wasPressed = true;
 		}
 	}
 
 	keyup(keyName) {
-		if (keyName === this.name) {
+		if (keyName.toLowerCase() === this.name) {
 			this.pressed = false;
 		}
 	}
