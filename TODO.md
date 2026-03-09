@@ -11,5 +11,5 @@
 - load brl file
 - help modal
 
-- braille lexer
-- braille translator
+- lexer
+- translator
