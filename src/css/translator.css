@@ -16,8 +16,8 @@
 	--notation-color: var(--literary-notation-color);
 }
 
-.translator[data-notation="MATEMATICAL"] {
-	--notation-color: var(--matematical-notation-color);
+.translator[data-notation="MATHEMATICAL"] {
+	--notation-color: var(--mathematical-notation-color);
 }
 
 .translator[data-notation="CHEMICAL"] {

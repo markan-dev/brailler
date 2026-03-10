@@ -1,51 +1,55 @@
 class BrailleTextArea {
-	#content;
+	#node;
 	#tokens;
+	#lexer;
 
 	valueChanged;
 	keyDown;
 	keyUp;
 
-	constructor(node) {
-		this.#content = node.querySelector(".content");
+	constructor(node, maxLength, lexer) {
+		this.#node = node;
 		this.#tokens = [];
+		this.#lexer = (value) =>
+			lexer(
+				value
+					.split("")
+					.filter((c) => isBrailleChar(c) || c === "\n")
+					.slice(0, maxLength)
+					.join(""),
+			);
+
 		this.valueChanged = new Signal();
 		this.keyDown = new Signal();
 		this.keyUp = new Signal();
 
-		addEventListeners(this.#content, {
+		addEventListeners(this.#node, {
 			input: (_) => (this.value = this.value),
 			keydown: (e) => this.keyDown.emit(e.key),
 			keyup: (e) => this.keyUp.emit(e.key),
 		});
-
-		const clearBtn = node.querySelector(".clear-button");
-		const copyBtn = node.querySelector(".copy-button");
-
-		clearBtn.addEventListener("click", (_) => (this.value = ""));
-		copyBtn.addEventListener("click", this.#copyValue.bind(this));
 	}
 
 	set value(value) {
-		const filtered = filterString(value, isBrailleChar);
-		const prevCaretPos = this.caretPosition;
-		this.tokens = lex(filtered);
-		const offset = filtered.length - value.length;
-		if (document.activeElement === this.#content) {
-			this.caretPosition = clamp(prevCaretPos + offset, 0, filtered.length);
+		const prevCaretPosition = this.caretPosition;
+		const prevValueLength = this.value.length;
+		this.tokens = this.#lexer(value);
+		if (this.hasFocus()) {
+			const offset = this.value.length - prevValueLength;
+			this.caretPosition = prevCaretPosition + offset;
 		}
-		this.valueChanged.emit(filtered, this.tokens);
+		this.valueChanged.emit(this.value);
 	}
 
 	get value() {
-		return this.#content.textContent;
+		return this.#node.textContent;
 	}
 
 	set tokens(value) {
 		this.#tokens = value;
 		const tokenNodes = value.map((t) => t.asNode());
 		const lineBreak = document.createElement("br");
-		this.#content.replaceChildren(...tokenNodes, lineBreak);
+		this.#node.replaceChildren(...tokenNodes, lineBreak);
 	}
 
 	get tokens() {
@@ -53,22 +57,18 @@ class BrailleTextArea {
 	}
 
 	set caretPosition(value) {
-		setCaretPosition(this.#content, value);
+		setCaretPosition(this.#node, value);
 	}
 
 	get caretPosition() {
-		return getCaretPosition(this.#content);
+		return getCaretPosition(this.#node);
 	}
 
 	write(value) {
-		const prevCaretPosision = this.caretPosition;
-		const prevValueLength = this.value.length;
-		this.value = withSubstr(this.value, value, prevCaretPosision);
-		const offset = this.value.length - prevValueLength;
-		this.caretPosition = prevCaretPosision + offset;
+		this.value = withSubstr(this.value, value, this.caretPosition);
 	}
 
-	#copyValue() {
-		navigator.clipboard.writeText(this.value);
+	hasFocus() {
+		return this.#node === document.activeElement;
 	}
 }

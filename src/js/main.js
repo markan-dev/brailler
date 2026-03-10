@@ -1,27 +1,47 @@
 document.addEventListener("DOMContentLoaded", main);
 
+function getTextAreaValue() {
+	return getStorageItem("textAreaValue") ?? "";
+}
+
+function getNotation() {
+	const notation = getStorageItem("notation") ?? "";
+	if (notation in Object.keys(BrailleNotation)) {
+		return notation;
+	}
+	return BrailleNotation.LITERARY;
+}
+
 function main() {
 	const inputNode = document.getElementById("braille-textarea");
 	const brailleKeyboardNode = document.getElementById("braille-keyboard");
 	const statusBarNode = document.getElementById("status-bar");
 	const previewNode = document.getElementById("preview");
+	const translatorNode = document.getElementById("translator");
 
 	const keyNames = ["f", "d", "s", "j", "k", "l"];
+	const maxLength = 3000;
 
 	const keyboard = new BrailleKeyboard(brailleKeyboardNode, keyNames);
-	const textarea = new BrailleTextArea(inputNode);
-	const statusBar = new StatusBar(statusBarNode);
+	const textarea = new BrailleTextArea(inputNode, maxLength, lex);
+	const statusBar = new StatusBar(statusBarNode, maxLength);
 	const preview = new Preview(previewNode);
+	const translator = new Translator(translatorNode);
 
 	keyboard.keyPressed.connect(textarea.write.bind(textarea));
+	translator.notationChanged.connect((notation) => {
+		statusBar.setNotation(notation);
+		setStorageItem("notation", notation);
+	});
 	textarea.keyDown.connect(keyboard.keydown.bind(keyboard));
 	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));
-	textarea.valueChanged.connect((value, tokens) => {
-		statusBar.charCount = value.length;
-		preview.render(translate(tokens));
-		setStorageItem("inputValue", value);
+	textarea.valueChanged.connect((value) => {
+		statusBar.setCharCount(value.length);
+		preview.render(translate(textarea.tokens));
+		setStorageItem("textAreaValue", value);
 	});
 
-	textarea.value = getStorageItem("inputValue") ?? "";
+	textarea.value = getTextAreaValue();
 	textarea.caretPosition = textarea.value.length;
+	translator.notation = getNotation();
 }

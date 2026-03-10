@@ -10,10 +10,6 @@ function withSubstr(text, substr, position) {
 	return text.slice(0, position) + substr + text.slice(position);
 }
 
-function filterString(str, filter) {
-	return str.split("").filter(filter).join("");
-}
-
 function setStorageItem(key, value) {
 	localStorage.setItem(key, JSON.stringify(value));
 }
@@ -22,8 +18,8 @@ function getStorageItem(key) {
 	return JSON.parse(localStorage.getItem(key));
 }
 
-function setClass(node, cls, includes) {
-	if (includes) {
+function setClass(node, cls, state) {
+	if (state) {
 		node.classList.add(cls);
 	} else {
 		node.classList.remove(cls);
