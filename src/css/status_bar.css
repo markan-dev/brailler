@@ -1,5 +1,5 @@
 .status-bar {
-	font-size: x-large;
+	font-size: 1.1rem;
 	user-select: none;
 	background-color: var(--status-bg-color);
 	display: flex;
@@ -14,5 +14,5 @@
 
 .status-bar .notation,
 .status-bar .char-count-display {
-	padding: 0.1rem 0.6rem;
+	padding: 0.05rem 0.6rem;
 }

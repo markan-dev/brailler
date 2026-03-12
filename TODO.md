@@ -1,11 +1,10 @@
 # TO-DO
 
 - token hover
-- better braille font
 - auto scroll
-- download as brl file
-- load brl file
 - notation switcher
+- download as brf file
+- load brf file
 - help modal
 
 - lexer

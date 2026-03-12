@@ -24,6 +24,7 @@ class BrailleTextArea {
 		this.keyUp = new Signal();
 
 		addEventListeners(this.#node, {
+			beforeinput: disableInput,
 			input: (_) => (this.value = this.value),
 			keydown: (e) => this.keyDown.emit(e.key),
 			keyup: (e) => this.keyUp.emit(e.key),

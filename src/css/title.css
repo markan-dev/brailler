@@ -8,12 +8,12 @@
 }
 
 .title-text .blackprint {
-	font-size: xxx-large;
+	font-size: 2.5rem;
 }
 
 .title-text .braille {
 	display: none;
-	font-size: xx-large;
+	font-size: 2rem;
 	font-family: var(--braille-font-family);
 }
 

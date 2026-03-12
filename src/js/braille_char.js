@@ -11,7 +11,7 @@ function brailleCharFromDots(dots) {
 }
 
 function brailleCharFromPattern(pattern, emptyChar = ".") {
-	const grid = pattern.replace(/\s/g, "");
+	const grid = pattern.split("").filter((c) => /\S/g.test(c));
 	const dots = [0, 2, 4, 1, 3, 5].map((i) => grid[i] !== emptyChar);
 	return brailleCharFromDots(dots);
 }

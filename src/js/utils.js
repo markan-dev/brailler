@@ -26,6 +26,12 @@ function setClass(node, cls, state) {
 	}
 }
 
+function disableInput(e) {
+	if (e.inputType === "insertText") {
+		e.preventDefault();
+	}
+}
+
 function addEventListeners(node, listeners) {
 	for (const [type, callback] of Object.entries(listeners)) {
 		node.addEventListener(type, callback);
