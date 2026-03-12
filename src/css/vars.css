@@ -3,7 +3,7 @@
 	--border-color: #404653;
 	--border: 2px solid var(--border-color);
 	--box-shadow: 0 0 5px 0 #232327;
-	--braille-font-family: NotoSerif, serif;
+	--braille-font-family: SimBraille, serif;
 	--literary-notation-color: #61afef;
 	--mathematical-notation-color: #98c379;
 	--chemical-notation-color: #c678dd;

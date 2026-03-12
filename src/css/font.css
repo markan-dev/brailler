@@ -1,6 +1,11 @@
 @font-face {
-	font-family: "NotoSerif";
-	src: url("../font/NotoSerif.ttf");
+	font-family: "SwellBraille";
+	src: url("../font/SwellBraille.ttf");
+}
+
+@font-face {
+	font-family: "SimBraille";
+	src: url("../font/SimBraille.ttf");
 }
 
 @font-face {
