@@ -1,6 +1,5 @@
 # TO-DO
 
-- token hover
 - auto scroll
 - font switcher
 - notation switcher
