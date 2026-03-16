@@ -1,3 +1,9 @@
+function disableInput(e) {
+	if (e.inputType === "insertText") {
+		e.preventDefault();
+	}
+}
+
 class BrailleTextArea {
 	#node;
 	#tokens;
@@ -25,20 +31,24 @@ class BrailleTextArea {
 
 		addEventListeners(this.#node, {
 			beforeinput: disableInput,
-			input: (_) => (this.value = this.value),
+			input: this.#handleInput.bind(this),
 			keydown: (e) => this.keyDown.emit(e.key),
 			keyup: (e) => this.keyUp.emit(e.key),
 		});
 	}
 
-	set value(value) {
+	#handleInput(_) {
 		const prevCaretPosition = this.caretPosition;
 		const prevValueLength = this.value.length;
+
+		this.value = this.value;
+
+		const offset = this.value.length - prevValueLength;
+		this.caretPosition = prevCaretPosition + offset;
+	}
+
+	set value(value) {
 		this.tokens = this.#lexer(value);
-		if (this.hasFocus()) {
-			const offset = this.value.length - prevValueLength;
-			this.caretPosition = prevCaretPosition + offset;
-		}
 		this.valueChanged.emit(this.value);
 	}
 
@@ -66,10 +76,16 @@ class BrailleTextArea {
 	}
 
 	write(value) {
-		this.value = withSubstr(this.value, value, this.caretPosition);
-	}
+		const caretPosition = this.caretPosition;
+		const prevValueLength = this.value.length;
+		const selectionLength = getSelectionLength(this.#node);
 
-	hasFocus() {
-		return this.#node === document.activeElement;
+		this.value =
+			this.value.slice(0, caretPosition) +
+			value +
+			this.value.slice(caretPosition + selectionLength);
+
+		const offset = this.value.length - prevValueLength;
+		this.caretPosition = caretPosition + offset + selectionLength;
 	}
 }

@@ -6,10 +6,6 @@ function zip(a, b) {
 	return a.map((e, i) => [e, b[i]]);
 }
 
-function withSubstr(text, substr, position) {
-	return text.slice(0, position) + substr + text.slice(position);
-}
-
 function setStorageItem(key, value) {
 	localStorage.setItem(key, JSON.stringify(value));
 }
@@ -23,12 +19,6 @@ function setClass(node, cls, state) {
 		node.classList.add(cls);
 	} else {
 		node.classList.remove(cls);
-	}
-}
-
-function disableInput(e) {
-	if (e.inputType === "insertText") {
-		e.preventDefault();
 	}
 }
 
