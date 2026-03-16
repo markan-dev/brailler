@@ -6,7 +6,7 @@ class Preview {
 	}
 
 	render(tokens) {
-		const tokenNodes = tokens.map((t) => t.asNode());
+		const tokenNodes = tokens.map((t) => t.node);
 		this.#node.replaceChildren(...tokenNodes);
 	}
 }

@@ -48,7 +48,7 @@ class BrailleTextArea {
 
 	set tokens(value) {
 		this.#tokens = value;
-		const tokenNodes = value.map((t) => t.asNode());
+		const tokenNodes = value.map((t) => t.node);
 		const lineBreak = document.createElement("br");
 		this.#node.replaceChildren(...tokenNodes, lineBreak);
 	}

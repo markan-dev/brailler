@@ -1,16 +1,48 @@
 class Token {
-	type;
-	value;
+	#node;
+	#type;
+	#value;
 
 	constructor(type, value) {
-		this.type = type;
+		this.#node = document.createElement("span");
+		this.#node.classList.add("token", type);
 		this.value = value;
+		this.#type = type;
 	}
 
-	asNode() {
-		const node = document.createElement("span");
-		node.textContent = this.value;
-		node.classList.add("token", this.type);
-		return node;
+	get type() {
+		return this.#type;
+	}
+
+	set value(value) {
+		this.#value = value;
+		this.#node.textContent = value;
+	}
+
+	get value() {
+		return this.#value;
+	}
+
+	get node() {
+		return this.#node;
+	}
+
+	clone() {
+		return new Token(this.type, this.value);
+	}
+
+	setHover(other) {
+		const nodes = [this.#node, other.node];
+
+		const highlight = (state) => (_) => {
+			for (const node of nodes) {
+				setClass(node, "hovered", state);
+			}
+		};
+
+		for (const node of nodes) {
+			node.addEventListener("mouseover", highlight(true));
+			node.addEventListener("mouseout", highlight(false));
+		}
 	}
 }

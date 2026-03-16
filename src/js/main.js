@@ -5,7 +5,7 @@ function getTextAreaValue() {
 }
 
 function getNotation() {
-	const notation = getStorageItem("notation") ?? "";
+	const notation = getStorageItem("notation");
 	if (notation in Object.keys(BrailleNotation)) {
 		return notation;
 	}
