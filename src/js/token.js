@@ -32,7 +32,7 @@ class Token {
 	}
 
 	setHover(other) {
-		const nodes = [this.#node, other.node];
+		const nodes = [this.node, other.node];
 
 		const highlight = (state) => (_) => {
 			for (const node of nodes) {
@@ -44,5 +44,8 @@ class Token {
 			node.addEventListener("mouseover", highlight(true));
 			node.addEventListener("mouseout", highlight(false));
 		}
+
+		this.node.addEventListener("mouseover", (_) => other.node.scrollIntoView());
+		other.node.addEventListener("mouseover", (_) => this.node.scrollIntoView());
 	}
 }
