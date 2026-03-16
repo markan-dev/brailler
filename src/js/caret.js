@@ -1,6 +1,5 @@
 function getCaretPosition(node) {
 	const range = getSelectionRange();
-	range.collapse();
 	const startRange = document.createRange();
 	startRange.selectNodeContents(node);
 	startRange.setEnd(range.startContainer, range.startOffset);
@@ -19,13 +18,8 @@ function getSelectionRange() {
 
 function setCaretPosition(node, offset) {
 	const range = getSelectionRange();
-
-	if (offset === node.textContent.length) {
-		range.selectNodeContents(node);
-	} else {
-		const [startContainer, startOffset] = findCaretNode(node, offset);
-		range.setEnd(startContainer, startOffset);
-	}
+	const [startContainer, startOffset] = findCaretNode(node, offset);
+	range.setEnd(startContainer, startOffset);
 
 	range.collapse();
 }
@@ -33,10 +27,13 @@ function setCaretPosition(node, offset) {
 function findCaretNode(node, offset) {
 	let startOffset = offset;
 	let startContainer = node;
-	for (const child of node.children) {
+	for (const child of node.childNodes) {
 		startContainer = child;
 		const childLength = child.textContent.length;
-		if (childLength >= startOffset) {
+		if (
+			childLength > startOffset ||
+			(childLength === startOffset && node.lastChild === child)
+		) {
 			break;
 		}
 		startOffset -= childLength;
