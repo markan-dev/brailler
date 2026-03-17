@@ -32,7 +32,7 @@ function setCaretPosition(node, offset) {
 function findCaretNode(node, offset) {
 	let startOffset = offset;
 	let startContainer = node;
-	for (const child of node.childNodes) {
+	for (const child of node.children) {
 		startContainer = child;
 		const childLength = child.textContent.length;
 		if (
