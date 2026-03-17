@@ -1,5 +1,6 @@
 # TO-DO
 
+- readme
 - saving scroll position
 - font switcher
 - notation switcher
