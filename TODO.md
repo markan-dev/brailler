@@ -1,6 +1,5 @@
 # TO-DO
 
-- line breaks
 - readme
 - saving scroll position
 - font switcher
