@@ -7,8 +7,8 @@
   - [License](#license)
 <!--toc:end-->
 
-**Brailler** provides instant, seamless translation between Braille and black
-print. It also allows Braille input using the F/D/S and J/K/L keys, matching the
+**Brailler** provides instant translation between Braille and black
+print. It allows Braille input using the F/D/S and J/K/L keys, matching the
 Perkins-style Braille keyboard for authentic practice.
 
 > [!WARNING]
