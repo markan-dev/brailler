@@ -16,8 +16,12 @@ class StatusBar {
 		maxCharCountNode.textContent = maxCharCount;
 	}
 
-	setNotation(value) {
+	set notation(value) {
 		this.#notation.textContent = NOTATION_NAMES[value];
+	}
+
+	get notation() {
+		return this.notation.textContent;
 	}
 
 	setCharCount(value) {

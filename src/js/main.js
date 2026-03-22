@@ -30,14 +30,15 @@ function main() {
 
 	keyboard.keyPressed.connect(textarea.write.bind(textarea));
 	translator.notationChanged.connect((notation) => {
-		statusBar.setNotation(notation);
+		statusBar.notation = notation;
 		setStorageItem("notation", notation);
 	});
 	textarea.keyDown.connect(keyboard.keydown.bind(keyboard));
 	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));
 	textarea.valueChanged.connect((value) => {
+		const translatedTokens = translate(textarea.tokens);
+		preview.render(translatedTokens);
 		statusBar.setCharCount(value.length);
-		preview.render(translate(textarea.tokens));
 		setStorageItem("textAreaValue", value);
 	});
 
