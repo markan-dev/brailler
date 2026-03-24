@@ -1,20 +1,20 @@
 class BrailleKey {
-	#dot;
+	#node;
 	#wasPressed;
 
-	constructor(name, dot) {
+	constructor(node, name) {
+		this.#node = node;
 		this.name = name.toLowerCase();
-		this.#dot = dot;
 
 		this.pressed = false;
 		this.#wasPressed = false;
 
-		this.#dot.textContent = this.name.toUpperCase();
+		this.#node.textContent = this.name.toUpperCase();
 	}
 
 	set wasPressed(value) {
 		this.#wasPressed = value;
-		setClass(this.#dot, "active", value);
+		setClass(this.#node, "active", value);
 	}
 
 	get wasPressed() {

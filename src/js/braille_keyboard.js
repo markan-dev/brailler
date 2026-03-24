@@ -3,9 +3,9 @@ class BrailleKeyboard {
 
 	keyPressed;
 
-	constructor(keyDisplay, keyNames) {
-		const dots = Array.from(keyDisplay.getElementsByClassName("dot"));
-		this.#keys = zip(keyNames, dots).map((args) => new BrailleKey(...args));
+	constructor(node, keyNames) {
+		const keys = Array.from(node.getElementsByClassName("key"));
+		this.#keys = zip(keys, keyNames).map((args) => new BrailleKey(...args));
 		this.keyPressed = new Signal();
 	}
 
