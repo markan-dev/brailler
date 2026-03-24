@@ -36,10 +36,10 @@ class BrailleTextArea {
 			e.preventDefault();
 		} else if (
 			e.inputType === "deleteContentBackward" &&
-			this.caretPosition === this.value.length &&
-			this.value.length > 0
+			this.value.length > 0 &&
+			this.caretPosition === this.value.length
 		) {
-			this.#node.lastChild?.remove();
+			this.#node.lastChild.remove();
 		}
 	}
 
