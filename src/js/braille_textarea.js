@@ -1,9 +1,3 @@
-function disableInput(e) {
-	if (e.inputType === "insertText") {
-		e.preventDefault();
-	}
-}
-
 class BrailleTextArea {
 	#node;
 	#tokens;
@@ -30,11 +24,23 @@ class BrailleTextArea {
 		this.keyUp = new Signal();
 
 		addEventListeners(this.#node, {
-			beforeinput: disableInput,
+			beforeinput: this.#handleBeforeInput.bind(this),
 			input: this.#handleInput.bind(this),
 			keydown: (e) => this.keyDown.emit(e.key),
 			keyup: (e) => this.keyUp.emit(e.key),
 		});
+	}
+
+	#handleBeforeInput(e) {
+		if (e.inputType === "insertText") {
+			e.preventDefault();
+		} else if (
+			e.inputType === "deleteContentBackward" &&
+			this.caretPosition === this.value.length &&
+			this.value.length > 0
+		) {
+			this.#node.lastChild?.remove();
+		}
 	}
 
 	#handleInput(_) {
@@ -59,7 +65,7 @@ class BrailleTextArea {
 	set tokens(value) {
 		this.#tokens = value;
 		const tokenNodes = value.map((t) => t.node);
-		const lineBreak = document.createElement("span");
+		const lineBreak = document.createElement("br");
 		this.#node.replaceChildren(...tokenNodes, lineBreak);
 	}
 
