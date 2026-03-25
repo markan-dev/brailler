@@ -34,7 +34,9 @@ function main() {
 		translator.cycleNotation();
 		textarea.focus();
 	});
-	nav.downloadBtnPressed.connect(() => exportAsBRF(textarea.value));
+	nav.downloadBtnPressed.connect(() =>
+		downloadFile("brailler.txt", "text/plain", textarea.value),
+	);
 
 	translator.notationChanged.connect((notation) => {
 		statusBar.notation = notation;
