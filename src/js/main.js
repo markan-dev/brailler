@@ -6,7 +6,7 @@ function getTextAreaValue() {
 
 function getNotation() {
 	const notation = getStorageItem("notation");
-	if (notation in Object.keys(BrailleNotation)) {
+	if (isEnumValue(notation, BrailleNotation)) {
 		return notation;
 	}
 	return BrailleNotation.LITERARY;
@@ -31,7 +31,7 @@ function main() {
 	const nav = new Nav(navNode);
 
 	nav.notationBtnPressed.connect(() => {
-		translator.cycleNotation();
+		translator.notation = cycleEnum(translator.notation, BrailleNotation);
 		textarea.focus();
 	});
 	nav.downloadBtnPressed.connect(() =>
@@ -40,6 +40,7 @@ function main() {
 
 	translator.notationChanged.connect((notation) => {
 		statusBar.notation = notation;
+		nav.setNotationIcon(notation);
 		setStorageItem("notation", notation);
 	});
 

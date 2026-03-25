@@ -1,4 +1,12 @@
+const BRAILLE_NOTATION_ICONS = Object.freeze({
+	[BrailleNotation.LITERARY]: "󰉾",
+	[BrailleNotation.CHEMICAL]: "",
+	[BrailleNotation.MATHEMATICAL]: "󰏿",
+});
+
 class Nav {
+	#notationButton;
+
 	notationBtnPressed;
 	downloadBtnPressed;
 
@@ -6,15 +14,19 @@ class Nav {
 		this.notationBtnPressed = new Signal();
 		this.downloadBtnPressed = new Signal();
 
-		const notationButton = node.querySelector(".notation-button");
+		this.#notationButton = node.querySelector(".notation-button");
 		const downloadButton = node.querySelector(".download-button");
 
-		notationButton.addEventListener("click", () =>
+		this.#notationButton.addEventListener("click", () =>
 			this.notationBtnPressed.emit(),
 		);
 
 		downloadButton.addEventListener("click", () =>
 			this.downloadBtnPressed.emit(),
 		);
+	}
+
+	setNotationIcon(notation) {
+		this.#notationButton.textContent = BRAILLE_NOTATION_ICONS[notation];
 	}
 }
