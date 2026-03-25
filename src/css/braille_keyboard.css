@@ -1,6 +1,5 @@
 .braille-keyboard {
 	--key-size: 1.8rem;
-	align-self: center;
 	display: grid;
 	grid-auto-flow: column;
 	grid-template-rows: repeat(3, var(--key-size));

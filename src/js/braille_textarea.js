@@ -94,4 +94,8 @@ class BrailleTextArea {
 		const offset = this.value.length - prevValueLength;
 		this.caretPosition = caretPosition + offset + selectionLength;
 	}
+
+	focus() {
+		this.#node.focus();
+	}
 }

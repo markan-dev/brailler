@@ -18,4 +18,8 @@ class Translator {
 	get notation() {
 		return this.#notation;
 	}
+
+	cycleNotation() {
+		console.log("cycle notation");
+	}
 }

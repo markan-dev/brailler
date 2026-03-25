@@ -1,8 +1,9 @@
-@import "./font.css";
 @import "./action_buttons.css";
 @import "./braille_keyboard.css";
 @import "./braille_textarea.css";
+@import "./font.css";
 @import "./footer.css";
+@import "./nav.css";
 @import "./preview.css";
 @import "./status_bar.css";
 @import "./switch_mode_button.css";

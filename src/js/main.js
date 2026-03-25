@@ -18,6 +18,7 @@ function main() {
 	const statusBarNode = document.getElementById("status-bar");
 	const previewNode = document.getElementById("preview");
 	const translatorNode = document.getElementById("translator");
+	const navNode = document.getElementById("nav");
 
 	const keyNames = ["f", "d", "s", "j", "k", "l"];
 	const maxLength = 3000;
@@ -27,12 +28,21 @@ function main() {
 	const statusBar = new StatusBar(statusBarNode, maxLength);
 	const preview = new Preview(previewNode);
 	const translator = new Translator(translatorNode);
+	const nav = new Nav(navNode);
 
-	keyboard.keyPressed.connect(textarea.write.bind(textarea));
+	nav.notationBtnPressed.connect(() => {
+		translator.cycleNotation();
+		textarea.focus();
+	});
+	nav.downloadBtnPressed.connect(() => exportAsBRF(textarea.value));
+
 	translator.notationChanged.connect((notation) => {
 		statusBar.notation = notation;
 		setStorageItem("notation", notation);
 	});
+
+	keyboard.keyPressed.connect(textarea.write.bind(textarea));
+
 	textarea.keyDown.connect(keyboard.keydown.bind(keyboard));
 	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));
 	textarea.valueChanged.connect((value) => {

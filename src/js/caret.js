@@ -6,7 +6,7 @@ function getCaretPosition(node) {
 	return startRange.toString().length;
 }
 
-function getSelectionLength(node) {
+function getSelectionLength() {
 	const range = getSelectionRange();
 	return range.toString().length;
 }
