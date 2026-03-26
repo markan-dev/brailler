@@ -32,6 +32,7 @@ class BrailleTextArea {
 	}
 
 	#handleBeforeInput(e) {
+		console.log(e);
 		if (e.inputType === "insertText") {
 			e.preventDefault();
 		} else if (
