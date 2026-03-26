@@ -1,23 +1,15 @@
 const BRAILLE_TRANSLATORS = Object.freeze({
-	[BrailleNotation.LITERARY]: translate("l"),
-	[BrailleNotation.CHEMICAL]: translate("c"),
-	[BrailleNotation.MATHEMATICAL]: translate("m"),
+	[BrailleNotation.LITERARY]: translate,
+	[BrailleNotation.CHEMICAL]: translate,
+	[BrailleNotation.MATHEMATICAL]: translate,
 });
 
-function translate(char) {
-	return (tokens) => {
-		const outputTokens = tokens.map((t) => t.clone());
-		for (const token of outputTokens) {
-			token.value = token.value
-				.split("")
-				.map((_) => char)
-				.join("");
-		}
+function translate(tokens) {
+	const outputTokens = tokens.map((t) => t.clone());
 
-		for (const [input, output] of zip(tokens, outputTokens)) {
-			input.setHover(output);
-		}
+	for (const [input, output] of zip(tokens, outputTokens)) {
+		input.setHover(output);
+	}
 
-		return outputTokens;
-	};
+	return outputTokens;
 }
