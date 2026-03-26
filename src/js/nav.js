@@ -1,7 +1,14 @@
-const BRAILLE_NOTATION_ICONS = Object.freeze({
+const BUTTON_ICONS = Object.freeze({
 	[BrailleNotation.LITERARY]: "󰉾",
 	[BrailleNotation.CHEMICAL]: "",
 	[BrailleNotation.MATHEMATICAL]: "󰏿",
+});
+
+const ICON_DIR = "./src/img/icon";
+const FAVICON_FILENAMES = Object.freeze({
+	[BrailleNotation.LITERARY]: "literary.png",
+	[BrailleNotation.CHEMICAL]: "chemical.png",
+	[BrailleNotation.MATHEMATICAL]: "mathematical.png",
 });
 
 class Nav {
@@ -27,6 +34,9 @@ class Nav {
 	}
 
 	setNotationIcon(notation) {
-		this.#notationButton.textContent = BRAILLE_NOTATION_ICONS[notation];
+		this.#notationButton.textContent = BUTTON_ICONS[notation];
+		const favicon = document.getElementById("favicon");
+		const fileName = FAVICON_FILENAMES[notation];
+		favicon.href = `${ICON_DIR}/${fileName}`;
 	}
 }
