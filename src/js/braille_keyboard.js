@@ -1,12 +1,11 @@
 class BrailleKeyboard {
 	#keys;
 
-	keyPressed;
+	keyPressed = new Signal();
 
 	constructor(node, keyNames) {
 		const keys = Array.from(node.getElementsByClassName("key"));
 		this.#keys = zip(keys, keyNames).map((args) => new BrailleKey(...args));
-		this.keyPressed = new Signal();
 	}
 
 	keydown(keyName) {

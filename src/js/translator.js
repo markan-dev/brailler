@@ -2,11 +2,11 @@ class Translator {
 	#node;
 	#notation;
 
-	notationChanged;
+	notationChanged = new Signal();
 
-	constructor(node) {
+	constructor(node, notation) {
 		this.#node = node;
-		this.notationChanged = new Signal();
+		this.notation = notation;
 	}
 
 	set notation(value) {

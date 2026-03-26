@@ -14,15 +14,14 @@ const FAVICON_FILENAMES = Object.freeze({
 class Nav {
 	#notationButton;
 
-	notationBtnPressed;
-	downloadBtnPressed;
+	notationBtnPressed = new Signal();
+	downloadBtnPressed = new Signal();
 
-	constructor(node) {
-		this.notationBtnPressed = new Signal();
-		this.downloadBtnPressed = new Signal();
-
+	constructor(node, notation) {
 		this.#notationButton = node.querySelector(".notation-button");
 		const downloadButton = node.querySelector(".download-button");
+
+		this.setNotationIcon(notation);
 
 		this.#notationButton.addEventListener("click", () =>
 			this.notationBtnPressed.emit(),

@@ -1,9 +1,23 @@
-function translate(tokens) {
-	const outputTokens = tokens.map((t) => t.clone());
+const BRAILLE_TRANSLATORS = Object.freeze({
+	[BrailleNotation.LITERARY]: translate("l"),
+	[BrailleNotation.CHEMICAL]: translate("c"),
+	[BrailleNotation.MATHEMATICAL]: translate("m"),
+});
 
-	for (const [input, output] of zip(tokens, outputTokens)) {
-		input.setHover(output);
-	}
+function translate(char) {
+	return (tokens) => {
+		const outputTokens = tokens.map((t) => t.clone());
+		for (const token of outputTokens) {
+			token.value = token.value
+				.split("")
+				.map((_) => char)
+				.join("");
+		}
 
-	return outputTokens;
+		for (const [input, output] of zip(tokens, outputTokens)) {
+			input.setHover(output);
+		}
+
+		return outputTokens;
+	};
 }

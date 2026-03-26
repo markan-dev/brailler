@@ -2,26 +2,26 @@ class BrailleTextArea {
 	#node;
 	#tokens;
 	#lexer;
+	#filter;
 
-	valueChanged;
-	keyDown;
-	keyUp;
+	valueChanged = new Signal();
+	keyDown = new Signal();
+	keyUp = new Signal();
 
-	constructor(node, maxLength, lexer) {
+	constructor(node, maxLength, value, lexer) {
 		this.#node = node;
 		this.#tokens = [];
-		this.#lexer = (value) =>
-			lexer(
-				value
-					.split("")
-					.filter((c) => isBrailleChar(c) || c === "\n")
-					.slice(0, maxLength)
-					.join(""),
-			);
 
-		this.valueChanged = new Signal();
-		this.keyDown = new Signal();
-		this.keyUp = new Signal();
+		this.#filter = (value) =>
+			value
+				.split("")
+				.filter((c) => isBrailleChar(c) || c === "\n")
+				.slice(0, maxLength)
+				.join("");
+
+		this.lexer = lexer;
+		this.value = value;
+		this.caretPosition = value.length;
 
 		addEventListeners(this.#node, {
 			beforeinput: this.#handleBeforeInput.bind(this),
@@ -54,12 +54,21 @@ class BrailleTextArea {
 	}
 
 	set value(value) {
-		this.tokens = this.#lexer(value);
-		this.valueChanged.emit(this.value);
+		const filteredValue = this.#filter(value);
+		this.tokens = this.#lexer(filteredValue);
+		this.valueChanged.emit(filteredValue);
 	}
 
 	get value() {
 		return this.#node.textContent;
+	}
+
+	set lexer(value) {
+		this.#lexer = value;
+	}
+
+	get lexer() {
+		return this.#lexer;
 	}
 
 	set tokens(value) {

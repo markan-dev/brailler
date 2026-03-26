@@ -22,13 +22,29 @@ function main() {
 
 	const keyNames = ["f", "d", "s", "j", "k", "l"];
 	const maxLength = 3000;
+	const notation = getNotation();
+	const textareaValue = getTextAreaValue();
+
+	const textarea = new BrailleTextArea(
+		inputNode,
+		maxLength,
+		textareaValue,
+		BRAILLE_LEXERS[notation],
+	);
+
+	const statusBar = new StatusBar(
+		statusBarNode,
+		maxLength,
+		notation,
+		textareaValue.length,
+	);
 
 	const keyboard = new BrailleKeyboard(brailleKeyboardNode, keyNames);
-	const textarea = new BrailleTextArea(inputNode, maxLength, lex);
-	const statusBar = new StatusBar(statusBarNode, maxLength);
-	const preview = new Preview(previewNode);
-	const translator = new Translator(translatorNode);
-	const nav = new Nav(navNode);
+	const translator = new Translator(translatorNode, notation);
+	const nav = new Nav(navNode, notation);
+	const preview = new Preview(previewNode, BRAILLE_TRANSLATORS[notation]);
+
+	preview.render(textarea.tokens);
 
 	nav.notationBtnPressed.connect(() => {
 		translator.notation = cycleEnum(translator.notation, BrailleNotation);
@@ -40,6 +56,9 @@ function main() {
 
 	translator.notationChanged.connect((notation) => {
 		statusBar.notation = notation;
+		preview.translator = BRAILLE_TRANSLATORS[notation];
+		textarea.lexer = BRAILLE_LEXERS[notation];
+		textarea.write("");
 		nav.setNotationIcon(notation);
 		setStorageItem("notation", notation);
 	});
@@ -49,13 +68,8 @@ function main() {
 	textarea.keyDown.connect(keyboard.keydown.bind(keyboard));
 	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));
 	textarea.valueChanged.connect((value) => {
-		const translatedTokens = translate(textarea.tokens);
-		preview.render(translatedTokens);
-		statusBar.setCharCount(value.length);
+		preview.render(textarea.tokens);
+		statusBar.charCount = value.length;
 		setStorageItem("textAreaValue", value);
 	});
-
-	textarea.value = getTextAreaValue();
-	textarea.caretPosition = textarea.value.length;
-	translator.notation = getNotation();
 }
