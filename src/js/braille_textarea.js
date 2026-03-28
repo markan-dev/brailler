@@ -39,7 +39,9 @@ class BrailleTextArea {
 			this.value.length > 0 &&
 			this.caretPosition === this.value.length
 		) {
-			this.#node.lastChild.remove();
+			this.value = this.value.slice(0, -Math.max(1, this.selectionLength));
+			this.caretPosition = this.value.length;
+			e.preventDefault();
 		}
 	}
 
@@ -60,7 +62,7 @@ class BrailleTextArea {
 	}
 
 	get value() {
-		return this.#node.textContent;
+		return this.#node.innerText.slice(0, -1);
 	}
 
 	set lexer(value) {
@@ -90,10 +92,14 @@ class BrailleTextArea {
 		return getCaretPosition(this.#node);
 	}
 
+	get selectionLength() {
+		return getSelectionLength(this.#node);
+	}
+
 	write(value) {
 		const caretPosition = this.caretPosition;
 		const prevValueLength = this.value.length;
-		const selectionLength = getSelectionLength(this.#node);
+		const selectionLength = this.selectionLength;
 
 		this.value =
 			this.value.slice(0, caretPosition) +
