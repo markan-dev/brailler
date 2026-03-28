@@ -6,17 +6,14 @@ class Token {
 	constructor(type, value) {
 		this.#node = document.createElement("span");
 		this.#node.classList.add("token", type);
-		this.value = value;
+		this.#node.textContent = value;
+
+		this.#value = value;
 		this.#type = type;
 	}
 
 	get type() {
 		return this.#type;
-	}
-
-	set value(value) {
-		this.#value = value;
-		this.#node.textContent = value;
 	}
 
 	get value() {
@@ -25,10 +22,6 @@ class Token {
 
 	get node() {
 		return this.#node;
-	}
-
-	clone() {
-		return new Token(this.type, this.value);
 	}
 
 	setHover(other) {

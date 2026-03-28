@@ -6,13 +6,7 @@ const BRAILLE_TRANSLATORS = Object.freeze({
 
 function translate(char) {
 	return (tokens) => {
-		const outputTokens = tokens.map((t) => t.clone());
-		for (const token of outputTokens) {
-			token.value = token.value
-				.split("")
-				.map((_) => char)
-				.join("");
-		}
+		const outputTokens = tokens.map((t) => new Token(t.type, char));
 
 		for (const [input, output] of zip(tokens, outputTokens)) {
 			input.setHover(output);
