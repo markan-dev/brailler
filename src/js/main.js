@@ -7,8 +7,6 @@ const CONFIG = Object.freeze({
 	},
 });
 
-main();
-
 function getTextAreaValue() {
 	return getStorageItem("textAreaValue") ?? "";
 }
@@ -90,3 +88,5 @@ function main() {
 		setStorageItem("textAreaValue", value);
 	});
 }
+
+main();
