@@ -9,12 +9,11 @@ function getSelectionRange() {
 }
 
 function matchNode(target, source, depth) {
-	node = source;
-	for (let i = 0; i < depth; ++i) {
+	let node = source;
+	for (let i = 0; i < depth && node; i++, node = node.parentElement) {
 		if (node === target) {
 			return true;
 		}
-		node = node?.parentElement;
 	}
 	return false;
 }
@@ -32,20 +31,20 @@ function getCaretPosition(node) {
 
 function setCaretPosition(node, offset) {
 	const range = getSelectionRange();
-	let [endContainer, endOffset] = findCaretNode(node, offset);
-	if (endContainer.innerText.length === endOffset && endContainer.nextSibling) {
-		endContainer = endContainer.nextSibling;
-		endOffset = 0;
+	let [caretNode, caretOffset] = findCaretNode(node, offset);
+	if (caretNode.textContent.length === caretOffset && caretNode.nextSibling) {
+		caretNode = caretNode.nextSibling;
+		caretOffset = 0;
 	}
-	range.setEnd(endContainer, endOffset);
-	endContainer.scrollIntoView();
+	range.setEnd(caretNode, caretOffset);
 	range.collapse();
+	caretNode.scrollIntoView();
 }
 
 function findCaretNode(node, offset) {
 	let startOffset = offset;
 	for (const child of node.children) {
-		const childLength = child.innerText.length;
+		const childLength = child.textContent.length;
 		if (childLength >= startOffset) {
 			return [child, startOffset];
 		}

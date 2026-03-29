@@ -3,7 +3,6 @@ class BrailleTextArea {
 	#tokens;
 	#lexer;
 	#filter;
-	#clipboard;
 
 	valueChanged = new Signal();
 	keyDown = new Signal();
@@ -13,7 +12,6 @@ class BrailleTextArea {
 		this.#node = node;
 		this.#tokens = [];
 		this.#lexer = lexer;
-		this.#clipboard = "";
 
 		this.#filter = (value) =>
 			value
@@ -24,24 +22,12 @@ class BrailleTextArea {
 
 		addEventListeners(this.#node, {
 			beforeinput: this.#handleBeforeInput.bind(this),
-			keydown: this.#handleKeyDown.bind(this),
-			keyup: this.#handleKeyUp.bind(this),
+			keydown: (e) => this.keyDown.emit(e.key),
+			keyup: (e) => this.keyUp.emit(e.key),
 		});
 
 		this.value = value;
 		this.caretPosition = value.length;
-	}
-
-	#handleKeyDown(e) {
-		this.keyDown.emit(e.key);
-		const isMod = e.ctrlKey || e.metaKey;
-		if (isMod && e.key === "c") {
-			this.#clipboard = this.selection;
-		}
-	}
-
-	#handleKeyUp(e) {
-		this.keyUp.emit(e.key);
 	}
 
 	#handleBeforeInput(e) {
@@ -57,7 +43,10 @@ class BrailleTextArea {
 				this.delete(1);
 				break;
 			case "insertFromPaste":
-				this.insert(this.#clipboard);
+				navigator.clipboard
+					.readText()
+					.then(this.insert.bind(this))
+					.catch(() => {});
 				break;
 		}
 	}
