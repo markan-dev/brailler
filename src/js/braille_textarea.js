@@ -22,8 +22,8 @@ class BrailleTextArea {
 
 		addEventListeners(this.#node, {
 			beforeinput: this.#handleBeforeInput.bind(this),
-			keydown: (e) => this.keyDown.emit(e.key),
-			keyup: (e) => this.keyUp.emit(e.key),
+			keydown: this.keyDown.emit.bind(this.keyDown),
+			keyup: this.keyUp.emit.bind(this.keyUp),
 		});
 
 		this.value = value;
@@ -33,9 +33,6 @@ class BrailleTextArea {
 	#handleBeforeInput(e) {
 		e.preventDefault();
 		switch (e.inputType) {
-			case "insertParagraph":
-				this.insert("\n");
-				break;
 			case "deleteContentBackward":
 				this.delete(-1);
 				break;

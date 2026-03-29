@@ -1,16 +1,3 @@
-const BUTTON_ICONS = Object.freeze({
-	[BrailleNotation.LITERARY]: "󰉾",
-	[BrailleNotation.CHEMICAL]: "",
-	[BrailleNotation.MATHEMATICAL]: "󰏿",
-});
-
-const ICON_DIR = "./src/img/icon";
-const FAVICON_FILENAMES = Object.freeze({
-	[BrailleNotation.LITERARY]: "literary.png",
-	[BrailleNotation.CHEMICAL]: "chemical.png",
-	[BrailleNotation.MATHEMATICAL]: "mathematical.png",
-});
-
 class Nav {
 	#notationButton;
 	#favicon;
@@ -18,26 +5,37 @@ class Nav {
 	notationBtnPressed = new Signal();
 	downloadBtnPressed = new Signal();
 
-	constructor(node, favicon, notation) {
+	constructor(node, favicon, icon, iconHref) {
 		this.#notationButton = node.querySelector(".notation-button");
 		this.#favicon = favicon;
+		this.notationButtonValue = icon;
+		this.iconHref = iconHref;
 
-		const downloadButton = node.querySelector(".download-button");
-
-		this.setNotationIcon(notation);
-
-		this.#notationButton.addEventListener("click", () =>
-			this.notationBtnPressed.emit(),
+		this.#notationButton.addEventListener(
+			"click",
+			this.notationBtnPressed.emit.bind(this.notationBtnPressed),
 		);
 
-		downloadButton.addEventListener("click", () =>
-			this.downloadBtnPressed.emit(),
+		const downloadButton = node.querySelector(".download-button");
+		downloadButton.addEventListener(
+			"click",
+			this.downloadBtnPressed.emit.bind(this.downloadBtnPressed),
 		);
 	}
 
-	setNotationIcon(notation) {
-		this.#notationButton.textContent = BUTTON_ICONS[notation];
-		const fileName = FAVICON_FILENAMES[notation];
-		this.#favicon.href = `${ICON_DIR}/${fileName}`;
+	set notationButtonValue(value) {
+		this.#notationButton.textContent = value;
+	}
+
+	get notationButtonValue() {
+		return this.#notationButton.textContent;
+	}
+
+	set faviconHref(value) {
+		this.#favicon.href = value;
+	}
+
+	get faviconHref() {
+		return this.#favicon.href;
 	}
 }

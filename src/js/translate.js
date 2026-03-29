@@ -1,9 +1,3 @@
-const BRAILLE_TRANSLATORS = Object.freeze({
-	[BrailleNotation.LITERARY]: translate("l"),
-	[BrailleNotation.CHEMICAL]: translate("c"),
-	[BrailleNotation.MATHEMATICAL]: translate("m"),
-});
-
 function translate(char) {
 	return (tokens) => {
 		const outputTokens = tokens.map((t) => new Token(t.type, char));
@@ -15,3 +9,7 @@ function translate(char) {
 		return outputTokens;
 	};
 }
+
+const translateLiterary = translate("l");
+const translateMathematical = translate("m");
+const translateChemical = translate("c");

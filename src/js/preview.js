@@ -2,9 +2,10 @@ class Preview {
 	#node;
 	#translator;
 
-	constructor(node, translator) {
+	constructor(node, inputTokens, translator) {
 		this.#node = node;
 		this.translator = translator;
+		this.render(inputTokens);
 	}
 
 	set translator(value) {

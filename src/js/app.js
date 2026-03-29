@@ -1,4 +1,4 @@
-class Translator {
+class App {
 	#node;
 	#notation;
 

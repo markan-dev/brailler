@@ -1,29 +1,24 @@
-const NOTATION_NAMES = Object.freeze({
-	LITERARY: "LITERACKA",
-	MATHEMATICAL: "MATEMATYCZNA",
-	CHEMICAL: "CHEMICZNA",
-});
-
 class StatusBar {
-	#notation;
+	#notationName;
 	#charCount;
 
-	constructor(node, maxCharCount, notation, charCount) {
-		this.#notation = node.querySelector(".notation");
+	constructor(node, notationName, charCount, maxCharCount) {
+		this.#notationName = node.querySelector(".notation");
 		this.#charCount = node.querySelector(".char-count");
-		this.notation = notation;
+
+		this.notationName = notationName;
 		this.charCount = charCount;
 
 		const maxCharCountNode = node.querySelector(".max-char-count");
 		maxCharCountNode.textContent = maxCharCount;
 	}
 
-	set notation(value) {
-		this.#notation.textContent = NOTATION_NAMES[value];
+	set notationName(value) {
+		this.#notationName.textContent = value;
 	}
 
-	get notation() {
-		return this.notation.textContent;
+	get notationName() {
+		return this.#notationName.textContent;
 	}
 
 	set charCount(value) {

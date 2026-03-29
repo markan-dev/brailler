@@ -1,4 +1,5 @@
 @import "./action_buttons.css";
+@import "./app.css";
 @import "./braille_keyboard.css";
 @import "./braille_textarea.css";
 @import "./font.css";
@@ -8,7 +9,6 @@
 @import "./status_bar.css";
 @import "./title.css";
 @import "./token.css";
-@import "./translator.css";
 @import "./vars.css";
 
 body {

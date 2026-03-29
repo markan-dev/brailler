@@ -1,5 +1,5 @@
-function clamp(value, min, max) {
-	return Math.min(Math.max(value, min), max);
+function getById(id) {
+	return document.getElementById(id);
 }
 
 function zip(a, b) {
@@ -12,14 +12,6 @@ function setStorageItem(key, value) {
 
 function getStorageItem(key) {
 	return JSON.parse(localStorage.getItem(key));
-}
-
-function setClass(node, cls, state) {
-	if (state) {
-		node.classList.add(cls);
-	} else {
-		node.classList.remove(cls);
-	}
 }
 
 function addEventListeners(node, listeners) {

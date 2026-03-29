@@ -27,9 +27,9 @@ class Token {
 	setHover(other) {
 		const nodes = [this.node, other.node];
 
-		const highlight = (state) => (_) => {
+		const highlight = (enabled) => (_) => {
 			for (const node of nodes) {
-				setClass(node, "hovered", state);
+				node.classList.toggle("hovered", enabled);
 			}
 		};
 

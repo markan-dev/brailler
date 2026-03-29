@@ -1,9 +1,11 @@
-const BRAILLE_LEXERS = Object.freeze({
-	[BrailleNotation.LITERARY]: lex,
-	[BrailleNotation.CHEMICAL]: lex,
-	[BrailleNotation.MATHEMATICAL]: lex,
-});
+function lexLiterary(input) {
+	return input.split("").map((word) => new Token(TokenType.WORD, word));
+}
 
-function lex(input) {
+function lexMathematical(input) {
+	return input.split("").map((word) => new Token(TokenType.WORD, word));
+}
+
+function lexChemical(input) {
 	return input.split("").map((word) => new Token(TokenType.WORD, word));
 }

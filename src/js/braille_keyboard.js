@@ -1,27 +1,38 @@
+function createKeyNode() {
+	const node = document.createElement("div");
+	node.classList.add("key");
+	return node;
+}
+
 class BrailleKeyboard {
 	#keys;
+	#keyMap;
 
 	keyPressed = new Signal();
 
-	constructor(node, keyNames) {
-		const keys = Array.from(node.getElementsByClassName("key"));
-		this.#keys = zip(keys, keyNames).map((args) => new BrailleKey(...args));
+	constructor(node, keyNames, keyMap) {
+		const keyNodes = keyNames.map(createKeyNode);
+		node.append(...keyNodes);
+		this.#keys = zip(keyNodes, keyNames).map(
+			([node, keyName]) => new BrailleKey(node, keyName),
+		);
+		this.#keyMap = keyMap;
 	}
 
-	keydown(keyName) {
-		if (keyName === " ") {
-			this.keyPressed.emit(brailleCharFromLetter(" "));
+	keydown(e) {
+		if (Object.hasOwn(this.#keyMap, e.key)) {
+			this.keyPressed.emit(this.#keyMap[e.key]);
 			return;
 		}
 
 		for (const key of this.#keys) {
-			key.keydown(keyName);
+			key.keydown(e);
 		}
 	}
 
-	keyup(keyName) {
+	keyup(e) {
 		for (const key of this.#keys) {
-			key.keyup(keyName);
+			key.keyup(e);
 		}
 
 		if (

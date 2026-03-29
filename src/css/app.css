@@ -1,25 +1,25 @@
-.translator {
+.app {
 	display: flex;
 	flex-flow: column;
 	gap: 1rem;
 	width: 90%;
 }
 
-.translator .input-section {
+.app .input-section {
 	display: grid;
 	grid-template-columns: 1fr auto 1fr;
 	grid-auto-rows: 50vh;
 	gap: 1rem;
 }
 
-.translator[data-notation="LITERARY"] {
+.app[data-notation="LITERARY"] {
 	--notation-color: var(--literary-notation-color);
 }
 
-.translator[data-notation="MATHEMATICAL"] {
+.app[data-notation="MATHEMATICAL"] {
 	--notation-color: var(--mathematical-notation-color);
 }
 
-.translator[data-notation="CHEMICAL"] {
+.app[data-notation="CHEMICAL"] {
 	--notation-color: var(--chemical-notation-color);
 }

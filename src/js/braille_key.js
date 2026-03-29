@@ -2,39 +2,36 @@ class BrailleKey {
 	#node;
 	#wasPressed;
 
+	name;
+	pressed;
+
 	constructor(node, name) {
 		this.#node = node;
-		this.name = name.toLowerCase();
-
-		this.pressed = false;
+		this.#node.textContent = name.toUpperCase();
 		this.#wasPressed = false;
 
-		this.#node.textContent = this.name.toUpperCase();
+		this.name = name.toLowerCase();
+		this.pressed = false;
 	}
 
 	set wasPressed(value) {
 		this.#wasPressed = value;
-		setClass(this.#node, "active", value);
+		this.#node.classList.toggle("active", value);
 	}
 
 	get wasPressed() {
 		return this.#wasPressed;
 	}
 
-	reset() {
-		this.pressed = false;
-		this.wasPressed = false;
-	}
-
-	keydown(keyName) {
-		if (keyName.toLowerCase() === this.name) {
+	keydown(e) {
+		if (e.key.toLowerCase() === this.name) {
 			this.pressed = true;
 			this.wasPressed = true;
 		}
 	}
 
-	keyup(keyName) {
-		if (keyName.toLowerCase() === this.name) {
+	keyup(e) {
+		if (e.key.toLowerCase() === this.name) {
 			this.pressed = false;
 		}
 	}

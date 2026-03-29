@@ -1,3 +1,12 @@
+const CONFIG = Object.freeze({
+	maxValueLength: 2000,
+	keyNames: ["f", "d", "s", "j", "k", "l"],
+	keyMap: {
+		" ": brailleCharFromLetter(" "),
+		Enter: "\n",
+	},
+});
+
 main();
 
 function getTextAreaValue() {
@@ -13,54 +22,61 @@ function getNotation() {
 }
 
 function main() {
-	const inputNode = document.getElementById("braille-textarea");
-	const brailleKeyboardNode = document.getElementById("braille-keyboard");
-	const statusBarNode = document.getElementById("status-bar");
-	const previewNode = document.getElementById("preview");
-	const translatorNode = document.getElementById("translator");
-	const navNode = document.getElementById("nav");
-	const faviconNode = document.getElementById("favicon");
-
-	const keyNames = ["f", "d", "s", "j", "k", "l"];
-	const maxLength = 2000;
+	const appNode = getById("app");
 	const notation = getNotation();
-	const textareaValue = getTextAreaValue();
+	const app = new App(appNode, notation);
 
+	const brailleKeyboardNode = getById("braille-keyboard");
+	const { keyNames, keyMap } = CONFIG;
+	const keyboard = new BrailleKeyboard(brailleKeyboardNode, keyNames, keyMap);
+
+	const navNode = getById("nav");
+	const faviconNode = getById("favicon");
+	const { icon, faviconHref } = BRAILLE_NOTATION[notation];
+	const nav = new Nav(navNode, faviconNode, icon, faviconHref);
+
+	const textareaNode = getById("braille-textarea");
+	const value = getTextAreaValue();
+	const { lexer } = BRAILLE_NOTATION[notation];
+	const { maxValueLength } = CONFIG;
 	const textarea = new BrailleTextArea(
-		inputNode,
-		maxLength,
-		textareaValue,
-		BRAILLE_LEXERS[notation],
+		textareaNode,
+		maxValueLength,
+		value,
+		lexer,
 	);
 
+	const previewNode = getById("preview");
+	const { translator } = BRAILLE_NOTATION[notation];
+	const preview = new Preview(previewNode, textarea.tokens, translator);
+
+	const statusBarNode = getById("status-bar");
+	const charCount = value.length;
+	const { name } = BRAILLE_NOTATION[notation];
 	const statusBar = new StatusBar(
 		statusBarNode,
-		maxLength,
-		notation,
-		textareaValue.length,
+		name,
+		charCount,
+		maxValueLength,
 	);
 
-	const keyboard = new BrailleKeyboard(brailleKeyboardNode, keyNames);
-	const translator = new Translator(translatorNode, notation);
-	const nav = new Nav(navNode, faviconNode, notation);
-	const preview = new Preview(previewNode, BRAILLE_TRANSLATORS[notation]);
-
-	preview.render(textarea.tokens);
-
 	nav.notationBtnPressed.connect(() => {
-		translator.notation = cycleEnum(translator.notation, BrailleNotation);
+		app.notation = cycleEnum(app.notation, BrailleNotation);
 		textarea.focus();
 	});
 	nav.downloadBtnPressed.connect(() =>
 		downloadFile("brailler.txt", "text/plain", textarea.value),
 	);
 
-	translator.notationChanged.connect((notation) => {
-		preview.translator = BRAILLE_TRANSLATORS[notation];
-		textarea.lexer = BRAILLE_LEXERS[notation];
+	app.notationChanged.connect((notation) => {
+		const { name, translator, lexer, faviconHref, icon } =
+			BRAILLE_NOTATION[notation];
+		statusBar.notationName = name;
+		preview.translator = translator;
+		textarea.lexer = lexer;
+		nav.faviconHref = faviconHref;
+		nav.notationButtonValue = icon;
 		textarea.reflow();
-		nav.setNotationIcon(notation);
-		statusBar.notation = notation;
 		setStorageItem("notation", notation);
 	});
 
