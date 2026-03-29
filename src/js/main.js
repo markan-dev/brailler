@@ -56,15 +56,15 @@ function main() {
 	);
 
 	translator.notationChanged.connect((notation) => {
-		statusBar.notation = notation;
 		preview.translator = BRAILLE_TRANSLATORS[notation];
 		textarea.lexer = BRAILLE_LEXERS[notation];
-		textarea.write("");
+		textarea.reflow();
 		nav.setNotationIcon(notation);
+		statusBar.notation = notation;
 		setStorageItem("notation", notation);
 	});
 
-	keyboard.keyPressed.connect(textarea.write.bind(textarea));
+	keyboard.keyPressed.connect(textarea.insert.bind(textarea));
 
 	textarea.keyDown.connect(keyboard.keydown.bind(keyboard));
 	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));

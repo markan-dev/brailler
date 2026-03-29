@@ -3,6 +3,7 @@ class BrailleTextArea {
 	#tokens;
 	#lexer;
 	#filter;
+	#clipboard;
 
 	valueChanged = new Signal();
 	keyDown = new Signal();
@@ -11,6 +12,8 @@ class BrailleTextArea {
 	constructor(node, maxLength, value, lexer) {
 		this.#node = node;
 		this.#tokens = [];
+		this.#lexer = lexer;
+		this.#clipboard = "";
 
 		this.#filter = (value) =>
 			value
@@ -19,40 +22,44 @@ class BrailleTextArea {
 				.slice(0, maxLength)
 				.join("");
 
-		this.lexer = lexer;
-		this.value = value;
-		this.caretPosition = value.length;
-
 		addEventListeners(this.#node, {
 			beforeinput: this.#handleBeforeInput.bind(this),
-			input: this.#handleInput.bind(this),
-			keydown: (e) => this.keyDown.emit(e.key),
-			keyup: (e) => this.keyUp.emit(e.key),
+			keydown: this.#handleKeyDown.bind(this),
+			keyup: this.#handleKeyUp.bind(this),
 		});
+
+		this.value = value;
+		this.caretPosition = value.length;
 	}
 
-	#handleBeforeInput(e) {
-		if (e.inputType === "insertText") {
-			e.preventDefault();
-		} else if (
-			e.inputType === "deleteContentBackward" &&
-			this.value.length > 0 &&
-			this.caretPosition === this.value.length
-		) {
-			this.value = this.value.slice(0, -Math.max(1, this.selectionLength));
-			this.caretPosition = this.value.length;
-			e.preventDefault();
+	#handleKeyDown(e) {
+		this.keyDown.emit(e.key);
+		const isMod = e.ctrlKey || e.metaKey;
+		if (isMod && e.key === "c") {
+			this.#clipboard = this.selection;
 		}
 	}
 
-	#handleInput(_) {
-		const prevCaretPosition = this.caretPosition;
-		const prevValueLength = this.value.length;
+	#handleKeyUp(e) {
+		this.keyUp.emit(e.key);
+	}
 
-		this.value = this.value;
-
-		const offset = this.value.length - prevValueLength;
-		this.caretPosition = prevCaretPosition + offset;
+	#handleBeforeInput(e) {
+		e.preventDefault();
+		switch (e.inputType) {
+			case "insertParagraph":
+				this.insert("\n");
+				break;
+			case "deleteContentBackward":
+				this.delete(-1);
+				break;
+			case "deleteContentForward":
+				this.delete(1);
+				break;
+			case "insertFromPaste":
+				this.insert(this.#clipboard);
+				break;
+		}
 	}
 
 	set value(value) {
@@ -92,22 +99,47 @@ class BrailleTextArea {
 		return getCaretPosition(this.#node);
 	}
 
-	get selectionLength() {
-		return getSelectionLength(this.#node);
+	get selection() {
+		const range = getSelectionRange();
+		return range.toString();
 	}
 
-	write(value) {
+	reflow() {
 		const caretPosition = this.caretPosition;
-		const prevValueLength = this.value.length;
-		const selectionLength = this.selectionLength;
+		this.value = this.value;
+		if (Number.isNaN(caretPosition)) {
+			this.caretPosition = this.value.length;
+		} else {
+			this.caretPosition = caretPosition;
+		}
+	}
+
+	delete(offset) {
+		if (this.selection) {
+			this.insert("");
+			return;
+		}
+
+		const caretPosition = Math.max(0, this.caretPosition + Math.min(0, offset));
 
 		this.value =
 			this.value.slice(0, caretPosition) +
-			value +
-			this.value.slice(caretPosition + selectionLength);
+			this.value.slice(this.caretPosition + Math.max(0, offset));
+
+		this.caretPosition = caretPosition;
+	}
+
+	insert(text) {
+		const caretPosition = this.caretPosition + this.selection.length;
+		const prevValueLength = this.value.length;
+
+		this.value =
+			this.value.slice(0, this.caretPosition) +
+			text +
+			this.value.slice(caretPosition);
 
 		const offset = this.value.length - prevValueLength;
-		this.caretPosition = caretPosition + offset + selectionLength;
+		this.caretPosition = caretPosition + offset;
 	}
 
 	focus() {
