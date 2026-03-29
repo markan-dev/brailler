@@ -10,7 +10,6 @@ class BrailleTextArea {
 
 	constructor(node, maxLength, value, lexer) {
 		this.#node = node;
-		this.#tokens = [];
 		this.#lexer = lexer;
 
 		this.#filter = (value) =>
@@ -30,9 +29,9 @@ class BrailleTextArea {
 		this.caretPosition = value.length;
 	}
 
-	#handleBeforeInput(e) {
-		e.preventDefault();
-		switch (e.inputType) {
+	#handleBeforeInput(event) {
+		event.preventDefault();
+		switch (event.inputType) {
 			case "deleteContentBackward":
 				this.delete(-1);
 				break;
@@ -90,13 +89,21 @@ class BrailleTextArea {
 		return range.toString();
 	}
 
+	set isError(enabled) {
+		this.#node.classList.toggle("error", enabled);
+	}
+
+	get isError() {
+		return this.#node.classList.includes("error");
+	}
+
 	reflow() {
 		const caretPosition = this.caretPosition;
 		this.value = this.value;
-		if (Number.isNaN(caretPosition)) {
-			this.caretPosition = this.value.length;
-		} else {
+		if (!Number.isNaN(caretPosition)) {
 			this.caretPosition = caretPosition;
+		} else {
+			this.caretPosition = this.value.length;
 		}
 	}
 

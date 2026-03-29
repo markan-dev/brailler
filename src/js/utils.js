@@ -1,21 +1,13 @@
-function getById(id) {
-	return document.getElementById(id);
-}
+const getById = (id) => document.getElementById(id);
 
-function zip(a, b) {
-	return a.map((e, i) => [e, b[i]]);
-}
+const zip = (a, b) => a.map((elem, index) => [elem, b[index]]);
 
-function setStorageItem(key, value) {
+const setStorageItem = (key, value) =>
 	localStorage.setItem(key, JSON.stringify(value));
-}
 
-function getStorageItem(key) {
-	return JSON.parse(localStorage.getItem(key));
-}
+const getStorageItem = (key) => JSON.parse(localStorage.getItem(key));
 
-function addEventListeners(node, listeners) {
-	for (const [type, callback] of Object.entries(listeners)) {
-		node.addEventListener(type, callback);
-	}
-}
+const addEventListeners = (node, listeners) =>
+	Object.entries(listeners).forEach(([type, listener]) => {
+		node.addEventListener(type, listener);
+	});

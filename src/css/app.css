@@ -23,3 +23,7 @@
 .app[data-notation="CHEMICAL"] {
 	--notation-color: var(--chemical-notation-color);
 }
+
+.app.error {
+	--notation-color: var(--braille-key-color);
+}

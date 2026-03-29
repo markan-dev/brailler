@@ -1,38 +1,59 @@
-function createKeyNode() {
+function createKeyNode(keyName) {
 	const node = document.createElement("div");
 	node.classList.add("key");
+	node.textContent = keyName.toUpperCase();
 	return node;
 }
 
+const MODIFIERS = ["altKey", "shiftKey", "metaKey", "ctrlKey"];
+
 class BrailleKeyboard {
+	#keysByName;
 	#keys;
 	#keyMap;
+	#invalidKeyNames;
 
 	keyPressed = new Signal();
+	inputError = new Signal();
 
-	constructor(node, keyNames, keyMap) {
+	constructor(node, keyNames, keyMap, invalidKeyNames) {
 		const keyNodes = keyNames.map(createKeyNode);
 		node.append(...keyNodes);
-		this.#keys = zip(keyNodes, keyNames).map(
-			([node, keyName]) => new BrailleKey(node, keyName),
-		);
+		this.#keys = keyNodes.map((node) => new BrailleKey(node));
+		this.#keysByName = Object.fromEntries(zip(keyNames, this.#keys));
 		this.#keyMap = keyMap;
+		this.#invalidKeyNames = invalidKeyNames;
 	}
 
-	keydown(e) {
-		if (Object.hasOwn(this.#keyMap, e.key)) {
-			this.keyPressed.emit(this.#keyMap[e.key]);
+	#eventKey(event) {
+		return this.#keysByName[event.key.toLowerCase()];
+	}
+
+	keydown(event) {
+		if (Object.hasOwn(this.#keyMap, event.key)) {
+			this.keyPressed.emit(this.#keyMap[event.key]);
 			return;
 		}
 
-		for (const key of this.#keys) {
-			key.keydown(e);
+		const key = this.#eventKey(event);
+		if (key) {
+			key.pressed = true;
+			return;
+		}
+
+		const modStates = MODIFIERS.map((attrName) => event[attrName]);
+		if (
+			this.#invalidKeyNames.includes(event.key.toLowerCase()) &&
+			modStates.every((enabled) => !enabled)
+		) {
+			this.inputError.emit(`'${event.key}' to nie ten klawisz!`);
 		}
 	}
 
-	keyup(e) {
-		for (const key of this.#keys) {
-			key.keyup(e);
+	keyup(event) {
+		const key = this.#eventKey(event);
+		if (key) {
+			key.pressed = false;
 		}
 
 		if (

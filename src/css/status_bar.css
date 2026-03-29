@@ -7,12 +7,21 @@
 	align-items: center;
 }
 
-.status-bar .notation {
+.status-bar .status-section {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.status-bar .notation-name {
 	background-color: var(--notation-color);
 	color: var(--bg-color);
 }
 
-.status-bar .notation,
+.status-bar .error-message {
+	color: var(--braille-key-color);
+}
+
+.status-bar .notation-name,
 .status-bar .char-count-display {
 	padding: 0.05rem 0.6rem;
 }

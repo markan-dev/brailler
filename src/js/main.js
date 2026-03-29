@@ -1,10 +1,37 @@
 const CONFIG = Object.freeze({
 	maxValueLength: 2000,
 	keyNames: ["f", "d", "s", "j", "k", "l"],
-	keyMap: {
-		" ": brailleCharFromLetter(" "),
-		Enter: "\n",
-	},
+	invalidKeyNames: [
+		"q",
+		"w",
+		"e",
+		"r",
+		"t",
+		"y",
+		"u",
+		"i",
+		"o",
+		"p",
+		"[",
+		"]",
+		"\\",
+		"a",
+		"g",
+		"h",
+		";",
+		"'",
+		"z",
+		"x",
+		"c",
+		"v",
+		"b",
+		"n",
+		"m",
+		",",
+		".",
+		"/",
+	],
+	keyMap: { " ": brailleCharFromLetter(" "), Enter: "\n" },
 });
 
 function getTextAreaValue() {
@@ -25,8 +52,13 @@ function main() {
 	const app = new App(appNode, notation);
 
 	const brailleKeyboardNode = getById("braille-keyboard");
-	const { keyNames, keyMap } = CONFIG;
-	const keyboard = new BrailleKeyboard(brailleKeyboardNode, keyNames, keyMap);
+	const { keyNames, keyMap, invalidKeyNames } = CONFIG;
+	const keyboard = new BrailleKeyboard(
+		brailleKeyboardNode,
+		keyNames,
+		keyMap,
+		invalidKeyNames,
+	);
 
 	const navNode = getById("nav");
 	const faviconNode = getById("favicon");
@@ -79,9 +111,17 @@ function main() {
 	});
 
 	keyboard.keyPressed.connect(textarea.insert.bind(textarea));
+	keyboard.inputError.connect((message) => {
+		textarea.isError = true;
+		statusBar.errorMessage = message;
+	});
 
-	textarea.keyDown.connect(keyboard.keydown.bind(keyboard));
 	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));
+	textarea.keyDown.connect((key) => {
+		textarea.isError = false;
+		statusBar.errorMessage = "";
+		keyboard.keydown(key);
+	});
 	textarea.valueChanged.connect((value) => {
 		preview.render(textarea.tokens);
 		statusBar.charCount = value.length;

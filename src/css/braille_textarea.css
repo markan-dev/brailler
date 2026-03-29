@@ -15,3 +15,7 @@
 .braille-textarea:focus-visible {
 	border-color: var(--notation-color);
 }
+
+.braille-textarea.error {
+	border-color: var(--braille-key-color);
+}

@@ -1,12 +1,15 @@
 class StatusBar {
 	#notationName;
+	#errorMessage;
 	#charCount;
 
 	constructor(node, notationName, charCount, maxCharCount) {
-		this.#notationName = node.querySelector(".notation");
+		this.#notationName = node.querySelector(".notation-name");
+		this.#errorMessage = node.querySelector(".error-message");
 		this.#charCount = node.querySelector(".char-count");
 
 		this.notationName = notationName;
+		this.errorMessage = "";
 		this.charCount = charCount;
 
 		const maxCharCountNode = node.querySelector(".max-char-count");
@@ -27,5 +30,13 @@ class StatusBar {
 
 	get charCount() {
 		return this.#charCount.textContent;
+	}
+
+	set errorMessage(value) {
+		this.#errorMessage.textContent = value;
+	}
+
+	get errorMessage() {
+		return this.#errorMessage;
 	}
 }
