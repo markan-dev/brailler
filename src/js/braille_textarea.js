@@ -8,7 +8,7 @@ class BrailleTextArea {
 	keyDown = new Signal();
 	keyUp = new Signal();
 
-	constructor(node, maxLength, value, lexer) {
+	constructor(node, value, lexer, maxLength) {
 		this.#node = node;
 		this.#lexer = lexer;
 

@@ -1,55 +1,9 @@
-const CONFIG = Object.freeze({
-	maxValueLength: 2000,
-	keyNames: ["f", "d", "s", "j", "k", "l"],
-	invalidKeyNames: [
-		"q",
-		"w",
-		"e",
-		"r",
-		"t",
-		"y",
-		"u",
-		"i",
-		"o",
-		"p",
-		"[",
-		"]",
-		"\\",
-		"a",
-		"g",
-		"h",
-		";",
-		"'",
-		"z",
-		"x",
-		"c",
-		"v",
-		"b",
-		"n",
-		"m",
-		",",
-		".",
-		"/",
-	],
-	keyMap: { " ": brailleCharFromLetter(" "), Enter: "\n" },
-});
-
-function getTextAreaValue() {
-	return getStorageItem("textAreaValue") ?? "";
-}
-
-function getNotation() {
-	const notation = getStorageItem("notation");
-	if (isEnumValue(notation, BrailleNotation)) {
-		return notation;
-	}
-	return BrailleNotation.LITERARY;
-}
-
 function main() {
 	const appNode = getById("app");
-	const notation = getNotation();
+	const notation = storage.notation;
 	const app = new App(appNode, notation);
+
+	const notationConfig = BRAILLE_NOTATION[notation];
 
 	const brailleKeyboardNode = getById("braille-keyboard");
 	const { keyNames, keyMap, invalidKeyNames } = CONFIG;
@@ -62,27 +16,27 @@ function main() {
 
 	const navNode = getById("nav");
 	const faviconNode = getById("favicon");
-	const { icon, faviconHref } = BRAILLE_NOTATION[notation];
+	const { icon, faviconHref } = notationConfig;
 	const nav = new Nav(navNode, faviconNode, icon, faviconHref);
 
 	const textareaNode = getById("braille-textarea");
-	const value = getTextAreaValue();
-	const { lexer } = BRAILLE_NOTATION[notation];
+	const value = storage.textAreaValue;
+	const { lexer } = notationConfig;
 	const { maxValueLength } = CONFIG;
 	const textarea = new BrailleTextArea(
 		textareaNode,
-		maxValueLength,
 		value,
 		lexer,
+		maxValueLength,
 	);
 
 	const previewNode = getById("preview");
-	const { translator } = BRAILLE_NOTATION[notation];
+	const { translator } = notationConfig;
 	const preview = new Preview(previewNode, textarea.tokens, translator);
 
 	const statusBarNode = getById("status-bar");
 	const charCount = value.length;
-	const { name } = BRAILLE_NOTATION[notation];
+	const { name } = notationConfig;
 	const statusBar = new StatusBar(
 		statusBarNode,
 		name,
