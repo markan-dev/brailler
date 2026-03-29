@@ -32,19 +32,23 @@ function getCaretPosition(node) {
 
 function setCaretPosition(node, offset) {
 	const range = getSelectionRange();
-	const end = findCaretNode(node, offset);
-	range.setEnd(...end);
+	let [endContainer, endOffset] = findCaretNode(node, offset);
+	if (endContainer.innerText.length === endOffset && endContainer.nextSibling) {
+		endContainer = endContainer.nextSibling;
+		endOffset = 0;
+	}
+	range.setEnd(endContainer, endOffset);
+	endContainer.scrollIntoView();
 	range.collapse();
 }
 
 function findCaretNode(node, offset) {
 	let startOffset = offset;
 	for (const child of node.children) {
-		const childLength = child.textContent.length;
-		if (childLength > startOffset) {
-			return [child.firstChild, startOffset];
+		const childLength = child.innerText.length;
+		if (childLength >= startOffset) {
+			return [child, startOffset];
 		}
 		startOffset -= childLength;
 	}
-	return [node, offset];
 }
