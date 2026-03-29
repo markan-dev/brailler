@@ -13,12 +13,15 @@ const FAVICON_FILENAMES = Object.freeze({
 
 class Nav {
 	#notationButton;
+	#favicon;
 
 	notationBtnPressed = new Signal();
 	downloadBtnPressed = new Signal();
 
-	constructor(node, notation) {
+	constructor(node, favicon, notation) {
 		this.#notationButton = node.querySelector(".notation-button");
+		this.#favicon = favicon;
+
 		const downloadButton = node.querySelector(".download-button");
 
 		this.setNotationIcon(notation);
@@ -34,8 +37,7 @@ class Nav {
 
 	setNotationIcon(notation) {
 		this.#notationButton.textContent = BUTTON_ICONS[notation];
-		const favicon = document.getElementById("favicon");
 		const fileName = FAVICON_FILENAMES[notation];
-		favicon.href = `${ICON_DIR}/${fileName}`;
+		this.#favicon.href = `${ICON_DIR}/${fileName}`;
 	}
 }

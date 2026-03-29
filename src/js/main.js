@@ -19,6 +19,7 @@ function main() {
 	const previewNode = document.getElementById("preview");
 	const translatorNode = document.getElementById("translator");
 	const navNode = document.getElementById("nav");
+	const faviconNode = document.getElementById("favicon");
 
 	const keyNames = ["f", "d", "s", "j", "k", "l"];
 	const maxLength = 3000;
@@ -41,7 +42,7 @@ function main() {
 
 	const keyboard = new BrailleKeyboard(brailleKeyboardNode, keyNames);
 	const translator = new Translator(translatorNode, notation);
-	const nav = new Nav(navNode, notation);
+	const nav = new Nav(navNode, faviconNode, notation);
 	const preview = new Preview(previewNode, BRAILLE_TRANSLATORS[notation]);
 
 	preview.render(textarea.tokens);
