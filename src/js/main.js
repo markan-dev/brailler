@@ -22,7 +22,7 @@ function main() {
 	const faviconNode = document.getElementById("favicon");
 
 	const keyNames = ["f", "d", "s", "j", "k", "l"];
-	const maxLength = 3000;
+	const maxLength = 2000;
 	const notation = getNotation();
 	const textareaValue = getTextAreaValue();
 
