@@ -15,6 +15,7 @@ class BrailleKeyboard {
 
 	keyPressed = new Signal();
 	inputError = new Signal();
+	inputErrorCanceled = new Signal();
 
 	constructor(node, keyNames, keyMap, invalidKeyNames) {
 		const keyNodes = keyNames.map(createKeyNode);
@@ -29,15 +30,17 @@ class BrailleKeyboard {
 		return this.#keysByName[event.key.toLowerCase()];
 	}
 
-	keydown(event) {
+	handleKeyDown(event) {
 		if (Object.hasOwn(this.#keyMap, event.key)) {
 			this.keyPressed.emit(this.#keyMap[event.key]);
+			this.inputErrorCanceled.emit();
 			return;
 		}
 
 		const key = this.#eventKey(event);
 		if (key) {
 			key.pressed = true;
+			this.inputErrorCanceled.emit();
 			return;
 		}
 
@@ -50,7 +53,7 @@ class BrailleKeyboard {
 		}
 	}
 
-	keyup(event) {
+	handleKeyUp(event) {
 		const key = this.#eventKey(event);
 		if (key) {
 			key.pressed = false;

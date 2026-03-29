@@ -69,13 +69,13 @@ function main() {
 		textarea.isError = true;
 		statusBar.errorMessage = message;
 	});
-
-	textarea.keyUp.connect(keyboard.keyup.bind(keyboard));
-	textarea.keyDown.connect((key) => {
+	keyboard.inputErrorCanceled.connect(() => {
 		textarea.isError = false;
 		statusBar.errorMessage = "";
-		keyboard.keydown(key);
 	});
+
+	textarea.keyUp.connect(keyboard.handleKeyUp.bind(keyboard));
+	textarea.keyDown.connect(keyboard.handleKeyDown.bind(keyboard));
 	textarea.valueChanged.connect((value) => {
 		preview.render(textarea.tokens);
 		statusBar.charCount = value.length;
