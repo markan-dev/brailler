@@ -5,6 +5,7 @@ class BrailleTextArea {
 	#filter;
 
 	valueChanged = new Signal();
+	blur = new Signal();
 	keyDown = new Signal();
 	keyUp = new Signal();
 
@@ -21,6 +22,7 @@ class BrailleTextArea {
 
 		addEventListeners(this.#node, {
 			beforeinput: this.#handleBeforeInput.bind(this),
+			blur: this.blur.emit.bind(this.blur),
 			keydown: this.keyDown.emit.bind(this.keyDown),
 			keyup: this.keyUp.emit.bind(this.keyUp),
 		});

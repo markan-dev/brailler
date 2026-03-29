@@ -33,14 +33,14 @@ class BrailleKeyboard {
 	handleKeyDown(event) {
 		if (Object.hasOwn(this.#keyMap, event.key)) {
 			this.keyPressed.emit(this.#keyMap[event.key]);
-			this.inputErrorCanceled.emit();
+			this.cancelError();
 			return;
 		}
 
 		const key = this.#eventKey(event);
 		if (key) {
 			key.pressed = true;
-			this.inputErrorCanceled.emit();
+			this.cancelError();
 			return;
 		}
 
@@ -70,5 +70,9 @@ class BrailleKeyboard {
 				key.wasPressed = false;
 			}
 		}
+	}
+
+	cancelError() {
+		this.inputErrorCanceled.emit();
 	}
 }
