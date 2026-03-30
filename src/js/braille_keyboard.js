@@ -27,7 +27,8 @@ class BrailleKeyboard {
 
 	handleKeyDown(event) {
 		if (this.#keyMap.has(event.key)) {
-			this.keyPressed.emit(this.#keyMap.get(event.key));
+			const char = this.#keyMap.get(event.key);
+			this.keyPressed.emit(char);
 			this.cancelError();
 			return;
 		}
@@ -59,7 +60,8 @@ class BrailleKeyboard {
 			keys.some((key) => key.wasPressed)
 		) {
 			const dots = keys.map((key) => key.wasPressed);
-			this.keyPressed.emit(brailleCharFromDots(dots));
+			const char = brailleCharFromDots(dots);
+			this.keyPressed.emit(char);
 
 			for (const key of keys) {
 				key.wasPressed = false;
