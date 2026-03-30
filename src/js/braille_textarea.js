@@ -70,7 +70,7 @@ class BrailleTextArea {
 	set tokens(value) {
 		this.#tokens = value;
 		const tokenNodes = value.map((t) => t.node);
-		const lineBreak = document.createElement("br");
+		const lineBreak = createNode("br");
 		this.#node.replaceChildren(...tokenNodes, lineBreak);
 	}
 

@@ -1,8 +1,10 @@
 function downloadFile(filename, type, content) {
-	const link = document.createElement("a");
 	const file = new Blob([content], { type });
-	link.href = URL.createObjectURL(file);
-	link.download = filename;
+	const href = URL.createObjectURL(file);
+	const link = createNode("a", {
+		href,
+		download: filename,
+	});
 	link.click();
-	URL.revokeObjectURL(link.href);
+	URL.revokeObjectURL(href);
 }

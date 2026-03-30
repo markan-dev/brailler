@@ -1,9 +1,8 @@
-function createKeyNode(keyName) {
-	const node = document.createElement("div");
-	node.classList.add("key");
-	node.textContent = keyName.toUpperCase();
-	return node;
-}
+const createKeyNode = (keyName) =>
+	createNode("div", {
+		className: "key",
+		textContent: keyName.toUpperCase(),
+	});
 
 const MODIFIERS = ["altKey", "shiftKey", "metaKey", "ctrlKey"];
 

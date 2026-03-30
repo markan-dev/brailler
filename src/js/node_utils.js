@@ -1,5 +1,8 @@
 const getById = (id) => document.getElementById(id);
 
+const createNode = (tagName, attrs = {}) =>
+	Object.assign(document.createElement(tagName), attrs);
+
 const addEventListeners = (node, listeners) =>
 	Object.entries(listeners).forEach(([type, listener]) => {
 		node.addEventListener(type, listener);
