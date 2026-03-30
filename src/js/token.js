@@ -1,13 +1,20 @@
+function createTokenNode(type, value, clickable) {
+	const node = document.createElement("span");
+	node.classList.add("token", type);
+	node.textContent = value;
+	if (clickable) {
+		node.title = "Zaznacz";
+	}
+	return node;
+}
+
 class Token {
 	#node;
 	#type;
 	#value;
 
-	constructor(type, value) {
-		this.#node = document.createElement("span");
-		this.#node.classList.add("token", type);
-		this.#node.textContent = value;
-
+	constructor(type, value, clickable) {
+		this.#node = createTokenNode(type, value, clickable);
 		this.#value = value;
 		this.#type = type;
 	}
