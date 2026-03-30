@@ -3,7 +3,8 @@
 <!--toc:start-->
 - [Brailler](#brailler)
   - [Features](#features)
-  - [Usage](#usage)
+  - [Prerequisites](#prerequisites)
+  - [Running](#running)
   - [License](#license)
 <!--toc:end-->
 
