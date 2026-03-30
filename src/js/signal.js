@@ -1,4 +1,4 @@
-class Signal {
+export class Signal {
 	#subscribers;
 
 	constructor() {

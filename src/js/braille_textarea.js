@@ -1,4 +1,11 @@
-class BrailleTextArea {
+import { first, last, pairwise, sum } from "./array_utils.js";
+import { isBrailleChar } from "./braille_char.js";
+import { getCaretPosition, setCaretPosition } from "./caret.js";
+import { addEventListeners, createNode } from "./node_utils.js";
+import { getSelections } from "./selection.js";
+import { Signal } from "./signal.js";
+
+export class BrailleTextArea {
 	#node;
 	#tokens;
 	#lexer;

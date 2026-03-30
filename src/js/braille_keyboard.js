@@ -1,3 +1,9 @@
+import { zip } from "./array_utils.js";
+import { brailleCharFromDots } from "./braille_char.js";
+import { BrailleKey } from "./braille_key.js";
+import { createNode } from "./node_utils.js";
+import { Signal } from "./signal.js";
+
 const createKeyNode = (keyName) =>
 	createNode("div", {
 		className: "key",
@@ -6,7 +12,7 @@ const createKeyNode = (keyName) =>
 
 const MODIFIERS = ["altKey", "shiftKey", "metaKey", "ctrlKey"];
 
-class BrailleKeyboard {
+export class BrailleKeyboard {
 	#keysByName;
 	#keyMap;
 	#invalidKeyNames;

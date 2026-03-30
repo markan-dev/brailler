@@ -1,26 +1,20 @@
 const BRAILLE_ASCII_POSITION = 0x2800;
 const BRAILLE_ASCII_END = BRAILLE_ASCII_POSITION + 0xff;
 
-function brailleCharFromOffset(offset) {
+export function brailleCharFromOffset(offset) {
 	return String.fromCharCode(BRAILLE_ASCII_POSITION + offset);
 }
 
-function brailleCharFromDots(dots) {
+export function brailleCharFromDots(dots) {
 	const offset = dots.reduce((offset, dot, i) => offset | (dot << i));
 	return brailleCharFromOffset(offset);
 }
 
-function brailleCharFromPattern(pattern, emptyChar = ".") {
-	const grid = pattern.split("").filter((c) => /\S/g.test(c));
-	const dots = [0, 2, 4, 1, 3, 5].map((i) => grid[i] !== emptyChar);
-	return brailleCharFromDots(dots);
-}
-
-function brailleCharFromLetter(c) {
+export function brailleCharFromLetter(c) {
 	return BRAILLE_CHARS[c];
 }
 
-function isBrailleChar(char) {
+export function isBrailleChar(char) {
 	const code = char.codePointAt(0);
 	return code >= BRAILLE_ASCII_POSITION && code <= BRAILLE_ASCII_END;
 }
@@ -29,6 +23,12 @@ function createBrailleChars(patterns) {
 	return Object.fromEntries(
 		Object.entries(patterns).map(([c, p]) => [c, brailleCharFromPattern(p)]),
 	);
+}
+
+function brailleCharFromPattern(pattern, emptyChar = ".") {
+	const grid = pattern.split("").filter((c) => /\S/g.test(c));
+	const dots = [0, 2, 4, 1, 3, 5].map((i) => grid[i] !== emptyChar);
+	return brailleCharFromDots(dots);
 }
 
 const BRAILLE_CHARS = createBrailleChars({

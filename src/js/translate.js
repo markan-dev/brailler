@@ -1,3 +1,6 @@
+import { zip } from "./array_utils.js";
+import { Token } from "./token.js";
+
 function translate(char) {
 	return (tokens) => {
 		const outputTokens = tokens.map((t) => new Token(t.type, char, true));
@@ -10,6 +13,6 @@ function translate(char) {
 	};
 }
 
-const translateLiterary = translate("l");
-const translateMathematical = translate("m");
-const translateChemical = translate("c");
+export const translateLiterary = translate("l");
+export const translateMathematical = translate("m");
+export const translateChemical = translate("c");

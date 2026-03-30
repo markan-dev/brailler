@@ -1,4 +1,7 @@
-class Nav {
+import { addEventListeners } from "./node_utils.js";
+import { Signal } from "./signal.js";
+
+export class Nav {
 	#notationButton;
 
 	notationBtnPressed = new Signal();

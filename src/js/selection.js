@@ -1,4 +1,6 @@
-function getSelections(node) {
+import { matchNode } from "./node_utils.js";
+
+export function getSelections(node) {
 	const selection = window.getSelection();
 	const length = selection.rangeCount;
 	return Array.from({ length }, (_, i) => selection.getRangeAt(i))
@@ -6,19 +8,19 @@ function getSelections(node) {
 		.map((range) => new Selection(node, range));
 }
 
-function selectNode(node) {
+export function selectNode(node) {
 	const range = document.createRange();
 	range.selectNodeContents(node);
 	selectRange(range);
 }
 
-function selectRange(range) {
+export function selectRange(range) {
 	const selection = window.getSelection();
 	selection.removeAllRanges();
 	selection.addRange(range);
 }
 
-class Selection {
+export class Selection {
 	#position;
 	#length;
 

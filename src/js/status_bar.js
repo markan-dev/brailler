@@ -1,4 +1,4 @@
-class StatusBar {
+export class StatusBar {
 	#notationName;
 	#errorMessage;
 	#charCount;

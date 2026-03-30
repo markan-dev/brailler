@@ -1,3 +1,6 @@
+import { addEventListeners, createNode } from "./node_utils.js";
+import { selectNode } from "./selection.js";
+
 const createTokenNode = (type, textContent, clickable) =>
 	createNode("span", {
 		className: ["token", type].join(" "),
@@ -5,7 +8,7 @@ const createTokenNode = (type, textContent, clickable) =>
 		...(clickable && { title: "Zaznacz" }),
 	});
 
-class Token {
+export class Token {
 	#node;
 	#type;
 	#value;

@@ -1,14 +1,14 @@
-const getById = (id) => document.getElementById(id);
+export const getById = (id) => document.getElementById(id);
 
-const createNode = (tagName, attrs = {}) =>
+export const createNode = (tagName, attrs = {}) =>
 	Object.assign(document.createElement(tagName), attrs);
 
-const addEventListeners = (node, listeners) =>
+export const addEventListeners = (node, listeners) =>
 	Object.entries(listeners).forEach(([type, listener]) => {
 		node.addEventListener(type, listener);
 	});
 
-function matchNode(target, source, depth) {
+export function matchNode(target, source, depth) {
 	let node = source;
 	for (let i = 0; i < depth && node; i++, node = node.parentElement) {
 		if (node === target) {
@@ -18,7 +18,7 @@ function matchNode(target, source, depth) {
 	return false;
 }
 
-function childAt(node, position) {
+export function childAt(node, position) {
 	let offset = position;
 	for (const child of node.children) {
 		const childLength = child.textContent.length;

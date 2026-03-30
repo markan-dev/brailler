@@ -1,9 +1,12 @@
+import { BrailleNotation } from "./braille_notation.js";
+import { isEnumValue } from "./enum.js";
+
 const setStorageItem = (key, value) =>
 	localStorage.setItem(key, JSON.stringify(value));
 
 const getStorageItem = (key) => JSON.parse(localStorage.getItem(key));
 
-class Storage {
+export class Storage {
 	get textAreaValue() {
 		return getStorageItem("textAreaValue") ?? "";
 	}

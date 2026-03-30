@@ -1,10 +1,17 @@
-const BrailleNotation = Object.freeze({
+import { lexChemical, lexLiterary, lexMathematical } from "./lex.js";
+import {
+	translateChemical,
+	translateLiterary,
+	translateMathematical,
+} from "./translate.js";
+
+export const BrailleNotation = Object.freeze({
 	LITERARY: "LITERARY",
 	MATHEMATICAL: "MATHEMATICAL",
 	CHEMICAL: "CHEMICAL",
 });
 
-const BRAILLE_NOTATION = Object.freeze({
+export const BRAILLE_NOTATION = Object.freeze({
 	[BrailleNotation.LITERARY]: {
 		icon: "󰉾",
 		faviconHref: "./src/img/icon/literary.png",

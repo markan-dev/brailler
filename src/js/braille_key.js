@@ -1,4 +1,4 @@
-class BrailleKey {
+export class BrailleKey {
 	#node;
 	#pressed;
 	#wasPressed;

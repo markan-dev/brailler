@@ -1,4 +1,4 @@
-class App {
+export class App {
 	#node;
 	#favicon;
 	#notation;

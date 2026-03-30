@@ -1,11 +1,14 @@
-function lexLiterary(input) {
+import { Token } from "./token.js";
+import { TokenType } from "./token_type.js";
+
+export function lexLiterary(input) {
 	return input.split("").map((word) => new Token(TokenType.WORD, word));
 }
 
-function lexMathematical(input) {
+export function lexMathematical(input) {
 	return input.split("").map((word) => new Token(TokenType.WORD, word));
 }
 
-function lexChemical(input) {
+export function lexChemical(input) {
 	return input.split("").map((word) => new Token(TokenType.WORD, word));
 }

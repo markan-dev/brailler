@@ -1,4 +1,4 @@
-const TokenType = Object.freeze({
+export const TokenType = Object.freeze({
 	WORD: "WORD",
 	NUMBER: "NUMBER",
 	WHITESPACE: "WHITESPACE",

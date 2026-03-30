@@ -1,4 +1,6 @@
-const CONFIG = Object.freeze({
+import { brailleCharFromLetter } from "./braille_char.js";
+
+export const CONFIG = Object.freeze({
 	maxValueLength: 2000,
 	keyNames: ["f", "d", "s", "j", "k", "l"],
 	invalidKeyNames: [

@@ -1,4 +1,4 @@
-class Preview {
+export class Preview {
 	#node;
 	#translator;
 
