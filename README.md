@@ -7,25 +7,36 @@
   - [License](#license)
 <!--toc:end-->
 
-**Brailler** provides instant translation between Braille and black
-print. It allows Braille input using the F/D/S and J/K/L keys, matching the
-Perkins-style Braille keyboard for authentic practice.
+**Brailler** provides instant translation from polish Braille to black print. It
+allows Braille input using the F/D/S and J/K/L keys, matching the Perkins-style
+Braille keyboard for authentic practice. It supports literal, mathematical and
+chemical notation.
 
 > [!WARNING]
 > This project is currently under development.
 
 ## Features
 
+- Complete polish Braille
 - Real-time translation
-- Polish language support
+- Multiple notations
+- Miss-click alerts
 - Perkins-style keyboard layout
 - Hover preview
-- Visual dot-grid display
+- Input dot-grid display
 - Offline functionality
 
-## Usage
+## Prerequisites
 
-Just open the [index.html](index.html).
+- [browser-sync](https://browsersync.io/)
+
+## Running
+
+Start a server:
+
+```bash
+browser-sync start --server
+```
 
 ## License
 
