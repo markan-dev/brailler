@@ -1,3 +1,23 @@
+function getSelections(node) {
+	const selection = window.getSelection();
+	const length = selection.rangeCount;
+	return Array.from({ length }, (_, i) => selection.getRangeAt(i))
+		.filter((range) => matchNode(node, range.commonAncestorContainer, 3))
+		.map((range) => new Selection(node, range));
+}
+
+function selectNode(node) {
+	const range = document.createRange();
+	range.selectNodeContents(node);
+	selectRange(range);
+}
+
+function selectRange(range) {
+	const selection = window.getSelection();
+	selection.removeAllRanges();
+	selection.addRange(range);
+}
+
 class Selection {
 	#position;
 	#length;

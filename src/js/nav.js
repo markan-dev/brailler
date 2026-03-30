@@ -11,16 +11,14 @@ class Nav {
 		this.notationButtonValue = icon;
 		this.iconHref = iconHref;
 
-		this.#notationButton.addEventListener(
-			"click",
-			this.notationBtnPressed.emit.bind(this.notationBtnPressed),
-		);
+		addEventListeners(this.#notationButton, {
+			click: () => this.notationBtnPressed.emit(),
+		});
 
 		const downloadButton = node.querySelector(".download-button");
-		downloadButton.addEventListener(
-			"click",
-			this.downloadBtnPressed.emit.bind(this.downloadBtnPressed),
-		);
+		addEventListeners(downloadButton, {
+			click: () => this.downloadBtnPressed.emit(),
+		});
 	}
 
 	set notationButtonValue(value) {

@@ -1,13 +1,13 @@
+.token {
+	--highlight-color: #e5c07b;
+}
+
 .token.NUMBER {
 	color: #d19a66;
 }
 
 .token.OPERATOR {
 	color: #c678dd;
-}
-
-.token {
-	--highlight-color: #e5c07b;
 }
 
 .token.UNKNOWN {

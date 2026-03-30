@@ -9,3 +9,7 @@
 	overflow-y: scroll;
 	cursor: default;
 }
+
+.preview .token {
+	cursor: pointer;
+}

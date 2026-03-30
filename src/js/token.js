@@ -24,21 +24,28 @@ class Token {
 		return this.#node;
 	}
 
+	select() {
+		selectNode(this.node);
+	}
+
 	setHover(other) {
 		const nodes = [this.node, other.node];
 
-		const highlight = (enabled) => (_) => {
+		const highlight = (enabled, visibleNode) => (_) => {
 			for (const node of nodes) {
 				node.classList.toggle("hovered", enabled);
 			}
+			visibleNode?.scrollIntoView();
 		};
 
-		for (const node of nodes) {
-			node.addEventListener("mouseover", highlight(true));
-			node.addEventListener("mouseout", highlight(false));
-		}
-
-		this.node.addEventListener("mouseover", (_) => other.node.scrollIntoView());
-		other.node.addEventListener("mouseover", (_) => this.node.scrollIntoView());
+		addEventListeners(this.node, {
+			mouseover: highlight(true, other.node),
+			mouseout: highlight(false),
+		});
+		addEventListeners(other.node, {
+			mouseover: highlight(true, this.node),
+			mouseout: highlight(false),
+			click: this.select.bind(this),
+		});
 	}
 }
