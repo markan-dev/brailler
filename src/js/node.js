@@ -1,3 +1,10 @@
+const getById = (id) => document.getElementById(id);
+
+const addEventListeners = (node, listeners) =>
+	Object.entries(listeners).forEach(([type, listener]) => {
+		node.addEventListener(type, listener);
+	});
+
 function matchNode(target, source, depth) {
 	let node = source;
 	for (let i = 0; i < depth && node; i++, node = node.parentElement) {
