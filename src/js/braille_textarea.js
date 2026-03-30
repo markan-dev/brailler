@@ -86,9 +86,8 @@ class BrailleTextArea {
 		return getCaretPosition(this.#node);
 	}
 
-	get selection() {
-		const range = getSelectionRange();
-		return range.toString();
+	get selections() {
+		return getSelections(this.#node);
 	}
 
 	set isError(enabled) {
@@ -102,7 +101,7 @@ class BrailleTextArea {
 	reflow() {
 		const caretPosition = this.caretPosition;
 		this.value = this.value;
-		if (!Number.isNaN(caretPosition)) {
+		if (caretPosition !== null) {
 			this.caretPosition = caretPosition;
 		} else {
 			this.caretPosition = this.value.length;
@@ -110,30 +109,40 @@ class BrailleTextArea {
 	}
 
 	delete(offset) {
-		if (this.selection) {
+		if (first(this.selections)?.length > 0) {
 			this.insert("");
 			return;
 		}
 
-		const caretPosition = Math.max(0, this.caretPosition + Math.min(0, offset));
+		const caretPosition = this.caretPosition;
+		const offsetLeft = Math.min(0, offset);
+		const offsetRight = Math.max(0, offset);
+		const newCaretPosition = Math.max(0, caretPosition + offsetLeft);
 
 		this.value =
-			this.value.slice(0, caretPosition) +
-			this.value.slice(this.caretPosition + Math.max(0, offset));
+			this.value.slice(0, newCaretPosition) +
+			this.value.slice(caretPosition + offsetRight);
 
-		this.caretPosition = caretPosition;
+		this.caretPosition = newCaretPosition;
 	}
 
 	insert(text) {
-		const caretPosition = this.caretPosition + this.selection.length;
+		const selections = this.selections;
+		const caretPosition = this.caretPosition;
 		const prevValueLength = this.value.length;
+		const value = this.value;
 
-		this.value =
-			this.value.slice(0, this.caretPosition) +
-			text +
-			this.value.slice(caretPosition);
+		this.value = [
+			value.slice(0, caretPosition),
+			text,
+			pairwise(selections)
+				.map(([a, b]) => value.slice(a.end, b.start))
+				.join(""),
+			value.slice(last(selections)?.end ?? caretPosition),
+		].join("");
 
-		const offset = this.value.length - prevValueLength;
+		const selectionLength = sum(selections.map((s) => s.length));
+		const offset = this.value.length - prevValueLength + selectionLength;
 		this.caretPosition = caretPosition + offset;
 	}
 
