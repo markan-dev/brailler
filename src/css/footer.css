@@ -16,7 +16,7 @@
 }
 
 .footer .link:focus-visible {
-	font-weight: bold;
+	color: var(--braille-key-color);
 }
 
 .footer .link:hover {
