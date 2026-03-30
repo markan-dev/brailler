@@ -1,68 +1,69 @@
 function main() {
-	const appNode = getById("app");
-	const notation = storage.notation;
-	const app = new App(appNode, notation);
+	const storage = new Storage();
+	const notationConfig = BRAILLE_NOTATION[storage.notation];
 
-	const notationConfig = BRAILLE_NOTATION[notation];
+	const app = new App(getById("app"), storage.notation);
 
-	const brailleKeyboardNode = getById("braille-keyboard");
-	const { keyNames, keyMap, invalidKeyNames } = CONFIG;
-	const keyboard = new BrailleKeyboard(
-		brailleKeyboardNode,
-		keyNames,
-		keyMap,
-		invalidKeyNames,
-	);
-
-	const navNode = getById("nav");
-	const faviconNode = getById("favicon");
-	const { icon, faviconHref } = notationConfig;
-	const nav = new Nav(navNode, faviconNode, icon, faviconHref);
-
-	const textareaNode = getById("braille-textarea");
-	const value = storage.textAreaValue;
-	const { lexer } = notationConfig;
-	const { maxValueLength } = CONFIG;
 	const textarea = new BrailleTextArea(
-		textareaNode,
-		value,
-		lexer,
-		maxValueLength,
+		getById("braille-textarea"),
+		storage.textAreaValue,
+		notationConfig.lexer,
+		CONFIG.maxValueLength,
 	);
 
-	const previewNode = getById("preview");
-	const { translator } = notationConfig;
-	const preview = new Preview(previewNode, textarea.tokens, translator);
+	const nav = new Nav(
+		getById("nav"),
+		getById("favicon"),
+		notationConfig.icon,
+		notationConfig.faviconHref,
+	);
 
-	const statusBarNode = getById("status-bar");
-	const charCount = value.length;
-	const { name } = notationConfig;
+	const keyboard = new BrailleKeyboard(
+		getById("braille-keyboard"),
+		CONFIG.keyNames,
+		CONFIG.keyMap,
+		CONFIG.invalidKeyNames,
+	);
+
+	const preview = new Preview(
+		getById("preview"),
+		textarea.tokens,
+		notationConfig.translator,
+	);
+
 	const statusBar = new StatusBar(
-		statusBarNode,
-		name,
-		charCount,
-		maxValueLength,
+		getById("status-bar"),
+		notationConfig.name,
+		textarea.value.length,
+		CONFIG.maxValueLength,
 	);
+
+	textarea.blur.connect(keyboard.cancelError.bind(keyboard));
+	textarea.keyUp.connect(keyboard.handleKeyUp.bind(keyboard));
+	textarea.keyDown.connect(keyboard.handleKeyDown.bind(keyboard));
+	textarea.valueChanged.connect((value) => {
+		statusBar.charCount = value.length;
+		storage.textAreaValue = value;
+		preview.render(textarea.tokens);
+	});
 
 	nav.notationBtnPressed.connect(() => {
-		app.notation = cycleEnum(app.notation, BrailleNotation);
-		textarea.focus();
-	});
-	nav.downloadBtnPressed.connect(() =>
-		downloadFile("brailler.txt", "text/plain", textarea.value),
-	);
-
-	app.notationChanged.connect((notation) => {
+		const notation = cycleEnum(app.notation, BrailleNotation);
 		const { name, translator, lexer, faviconHref, icon } =
 			BRAILLE_NOTATION[notation];
+		app.notation = notation;
+		storage.notation = notation;
 		statusBar.notationName = name;
 		preview.translator = translator;
 		textarea.lexer = lexer;
 		nav.faviconHref = faviconHref;
 		nav.notationButtonValue = icon;
 		textarea.reflow();
-		setStorageItem("notation", notation);
+		textarea.focus();
 	});
+	nav.downloadBtnPressed.connect(() =>
+		downloadFile("brailler.txt", "text/plain", textarea.value),
+	);
 
 	keyboard.keyPressed.connect(textarea.insert.bind(textarea));
 	keyboard.inputError.connect((message) => {
@@ -72,15 +73,6 @@ function main() {
 	keyboard.inputErrorCanceled.connect(() => {
 		textarea.isError = false;
 		statusBar.errorMessage = "";
-	});
-
-	textarea.blur.connect(keyboard.cancelError.bind(keyboard));
-	textarea.keyUp.connect(keyboard.handleKeyUp.bind(keyboard));
-	textarea.keyDown.connect(keyboard.handleKeyDown.bind(keyboard));
-	textarea.valueChanged.connect((value) => {
-		preview.render(textarea.tokens);
-		statusBar.charCount = value.length;
-		setStorageItem("textAreaValue", value);
 	});
 }
 

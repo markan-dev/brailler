@@ -1,11 +1,11 @@
-const storage = {
+class Storage {
 	get textAreaValue() {
 		return getStorageItem("textAreaValue") ?? "";
-	},
+	}
 
 	set textAreaValue(value) {
 		setStorageItem("textAreaValue", value);
-	},
+	}
 
 	get notation() {
 		const notation = getStorageItem("notation");
@@ -13,9 +13,9 @@ const storage = {
 			return notation;
 		}
 		return BrailleNotation.LITERARY;
-	},
+	}
 
 	set notation(value) {
 		setStorageItem("notation", value);
-	},
-};
+	}
+}
