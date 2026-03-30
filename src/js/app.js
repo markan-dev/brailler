@@ -1,10 +1,21 @@
 class App {
 	#node;
+	#favicon;
 	#notation;
 
-	constructor(node, notation) {
+	constructor(node, favicon, notation, faviconHref) {
 		this.#node = node;
+		this.#favicon = favicon;
 		this.notation = notation;
+		this.faviconHref = faviconHref;
+	}
+
+	set faviconHref(value) {
+		this.#favicon.href = value;
+	}
+
+	get faviconHref() {
+		return this.#favicon.href;
 	}
 
 	set notation(value) {

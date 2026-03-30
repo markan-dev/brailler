@@ -2,7 +2,12 @@ function main() {
 	const storage = new Storage();
 	const notationConfig = BRAILLE_NOTATION[storage.notation];
 
-	const app = new App(getById("app"), storage.notation);
+	const app = new App(
+		getById("app"),
+		getById("favicon"),
+		storage.notation,
+		notationConfig.faviconHref,
+	);
 
 	const textarea = new BrailleTextArea(
 		getById("braille-textarea"),
@@ -11,12 +16,7 @@ function main() {
 		CONFIG.maxValueLength,
 	);
 
-	const nav = new Nav(
-		getById("nav"),
-		getById("favicon"),
-		notationConfig.icon,
-		notationConfig.faviconHref,
-	);
+	const nav = new Nav(getById("nav"), notationConfig.icon);
 
 	const keyboard = new BrailleKeyboard(
 		getById("braille-keyboard"),
@@ -52,11 +52,11 @@ function main() {
 		const { name, translator, lexer, faviconHref, icon } =
 			BRAILLE_NOTATION[notation];
 		app.notation = notation;
+		app.faviconHref = faviconHref;
 		storage.notation = notation;
 		statusBar.notationName = name;
 		preview.translator = translator;
 		textarea.lexer = lexer;
-		nav.faviconHref = faviconHref;
 		nav.notationButtonIcon = icon;
 		textarea.reflow();
 		textarea.focus();
