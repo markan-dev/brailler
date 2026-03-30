@@ -131,14 +131,16 @@ class BrailleTextArea {
 		const caretPosition = this.caretPosition;
 		const prevValueLength = this.value.length;
 		const value = this.value;
+		const tailPosition = last(selections)?.end ?? caretPosition;
+		const midValue = pairwise(selections)
+			.map(([a, b]) => value.slice(a.end, b.start))
+			.join("");
 
 		this.value = [
 			value.slice(0, caretPosition),
 			text,
-			pairwise(selections)
-				.map(([a, b]) => value.slice(a.end, b.start))
-				.join(""),
-			value.slice(last(selections)?.end ?? caretPosition),
+			midValue,
+			value.slice(tailPosition),
 		].join("");
 
 		const selectionLength = sum(selections.map((s) => s.length));

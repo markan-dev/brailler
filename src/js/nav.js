@@ -5,11 +5,11 @@ class Nav {
 	notationBtnPressed = new Signal();
 	downloadBtnPressed = new Signal();
 
-	constructor(node, favicon, icon, iconHref) {
+	constructor(node, favicon, icon, faviconHref) {
 		this.#notationButton = node.querySelector(".notation-button");
 		this.#favicon = favicon;
-		this.notationButtonValue = icon;
-		this.iconHref = iconHref;
+		this.notationButtonIcon = icon;
+		this.faviconHref = faviconHref;
 
 		addEventListeners(this.#notationButton, {
 			click: () => this.notationBtnPressed.emit(),
@@ -21,11 +21,11 @@ class Nav {
 		});
 	}
 
-	set notationButtonValue(value) {
+	set notationButtonIcon(value) {
 		this.#notationButton.textContent = value;
 	}
 
-	get notationButtonValue() {
+	get notationButtonIcon() {
 		return this.#notationButton.textContent;
 	}
 

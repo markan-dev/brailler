@@ -57,7 +57,7 @@ function main() {
 		preview.translator = translator;
 		textarea.lexer = lexer;
 		nav.faviconHref = faviconHref;
-		nav.notationButtonValue = icon;
+		nav.notationButtonIcon = icon;
 		textarea.reflow();
 		textarea.focus();
 	});
