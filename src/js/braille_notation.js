@@ -24,7 +24,7 @@ export const BRAILLE_NOTATION = Object.freeze({
 		faviconHref: "./src/img/icon/mathematical.png",
 		name: "MATEMATYCZNA",
 		parser: parseMathematical,
-		transator: translateMathematical,
+		translator: translateMathematical,
 	},
 	[BrailleNotation.CHEMICAL]: {
 		icon: "",
