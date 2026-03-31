@@ -17,7 +17,7 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 [Perkins Brailler](https://en.wikipedia.org/wiki/Perkins_Brailler) key layout for authentic practice.
 
 > [!NOTE]
-> This project is hosted on <https://markan.codeberg.page>.
+> This project is hosted on <https://markan.codeberg.page/brailler>.
 
 ## Features
 
