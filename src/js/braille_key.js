@@ -3,7 +3,8 @@ export class BrailleKey {
 	#pressed;
 	#wasPressed;
 
-	constructor(node) {
+	constructor(node, keyName) {
+		node.textContent = keyName.toUpperCase();
 		this.#node = node;
 		this.#wasPressed = false;
 	}

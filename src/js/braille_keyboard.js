@@ -1,14 +1,7 @@
 import { zip } from "./array_utils.js";
 import { brailleCharFromDots } from "./braille_char.js";
 import { BrailleKey } from "./braille_key.js";
-import { createNode } from "./node_utils.js";
 import { Signal } from "./signal.js";
-
-const createKeyNode = (keyName) =>
-	createNode("div", {
-		className: "key",
-		textContent: keyName.toUpperCase(),
-	});
 
 const MODIFIERS = ["altKey", "shiftKey", "metaKey", "ctrlKey"];
 
@@ -22,9 +15,8 @@ export class BrailleKeyboard {
 	inputErrorCanceled = new Signal();
 
 	constructor(node, keyNames, keyMap, invalidKeyNames) {
-		const keyNodes = keyNames.map(createKeyNode);
-		node.append(...keyNodes);
-		const keys = keyNodes.map((node) => new BrailleKey(node));
+		const keyNodes = Array.from(node.querySelectorAll(".key"));
+		const keys = zip(keyNodes, keyNames).map((args) => new BrailleKey(...args));
 		this.#keysByName = new Map(zip(keyNames, keys));
 		this.#keyMap = new Map(Object.entries(keyMap));
 		this.#invalidKeyNames = new Set(invalidKeyNames);
