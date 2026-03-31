@@ -16,10 +16,6 @@
           buildInputs = with pkgs; [
             browser-sync
           ];
-
-          shellHook = ''
-            browser-sync start --server
-          '';
         };
       }
     );
