@@ -40,19 +40,11 @@ export class BrailleTextArea {
 
 	#handleBeforeInput(event) {
 		event.preventDefault();
-		switch (event.inputType) {
-			case "deleteContentBackward":
-				this.delete(-1);
-				break;
-			case "deleteContentForward":
-				this.delete(1);
-				break;
-			case "insertFromPaste":
-				navigator.clipboard
-					.readText()
-					.then(this.insert.bind(this))
-					.catch(() => {});
-				break;
+		if (event.inputType === "insertFromPaste") {
+			navigator.clipboard
+				.readText()
+				.then(this.insert.bind(this))
+				.catch(() => {});
 		}
 	}
 

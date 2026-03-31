@@ -33,9 +33,7 @@ function main() {
 
 	const keyboard = new BrailleKeyboard(
 		getById("braille-keyboard"),
-		CONFIG.keyNames,
-		CONFIG.keyMap,
-		CONFIG.invalidKeyNames,
+		CONFIG.keyboardConfig,
 	);
 
 	const preview = new Preview(
@@ -78,7 +76,8 @@ function main() {
 		downloadFile("brailler.txt", "text/plain", textarea.value),
 	);
 
-	keyboard.keyPressed.connect(textarea.insert.bind(textarea));
+	keyboard.charInserted.connect(textarea.insert.bind(textarea));
+	keyboard.charDeleted.connect(textarea.delete.bind(textarea));
 	keyboard.inputError.connect((message) => {
 		textarea.isError = true;
 		statusBar.errorMessage = message;

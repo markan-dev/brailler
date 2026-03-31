@@ -6,33 +6,43 @@ import { Signal } from "./signal.js";
 const MODIFIERS = ["altKey", "shiftKey", "metaKey", "ctrlKey"];
 
 export class BrailleKeyboard {
-	#keysByName;
+	#brailleKeys;
 	#keyMap;
+	#deleteKeyMap;
 	#invalidKeyNames;
 
-	keyPressed = new Signal();
+	charInserted = new Signal();
+	charDeleted = new Signal();
 	inputError = new Signal();
 	inputErrorCanceled = new Signal();
 
-	constructor(node, keyNames, keyMap, invalidKeyNames) {
+	constructor(node, config) {
+		const { keyNames, keyMap, deleteKeyMap, invalidKeyNames } = config;
 		const keyNodes = Array.from(node.querySelectorAll(".key"));
 		const keys = zip(keyNodes, keyNames).map((args) => new BrailleKey(...args));
-		this.#keysByName = new Map(zip(keyNames, keys));
+		this.#brailleKeys = new Map(zip(keyNames, keys));
 		this.#keyMap = new Map(Object.entries(keyMap));
+		this.#deleteKeyMap = new Map(Object.entries(deleteKeyMap));
 		this.#invalidKeyNames = new Set(invalidKeyNames);
 	}
 
 	handleKeyDown(event) {
-		if (this.#keyMap.has(event.key)) {
-			const char = this.#keyMap.get(event.key);
-			this.keyPressed.emit(char);
+		const key = event.key.toLowerCase();
+
+		if (this.#keyMap.has(key)) {
+			this.charInserted.emit(this.#keyMap.get(key));
 			this.cancelError();
 			return;
 		}
 
-		const key = event.key.toLowerCase();
-		if (this.#keysByName.has(key)) {
-			this.#keysByName.get(key).pressed = true;
+		if (this.#deleteKeyMap.has(key)) {
+			this.charDeleted.emit(this.#deleteKeyMap.get(key));
+			this.cancelError();
+			return;
+		}
+
+		if (this.#brailleKeys.has(key)) {
+			this.#brailleKeys.get(key).pressed = true;
 			this.cancelError();
 			return;
 		}
@@ -41,24 +51,24 @@ export class BrailleKeyboard {
 			this.#invalidKeyNames.has(key) &&
 			MODIFIERS.every((mod) => !event[mod])
 		) {
-			this.inputError.emit(`'${event.key}' to nie ten klawisz!`);
+			this.inputError.emit(`${event.key.toUpperCase()} to zły klawisz!`);
 		}
 	}
 
 	handleKeyUp(event) {
 		const key = event.key.toLowerCase();
-		if (this.#keysByName.has(key)) {
-			this.#keysByName.get(key).pressed = false;
+		if (this.#brailleKeys.has(key)) {
+			this.#brailleKeys.get(key).pressed = false;
 		}
 
-		const keys = Array.from(this.#keysByName.values());
+		const keys = Array.from(this.#brailleKeys.values());
 		if (
 			keys.every((key) => !key.pressed) &&
 			keys.some((key) => key.wasPressed)
 		) {
 			const dots = keys.map((key) => key.wasPressed);
 			const char = brailleCharFromDots(dots);
-			this.keyPressed.emit(char);
+			this.charInserted.emit(char);
 
 			for (const key of keys) {
 				key.wasPressed = false;
