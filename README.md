@@ -21,15 +21,15 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 
 ## Features
 
-- Real-time translation
-- Multiple notations:
+- **Real-time translation**
+- **Multiple notations:**
   - literal
   - mathematical
   - chemical
-- Hover preview
-- Miss-click alerts
-- Input dot-grid display
-- Offline functionality
+- **Hover preview**
+- **Miss-click alerts**
+- **Input dot-grid display**
+- **Offline functionality**
 
 ## Prerequisites
 
