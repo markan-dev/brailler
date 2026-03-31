@@ -13,11 +13,8 @@
 
 **Brailler** provides instant translation from polish Braille to black print.
 
-It allows Braille input using the F/D/S and J/K/L keys, matching the
-Perkins-style Braille keyboard for authentic practice.
-
-It supports literal, mathematical and
-chemical notation.
+It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
+[Perkins Brailler](https://en.wikipedia.org/wiki/Perkins_Brailler) key layout for authentic practice.
 
 > [!NOTE]
 > This project is hosted on <https://markan.codeberg.page>.
@@ -25,10 +22,12 @@ chemical notation.
 ## Features
 
 - Real-time translation
-- Multiple notations
-- Miss-click alerts
-- Perkins-style keyboard layout
+- Multiple notations:
+  - literal
+  - mathematical
+  - chemical
 - Hover preview
+- Miss-click alerts
 - Input dot-grid display
 - Offline functionality
 
