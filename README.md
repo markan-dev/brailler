@@ -13,6 +13,9 @@ allows Braille input using the F/D/S and J/K/L keys, matching the Perkins-style
 Braille keyboard for authentic practice. It supports literal, mathematical and
 chemical notation.
 
+> [!NOTE]
+> This project is now hosted on <https://markan.codeberg.page>.
+
 > [!WARNING]
 > This project is currently under development.
 
@@ -42,4 +45,4 @@ browser-sync start --server
 ## License
 
 This project is licensed under the `MIT` License.
-See the [LICENSE](LICENSE) file for details.
+See the <LICENSE> file for details.
