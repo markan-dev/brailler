@@ -11,6 +11,8 @@
 .title-text .braille {
 	display: none;
 	font-family: var(--braille-font-family);
+	color: var(--highlight-color);
+	outline: 1px solid var(--highlight-color);
 }
 
 .title-text:hover .braille {

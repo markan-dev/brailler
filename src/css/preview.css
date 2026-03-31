@@ -8,6 +8,8 @@
 	word-wrap: break-word;
 	overflow-y: scroll;
 	cursor: default;
+	scrollbar-color: var(--scrollbar);
+	scrollbar-width: thin;
 }
 
 .preview .token {

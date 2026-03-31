@@ -2,6 +2,7 @@
 	--bg-color: #282c34;
 	--border-color: #404653;
 	--border: 2px solid var(--border-color);
+	--scrollbar: var(--border-color) transparent;
 	--box-shadow: 0 0 5px 0 #232327;
 	--braille-font-family: SimBraille, serif;
 	--literary-notation-color: #61afef;

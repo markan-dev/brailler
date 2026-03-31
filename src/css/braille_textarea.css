@@ -10,6 +10,8 @@
 	overflow-y: scroll;
 	outline: none;
 	cursor: default;
+	scrollbar-color: var(--scrollbar);
+	scrollbar-width: thin;
 }
 
 .braille-textarea:focus-visible {
