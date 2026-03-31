@@ -1,6 +1,5 @@
 # TO-DO
 
-- chrome clipboard permission
-- lexer
+- parser
 - translator
 - showcase GIF
