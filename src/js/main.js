@@ -52,10 +52,10 @@ function main() {
 	textarea.blur.connect(keyboard.cancelError.bind(keyboard));
 	textarea.keyUp.connect(keyboard.handleKeyUp.bind(keyboard));
 	textarea.keyDown.connect(keyboard.handleKeyDown.bind(keyboard));
-	textarea.valueChanged.connect((value) => {
+	textarea.valueChanged.connect((value, tokens) => {
 		statusBar.charCount = value.length;
 		storage.textAreaValue = value;
-		preview.render(textarea.tokens);
+		preview.render(tokens);
 	});
 
 	nav.notationBtnPressed.connect(() => {

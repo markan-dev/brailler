@@ -49,9 +49,10 @@ export class BrailleTextArea {
 	}
 
 	set value(value) {
-		const filteredValue = this.#filter(value);
-		this.tokens = this.#parser(filteredValue);
-		this.valueChanged.emit(filteredValue);
+		const newValue = this.#filter(value);
+		const tokens = this.#parser(newValue);
+		this.tokens = tokens;
+		this.valueChanged.emit(newValue, tokens);
 	}
 
 	get value() {
