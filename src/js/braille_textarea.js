@@ -8,7 +8,7 @@ import { Signal } from "./signal.js";
 export class BrailleTextArea {
 	#node;
 	#tokens;
-	#lexer;
+	#parser;
 	#filter;
 
 	valueChanged = new Signal();
@@ -16,9 +16,9 @@ export class BrailleTextArea {
 	keyDown = new Signal();
 	keyUp = new Signal();
 
-	constructor(node, value, lexer, maxLength) {
+	constructor(node, value, parser, maxLength) {
 		this.#node = node;
-		this.#lexer = lexer;
+		this.#parser = parser;
 
 		this.#filter = (value) =>
 			value
@@ -58,7 +58,7 @@ export class BrailleTextArea {
 
 	set value(value) {
 		const filteredValue = this.#filter(value);
-		this.tokens = this.#lexer(filteredValue);
+		this.tokens = this.#parser(filteredValue);
 		this.valueChanged.emit(filteredValue);
 	}
 
@@ -66,12 +66,12 @@ export class BrailleTextArea {
 		return this.#node.innerText.slice(0, -1);
 	}
 
-	set lexer(value) {
-		this.#lexer = value;
+	set parser(value) {
+		this.#parser = value;
 	}
 
-	get lexer() {
-		return this.#lexer;
+	get parser() {
+		return this.#parser;
 	}
 
 	set tokens(value) {

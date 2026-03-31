@@ -1,4 +1,4 @@
-import { lexChemical, lexLiterary, lexMathematical } from "./lex.js";
+import { parseChemical, parseLiterary, parseMathematical } from "./parse.js";
 import {
 	translateChemical,
 	translateLiterary,
@@ -16,21 +16,21 @@ export const BRAILLE_NOTATION = Object.freeze({
 		icon: "󰉾",
 		faviconHref: "./src/img/icon/literary.png",
 		name: "LITERACKA",
-		lexer: lexLiterary,
+		parser: parseLiterary,
 		translator: translateLiterary,
 	},
 	[BrailleNotation.MATHEMATICAL]: {
 		icon: "󰏿",
 		faviconHref: "./src/img/icon/mathematical.png",
 		name: "MATEMATYCZNA",
-		lexer: lexMathematical,
-		translator: translateMathematical,
+		parser: parseMathematical,
+		transator: translateMathematical,
 	},
 	[BrailleNotation.CHEMICAL]: {
 		icon: "",
 		faviconHref: "./src/img/icon/chemical.png",
 		name: "CHEMICZNA",
-		lexer: lexChemical,
+		parser: parseChemical,
 		translator: translateChemical,
 	},
 });

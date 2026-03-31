@@ -25,7 +25,7 @@ function main() {
 	const textarea = new BrailleTextArea(
 		getById("braille-textarea"),
 		storage.textAreaValue,
-		notationConfig.lexer,
+		notationConfig.parser,
 		CONFIG.maxValueLength,
 	);
 
@@ -62,14 +62,14 @@ function main() {
 
 	nav.notationBtnPressed.connect(() => {
 		const notation = cycleEnum(app.notation, BrailleNotation);
-		const { name, translator, lexer, faviconHref, icon } =
+		const { name, translator, parser, faviconHref, icon } =
 			BRAILLE_NOTATION[notation];
 		app.notation = notation;
 		app.faviconHref = faviconHref;
 		storage.notation = notation;
 		statusBar.notationName = name;
 		preview.translator = translator;
-		textarea.lexer = lexer;
+		textarea.parser = parser;
 		nav.notationButtonIcon = icon;
 		textarea.reflow();
 		textarea.focus();
