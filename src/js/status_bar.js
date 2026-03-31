@@ -37,6 +37,6 @@ export class StatusBar {
 	}
 
 	get errorMessage() {
-		return this.#errorMessage;
+		return this.#errorMessage.textContent;
 	}
 }

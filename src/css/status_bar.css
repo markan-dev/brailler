@@ -2,14 +2,10 @@
 	font-size: 1.1rem;
 	user-select: none;
 	background-color: var(--status-bg-color);
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
 	align-items: center;
-}
-
-.status-bar .status-section {
-	display: flex;
-	gap: 0.5rem;
+	gap: 0.6rem;
 }
 
 .status-bar .notation-name {
@@ -23,5 +19,5 @@
 
 .status-bar .notation-name,
 .status-bar .char-count-display {
-	padding: 0.05rem 0.6rem;
+	padding: 1px 0.6rem;
 }
