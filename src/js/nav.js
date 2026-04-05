@@ -1,5 +1,5 @@
-import { addEventListeners } from "./node_utils.js";
 import { Signal } from "./signal.js";
+import { addEventListeners } from "./utils/node.js";
 
 export class Nav {
 	#notationButton;

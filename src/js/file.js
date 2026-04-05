@@ -1,4 +1,4 @@
-import { createNode } from "./node_utils.js";
+import { createNode } from "./utils/node.js";
 
 export function downloadFile(filename, type, content) {
 	const file = new Blob([content], { type });

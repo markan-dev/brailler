@@ -1,4 +1,4 @@
-import { BrailleNotation } from "./braille_notation.js";
+import { BrailleNotation } from "./braille/notation.js";
 import { isEnumValue } from "./enum.js";
 
 const setStorageItem = (key, value) =>

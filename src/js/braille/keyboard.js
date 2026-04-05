@@ -1,7 +1,7 @@
-import { zip } from "./array_utils.js";
-import { brailleCharFromDots } from "./braille_char.js";
-import { BrailleKey } from "./braille_key.js";
-import { Signal } from "./signal.js";
+import { Signal } from "../signal.js";
+import { zip } from "../utils/array.js";
+import { brailleCharFromDots } from "./char.js";
+import { BrailleKey } from "./key.js";
 
 const MODIFIERS = ["altKey", "shiftKey", "metaKey", "ctrlKey"];
 

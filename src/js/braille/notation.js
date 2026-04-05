@@ -1,9 +1,9 @@
-import { parseChemical, parseLiterary, parseMathematical } from "./parse.js";
+import { parseChemical, parseLiterary, parseMathematical } from "../parse.js";
 import {
 	translateChemical,
 	translateLiterary,
 	translateMathematical,
-} from "./translate.js";
+} from "../translate.js";
 
 export const BrailleNotation = Object.freeze({
 	LITERARY: "LITERARY",

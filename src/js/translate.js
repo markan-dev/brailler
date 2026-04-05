@@ -1,5 +1,5 @@
-import { zip } from "./array_utils.js";
 import { Token } from "./token.js";
+import { zip } from "./utils/array.js";
 
 function translate(char) {
 	return (tokens) => {

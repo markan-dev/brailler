@@ -1,6 +1,6 @@
-import { first } from "./array_utils.js";
-import { childAt } from "./node_utils.js";
 import { getSelections, selectRange } from "./selection.js";
+import { first } from "./utils/array.js";
+import { childAt } from "./utils/node.js";
 
 export function getCaretPosition(node) {
 	const selections = getSelections(node);

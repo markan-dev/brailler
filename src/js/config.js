@@ -1,4 +1,4 @@
-import { brailleCharFromLetter } from "./braille_char.js";
+import { brailleCharFromLetter } from "./braille/char.js";
 
 export const CONFIG = Object.freeze({
 	maxValueLength: 2000,

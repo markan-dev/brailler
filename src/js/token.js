@@ -1,4 +1,4 @@
-import { addEventListeners, createNode } from "./node_utils.js";
+import { addEventListeners, createNode } from "./utils/node.js";
 import { selectNode } from "./selection.js";
 
 const createTokenNode = (type, textContent, clickable) =>

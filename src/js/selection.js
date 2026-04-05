@@ -1,4 +1,4 @@
-import { matchNode } from "./node_utils.js";
+import { matchNode } from "./utils/node.js";
 
 export function getSelections(node) {
 	const selection = window.getSelection();
