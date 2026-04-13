@@ -33,14 +33,14 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 
 ## Prerequisites
 
-- [browser-sync](https://browsersync.io/)
+- [trunk](https://trunk-rs.github.io/trunk/)
 
 ## Running
 
 Start a server:
 
 ```bash
-browser-sync start --server
+trunk serve --release --open
 ```
 
 ## License

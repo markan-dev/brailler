@@ -1,58 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta charset="utf-8">
 		<title>Brailler</title>
-		<link rel="stylesheet" href="./src/css/style.css">
-		<link rel="icon" id="favicon" href="./src/img/icon/literary.png">
-		<script type="module" src="./src/js/main.js"></script>
+		<link data-trunk rel="copy-dir" href="./assets">
+		<link rel="stylesheet" href="./assets/css/style.css">
+		<link rel="icon" id="favicon" href="#">
 	</head>
-	<body>
-		<main>
-			<div id="app" class="app">
-				<div class="title">
-					<div class="title-text">
-						<span class="blackprint">Brailler</span>
-						<span class="braille">⠨⠃⠗⠁⠊⠇⠇⠑⠗</span>
-					</div>
-				</div>
-				<section class="input-container">
-					<pre id="braille-textarea"
-					     class="braille-textarea"
-					     autofocus="on"
-					     contenteditable="true"
-					     spellcheck="false"
-					     autocapitalize="off"
-					     autocorrect="off"
-					></pre>
-					<nav id="nav" class="nav">
-						<button class="button notation-button" title="Zmień notację"></button>
-						<div id="braille-keyboard" class="braille-keyboard">
-							<div class="key"></div>
-							<div class="key"></div>
-							<div class="key"></div>
-							<div class="key"></div>
-							<div class="key"></div>
-							<div class="key"></div>
-						</div>
-						<button class="button download-button" title="Pobierz">󰇚</button>
-					</nav>
-					<pre tabindex=-1 id="preview" class="preview"></pre>
-				</section>
-				<div id="status-bar" class="status-bar">
-					<div class="notation-name"></div>
-					<div class="error-message"></div>
-					<div class="char-count-display">
-						<span class="char-count"></span>/<span class="max-char-count"></span>
-					</div>
-				</div>
-			</div>
-		</main>
-		<footer>
-			<div class="footer">
-				Autor: <a class="link" href="https://codeberg.org/markan">Marek Kandulski</a>
-			</div>
-		</footer>
-	</body>
+	<body></body>
 </html>
