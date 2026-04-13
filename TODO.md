@@ -1,6 +1,6 @@
 # TO-DO
 
-- rust
-- parser
-- translator
+- Literary Notation
+- Chemical Notation
+- Mathematical Notation
 - showcase GIF
