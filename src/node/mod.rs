@@ -17,6 +17,10 @@ pub fn children(node: &Node) -> impl Iterator<Item = Element> {
     (0..children.length()).map(move |index| children.item(index).unwrap_throw())
 }
 
+pub fn scroll_into_view(node: &Node) {
+    node.dyn_ref::<Element>().unwrap_throw().scroll_into_view();
+}
+
 #[must_use]
 pub fn text_content(node: &Node) -> IString {
     node.text_content().unwrap_or_default().into()

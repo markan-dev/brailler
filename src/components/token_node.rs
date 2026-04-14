@@ -3,12 +3,13 @@ use implicit_clone::unsync::{IArray, IString};
 use yew::prelude::*;
 
 use crate::core::{Token, TokenType};
-use crate::node::{select_node, toggle_class};
+use crate::node::{scroll_into_view, select_node, toggle_class};
 
 fn toggle_hover_cb<T>(node_ref: NodeRef, enabled: bool) -> Callback<T> {
     Callback::from(move |_| {
         let node = node_ref.get().unwrap();
         toggle_class(&node, "hovered", enabled);
+        scroll_into_view(&node);
     })
 }
 
