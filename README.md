@@ -33,6 +33,7 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 
 ## Prerequisites
 
+- [rust](https://rust-lang.org/)
 - [trunk](https://trunk-rs.github.io/trunk/)
 
 ## Running
