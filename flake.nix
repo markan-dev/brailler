@@ -26,10 +26,10 @@
           ];
       in {
         default = pkgs.mkShell {
+          RUSTFMT = pkgs.lib.getExe pkgs.yew-fmt;
           buildInputs = with pkgs; [
             toolchain
             trunk
-            yew-fmt
           ];
         };
       }

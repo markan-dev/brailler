@@ -16,9 +16,7 @@ pub fn Main(props: &MainProps) -> Html {
 
     html! {
         <main>
-            <section class="main" {style}>
-                { children }
-            </section>
+            <section class="main" {style}>{ children }</section>
         </main>
     }
 }

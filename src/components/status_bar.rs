@@ -22,10 +22,10 @@ pub fn StatusBar(props: &StatusBarProps) -> Html {
 
     html! {
         <div class="status-bar">
-            <div class="notation-name">{notation_name}</div>
-            <div class="error-message">{error_message}</div>
+            <div class="notation-name">{ notation_name }</div>
+            <div class="error-message">{ error_message }</div>
             <div class="char-count-display">
-                {format!("{}/{}", char_count, max_char_count)}
+                { format!("{}/{}", char_count, max_char_count) }
             </div>
         </div>
     }

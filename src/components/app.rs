@@ -196,7 +196,10 @@ pub fn App() -> Html {
         <>
             <ContextProvider<BrailleNotation> context={*notation}>
                 <Main>
-                    <Title default="Brailler" hover="⠨⠃⠗⠁⠊⠇⠇⠑⠗" />
+                    <Title
+                        default="Brailler"
+                        hover="⠨⠃⠗⠁⠊⠇⠇⠑⠗"
+                    />
                     <InputContainer>
                         <TextArea
                             node_ref={&textarea.node_ref}
@@ -207,11 +210,11 @@ pub fn App() -> Html {
                             is_error={!error_message.is_empty()}
                         />
                         <Nav>
-                           <NavButton
+                            <NavButton
                                 onclick={on_notation_button_click}
                                 title="Zmień notację"
                             >
-                                {notation.cfg().icon}
+                                { notation.cfg().icon }
                             </NavButton>
                             <Keyboard keys={&*pressed_keys} />
                             <NavButton

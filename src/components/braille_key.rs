@@ -11,9 +11,5 @@ pub struct BrailleKeyProps {
 pub fn BrailleKey(props: &BrailleKeyProps) -> Html {
     let BrailleKeyProps { name, pressed } = props;
     let class = classes!("key", pressed.then_some("pressed"));
-    html! {
-        <div {class}>
-            { name.to_uppercase() }
-        </div>
-    }
+    html! { <div {class}>{ name.to_uppercase() }</div> }
 }
