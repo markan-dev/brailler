@@ -18,6 +18,7 @@ itertools = "0.14.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 strum = { version = "0.28", features = ["derive"] }
+stylist = "0.15"
 web-sys = { version = "0.3", features = [
   "Clipboard",
   "DomTokenList",
