@@ -7,17 +7,16 @@
 		<link rel="stylesheet" href="./assets/css/style.css">
 		<link rel="icon" id="favicon" href="#">
 		<link rel="modulepreload"
-		      href="/brailler-a28195466bba24df.js"
+		      href="/brailler.js"
+		      type="application/javascript"
 		      crossorigin="anonymous"
-		><link rel="preload" href="/brailler-a28195466bba24df_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm">
+		><link rel="preload" href="/brailler.wasm" crossorigin="anonymous" as="fetch" type="application/wasm">
 	</head>
 	<body>
 		<script type="module">
-			import init, * as bindings from '/brailler-a28195466bba24df.js';
-			const wasm = await init({ module_or_path: '/brailler-a28195466bba24df_bg.wasm' });
-			
+			import init, * as bindings from '/brailler.js';
+			const wasm = await init({ module_or_path: '/brailler.wasm' });
 			window.wasmBindings = bindings;
-			
 			dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 		</script>
 	</body>
