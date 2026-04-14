@@ -1,8 +1,22 @@
-<!doctype html><meta charset=utf-8><title>Brailler</title><link href=./assets/css/style.css rel=stylesheet><link href=# id=favicon rel=icon><link crossorigin href=/brailler-a28195466bba24df.js integrity=sha384-a/2nDBayu8qMLr1XQHIB+0+HOVOHVKqbk5X9YukPyTKDW1PX3v8r8AaXrsOSIr+J rel=modulepreload><link as=fetch crossorigin href=/brailler-a28195466bba24df_bg.wasm integrity=sha384-KemVKGoQY0nAJQdEXY4DJgPm5NADWOg9TrAc+BuqKweFkzlw2yhKnSuyg/RY3Ija rel=preload type=application/wasm></head><body><script type=module>import init, * as bindings from '/brailler-a28195466bba24df.js';
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Brailler</title>
+		
+		<link rel="stylesheet" href="./assets/css/style.css">
+		<link rel="icon" id="favicon" href="#">
+	<link rel="modulepreload" href="/brailler-a28195466bba24df.js" crossorigin="anonymous" integrity="sha384-a/2nDBayu8qMLr1XQHIB+0+HOVOHVKqbk5X9YukPyTKDW1PX3v8r8AaXrsOSIr+J"><link rel="preload" href="/brailler-a28195466bba24df_bg.wasm" crossorigin="anonymous" integrity="sha384-KemVKGoQY0nAJQdEXY4DJgPm5NADWOg9TrAc+BuqKweFkzlw2yhKnSuyg/RY3Ija" as="fetch" type="application/wasm"></head>
+	<body>
+<script type="module">
+import init, * as bindings from '/brailler-a28195466bba24df.js';
 const wasm = await init({ module_or_path: '/brailler-a28195466bba24df_bg.wasm' });
 
 
 window.wasmBindings = bindings;
 
 
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));</script></body></html>
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+</html>
