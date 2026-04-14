@@ -20,21 +20,19 @@ fn select_node_cb<T>(node_ref: NodeRef) -> Callback<T> {
     })
 }
 
-fn create_io_token(
-    tokens: (&Token, &Token),
-) -> (TokenNodeProps, TokenNodeProps) {
+fn create_io_token(tokens: (&Token, &Token)) -> (TokenProps, TokenProps) {
     let (input, output) = tokens;
     let input_ref = NodeRef::default();
     let output_ref = NodeRef::default();
 
-    let input_token = yew::props!(TokenNodeProps {
+    let input_token = yew::props!(TokenProps {
         value: input.value.clone(),
         token_type: input.token_type,
         node_ref: input_ref.clone(),
         onmouseover: toggle_hover_cb(output_ref.clone(), true),
         onmouseout: toggle_hover_cb(output_ref.clone(), false),
     });
-    let output_token = yew::props!(TokenNodeProps {
+    let output_token = yew::props!(TokenProps {
         value: output.value.clone(),
         token_type: output.token_type,
         node_ref: output_ref,
@@ -49,14 +47,14 @@ fn create_io_token(
 pub fn create_io_tokens(
     input: &[Token],
     translated: &[Token],
-) -> (IArray<TokenNodeProps>, IArray<TokenNodeProps>) {
+) -> (IArray<TokenProps>, IArray<TokenProps>) {
     let (input_tokens, output_tokens): (Vec<_>, Vec<_>) =
         input.iter().zip(translated).map(create_io_token).unzip();
     (input_tokens.into(), output_tokens.into())
 }
 
 #[derive(Properties, Clone, ImplicitClone, PartialEq)]
-pub struct TokenNodeProps {
+pub struct TokenProps {
     pub node_ref: NodeRef,
     pub value: IString,
     pub token_type: TokenType,
@@ -71,8 +69,8 @@ pub struct TokenNodeProps {
 }
 
 #[component]
-pub fn TokenNode(props: &TokenNodeProps) -> Html {
-    let TokenNodeProps {
+pub fn TokenNode(props: &TokenProps) -> Html {
+    let TokenProps {
         node_ref,
         value,
         token_type,

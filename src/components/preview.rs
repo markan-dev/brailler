@@ -1,11 +1,11 @@
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 
-use crate::components::{TokenNode, TokenNodeProps};
+use crate::components::{TokenNode, TokenProps};
 
 #[derive(Properties, PartialEq)]
 pub struct PreviewProps {
-    pub tokens: IArray<TokenNodeProps>,
+    pub tokens: IArray<TokenProps>,
 }
 
 #[component]

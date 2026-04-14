@@ -1,7 +1,7 @@
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 
-use crate::components::{TokenNode, TokenNodeProps};
+use crate::components::{TokenNode, TokenProps};
 
 #[derive(Properties, PartialEq)]
 pub struct BrailleTextAreaProps {
@@ -9,7 +9,7 @@ pub struct BrailleTextAreaProps {
     pub onblur: Callback<FocusEvent>,
     pub onkeydown: Callback<KeyboardEvent>,
     pub onkeyup: Callback<KeyboardEvent>,
-    pub tokens: IArray<TokenNodeProps>,
+    pub tokens: IArray<TokenProps>,
     pub is_error: bool,
 }
 
