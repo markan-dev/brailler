@@ -1,0 +1,23 @@
+.status-bar {
+	font-size: 1.1rem;
+	user-select: none;
+	background-color: var(--status-bg-color);
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.status-bar .notation-name {
+	background-color: var(--notation-color);
+	color: var(--bg-color);
+}
+
+.status-bar .error-message {
+	color: var(--braille-key-color);
+}
+
+.status-bar .notation-name,
+.status-bar .char-count-display {
+	padding: 1px 0.6rem;
+}
