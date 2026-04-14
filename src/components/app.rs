@@ -206,7 +206,7 @@ pub fn App() -> Html {
                             onblur={on_textarea_blur}
                             onkeydown={on_textarea_keydown}
                             onkeyup={on_textarea_keyup}
-                            tokens={io_tokens.0.clone()}
+                            tokens={&io_tokens.0}
                             is_error={!error_message.is_empty()}
                         />
                         <Nav>
@@ -224,7 +224,7 @@ pub fn App() -> Html {
                                 { "󰇚" }
                             </NavButton>
                         </Nav>
-                        <Preview tokens={io_tokens.1.clone()} />
+                        <Preview tokens={&io_tokens.1} />
                     </InputContainer>
                     <StatusBar
                         error_message={&*error_message}
