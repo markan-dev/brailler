@@ -41,7 +41,7 @@ pub struct BrailleNotationConfig {
 impl BrailleNotation {
     const LITERARY: BrailleNotationConfig = BrailleNotationConfig {
         color: "#61afef",
-        name: "literacka",
+        name: "LITERACKA",
         icon: "󰉾",
         favicon_path: "./assets/img/icon/literary.png",
         parser: &LiteraryNotationParser,
@@ -49,7 +49,7 @@ impl BrailleNotation {
     };
     const MATHEMATICAL: BrailleNotationConfig = BrailleNotationConfig {
         color: "#98c379",
-        name: "matematyczna",
+        name: "MATEMATYCZNA",
         icon: "󰏿",
         favicon_path: "./assets/img/icon/mathematical.png",
         parser: &MathematicalNotationParser,
@@ -57,7 +57,7 @@ impl BrailleNotation {
     };
     const CHEMICAL: BrailleNotationConfig = BrailleNotationConfig {
         color: "#c678dd",
-        name: "chemiczna",
+        name: "CHEMICZNA",
         icon: "",
         favicon_path: "./assets/img/icon/chemical.png",
         parser: &ChemicalNotationParser,

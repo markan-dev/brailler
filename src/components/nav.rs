@@ -1,3 +1,4 @@
+use stylist::yew::styled_component;
 use yew::prelude::*;
 
 #[derive(Properties, PartialEq)]
@@ -6,8 +7,18 @@ pub struct NavProps {
     pub children: Html,
 }
 
-#[component]
+#[styled_component]
 pub fn Nav(props: &NavProps) -> Html {
     let NavProps { children } = props;
-    html! { <nav class="nav">{ children }</nav> }
+
+    let class = css!(
+        r#"
+        	display: flex;
+        	flex-flow: column;
+        	justify-content: space-evenly;
+        	align-items: center;
+        "#,
+    );
+
+    html! { <nav {class}>{ children }</nav> }
 }

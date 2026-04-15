@@ -1,10 +1,12 @@
 use implicit_clone::unsync::IArray;
+use stylist::yew::styled_component;
 use yew::prelude::*;
 
-use crate::components::{TokenNode, TokenProps};
+use crate::components::{TokenNode, TokenProps, use_theme};
+use crate::core::{BrailleNotation, Theme};
 
 #[derive(Properties, PartialEq)]
-pub struct BrailleTextAreaProps {
+pub struct TextAreaProps {
     pub node_ref: NodeRef,
     pub onblur: Callback<FocusEvent>,
     pub onkeydown: Callback<KeyboardEvent>,
@@ -13,9 +15,9 @@ pub struct BrailleTextAreaProps {
     pub is_error: bool,
 }
 
-#[component]
-pub fn TextArea(props: &BrailleTextAreaProps) -> Html {
-    let BrailleTextAreaProps {
+#[styled_component]
+pub fn TextArea(props: &TextAreaProps) -> Html {
+    let TextAreaProps {
         node_ref,
         onblur,
         onkeydown,
@@ -24,7 +26,50 @@ pub fn TextArea(props: &BrailleTextAreaProps) -> Html {
         is_error,
     } = props;
 
-    let class = classes!("textarea", is_error.then_some("error"));
+    let notation = use_context::<BrailleNotation>().unwrap();
+    let notation_color = notation.cfg().color;
+
+    let theme = use_theme();
+    let Theme {
+        braille_font_family,
+        border_color,
+        box_shadow,
+        error_color,
+        scrollbar,
+        ..
+    } = theme.cfg();
+
+    let class = css!(
+        r#"
+        	font-size: 2rem;
+        	font-family: ${braille_font_family};
+        	padding: 0.5rem;
+        	margin: 0;
+            border: 2px solid ${border_color};
+        	box-shadow: ${box_shadow};
+        	white-space: pre-wrap;
+        	word-wrap: break-word;
+        	overflow-y: scroll;
+        	outline: none;
+        	cursor: default;
+        	scrollbar-color: ${scrollbar};
+        	scrollbar-width: thin;
+
+            :focus-visible {
+            	border-color: ${focus_color};
+            }
+        "#,
+        braille_font_family = braille_font_family,
+        border_color = border_color,
+        box_shadow = box_shadow,
+        scrollbar = scrollbar,
+        focus_color = if *is_error {
+            error_color
+        } else {
+            notation_color
+        }
+    );
+
     let keyed_tokens = tokens.iter().enumerate();
 
     html! {

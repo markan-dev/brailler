@@ -1,7 +1,6 @@
 # TO-DO
 
-- Theme
-- stylist
+- Theme switch
 - Literary Notation
 - Chemical Notation
 - Mathematical Notation

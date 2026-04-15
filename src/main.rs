@@ -1,4 +1,4 @@
-use crate::components::App;
+use crate::components::Root;
 
 mod components;
 mod config;
@@ -7,5 +7,5 @@ mod node;
 mod state;
 
 fn main() {
-    yew::Renderer::<App>::new().render();
+    yew::Renderer::<Root>::new().render();
 }

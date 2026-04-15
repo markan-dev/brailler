@@ -22,11 +22,11 @@ pub enum KeyboardAction {
 }
 
 #[derive(Clone, PartialEq, Eq)]
-pub struct BrailleKeyboardState {
+pub struct KeyboardState {
     pub keys: IMap<IString, KeyState>,
 }
 
-impl BrailleKeyboardState {
+impl KeyboardState {
     #[must_use]
     fn updated(&self, key: &IString, value: KeyState) -> Self {
         Self {
@@ -35,7 +35,7 @@ impl BrailleKeyboardState {
     }
 }
 
-impl Reducible for BrailleKeyboardState {
+impl Reducible for KeyboardState {
     type Action = KeyboardAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {

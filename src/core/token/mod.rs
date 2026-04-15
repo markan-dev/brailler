@@ -1,6 +1,5 @@
 use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::IString;
-use strum::Display;
 
 #[derive(Clone, ImplicitClone, PartialEq, Eq)]
 pub struct Token {
@@ -15,7 +14,21 @@ impl Token {
     }
 }
 
-#[derive(Clone, Display, ImplicitClone, Copy, PartialEq, Eq)]
+#[derive(Clone, ImplicitClone, Copy, PartialEq, Eq)]
 pub enum TokenType {
     Word,
+}
+
+pub struct TokenTypeConfig {
+    pub color: &'static str,
+}
+
+impl TokenType {
+    const WORD: TokenTypeConfig = TokenTypeConfig { color: "#e5c07b" };
+
+    pub const fn cfg(self) -> &'static TokenTypeConfig {
+        match self {
+            Self::Word => &Self::WORD,
+        }
+    }
 }

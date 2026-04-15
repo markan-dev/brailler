@@ -15,8 +15,8 @@ use crate::config::{
 use crate::core::{BrailleNotation, BrailleNotationConfig, braille_char};
 use crate::node::{self, download_file, is_paste_event, read_clipboard};
 use crate::state::{
-    BrailleKeyboardState, BrailleTextAreaState, KeyState, KeyboardAction,
-    Store, TextAreaAction,
+    KeyState, KeyboardAction, KeyboardState, Store, TextAreaAction,
+    TextAreaState,
 };
 
 #[component]
@@ -26,7 +26,7 @@ pub fn App() -> Html {
 
     let textarea = {
         let value = IString::from(Store::TEXTAREA_VALUE.get());
-        use_reducer(|| BrailleTextAreaState::new(&value, MAX_CHAR_COUNT))
+        use_reducer(|| TextAreaState::new(&value, MAX_CHAR_COUNT))
     };
 
     let keyboard = {
@@ -36,7 +36,7 @@ pub fn App() -> Html {
             .map(IString::from)
             .zip(iter::repeat_with(KeyState::default))
             .collect();
-        use_reducer(|| BrailleKeyboardState { keys })
+        use_reducer(|| KeyboardState { keys })
     };
 
     let io_tokens = use_memo((textarea.value.clone(), *notation), |props| {
@@ -193,52 +193,47 @@ pub fn App() -> Html {
     });
 
     html! {
-        <>
-            <ContextProvider<BrailleNotation> context={*notation}>
-                <Main>
-                    <Title
-                        default="Brailler"
-                        hover="⠨⠃⠗⠁⠊⠇⠇⠑⠗"
+        <ContextProvider<BrailleNotation> context={*notation}>
+            <Main>
+                <Title default="Brailler" hover="⠨⠃⠗⠁⠊⠇⠇⠑⠗" />
+                <InputContainer>
+                    <TextArea
+                        node_ref={&textarea.node_ref}
+                        onblur={on_textarea_blur}
+                        onkeydown={on_textarea_keydown}
+                        onkeyup={on_textarea_keyup}
+                        tokens={&io_tokens.0}
+                        is_error={!error_message.is_empty()}
                     />
-                    <InputContainer>
-                        <TextArea
-                            node_ref={&textarea.node_ref}
-                            onblur={on_textarea_blur}
-                            onkeydown={on_textarea_keydown}
-                            onkeyup={on_textarea_keyup}
-                            tokens={&io_tokens.0}
-                            is_error={!error_message.is_empty()}
-                        />
-                        <Nav>
-                            <NavButton
-                                onclick={on_notation_button_click}
-                                title="Zmień notację"
-                            >
-                                { notation.cfg().icon }
-                            </NavButton>
-                            <Keyboard keys={&*pressed_keys} />
-                            <NavButton
-                                onclick={on_download_button_click}
-                                title="Pobierz"
-                            >
-                                { "󰇚" }
-                            </NavButton>
-                        </Nav>
-                        <Preview tokens={&io_tokens.1} />
-                    </InputContainer>
-                    <StatusBar
-                        error_message={&*error_message}
-                        char_count={textarea.value.chars().count()}
-                        max_char_count={MAX_CHAR_COUNT}
-                    />
-                </Main>
-            </ContextProvider<BrailleNotation>>
+                    <Nav>
+                        <NavButton
+                            onclick={on_notation_button_click}
+                            title="Zmień notację"
+                        >
+                            { notation.cfg().icon }
+                        </NavButton>
+                        <Keyboard keys={&*pressed_keys} />
+                        <NavButton
+                            onclick={on_download_button_click}
+                            title="Pobierz"
+                        >
+                            { "󰇚" }
+                        </NavButton>
+                    </Nav>
+                    <Preview tokens={&io_tokens.1} />
+                </InputContainer>
+                <StatusBar
+                    error_message={&*error_message}
+                    char_count={textarea.value.chars().count()}
+                    max_char_count={MAX_CHAR_COUNT}
+                />
+            </Main>
             <Footer>
                 { "Autor: " }
                 <FooterLink href="https://codeberg.org/markan">
                     { "Marek Kandulski" }
                 </FooterLink>
             </Footer>
-        </>
+        </ContextProvider<BrailleNotation>>
     }
 }

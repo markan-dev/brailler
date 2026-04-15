@@ -1,6 +1,5 @@
+use stylist::yew::styled_component;
 use yew::prelude::*;
-
-use crate::core::BrailleNotation;
 
 #[derive(Properties, PartialEq)]
 pub struct MainProps {
@@ -8,15 +7,30 @@ pub struct MainProps {
     pub children: Html,
 }
 
-#[component]
+#[styled_component]
 pub fn Main(props: &MainProps) -> Html {
     let MainProps { children } = props;
-    let notation = use_context::<BrailleNotation>().unwrap();
-    let style = format!("--notation-color: {}", notation.cfg().color);
+
+    let main_style = css!(
+        r#"
+        	flex: 1 0 auto;
+        	display: flex;
+        	align-items: center;
+        	justify-content: center;
+        "#
+    );
+    let section_style = css!(
+        r#"
+        	display: flex;
+        	flex-flow: column;
+        	gap: 1rem;
+        	width: 90%;
+        "#
+    );
 
     html! {
-        <main>
-            <section class="main" {style}>{ children }</section>
+        <main class={main_style}>
+            <section class={section_style}>{ children }</section>
         </main>
     }
 }

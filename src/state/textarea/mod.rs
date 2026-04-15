@@ -7,7 +7,7 @@ use yew::prelude::*;
 use crate::{core::is_braille_char, node};
 
 #[derive(Clone, PartialEq)]
-pub struct BrailleTextAreaState {
+pub struct TextAreaState {
     pub node_ref: NodeRef,
     pub value: IString,
     pub caret_pos: usize,
@@ -15,7 +15,7 @@ pub struct BrailleTextAreaState {
     pub update_caret: u32,
 }
 
-impl BrailleTextAreaState {
+impl TextAreaState {
     pub fn new(value: &str, max_char_count: usize) -> Self {
         let caret_pos = value.chars().count();
         let filtered_value = value
@@ -99,7 +99,7 @@ pub enum TextAreaAction {
     Delete(isize),
 }
 
-impl Reducible for BrailleTextAreaState {
+impl Reducible for TextAreaState {
     type Action = TextAreaAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {

@@ -1,5 +1,6 @@
 use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::{IArray, IString};
+use stylist::yew::styled_component;
 use yew::prelude::*;
 
 use crate::core::{Token, TokenType};
@@ -68,23 +69,42 @@ pub struct TokenProps {
     pub onclick: Callback<MouseEvent>,
 }
 
-#[component]
+#[styled_component]
 pub fn TokenNode(props: &TokenProps) -> Html {
     let TokenProps {
         node_ref,
         value,
         token_type,
+        title,
         onmouseover,
         onmouseout,
         onclick,
-        title,
     } = props;
+
+    let highlight_color = token_type.cfg().color;
+
+    let class = css!(
+        r#"
+            cursor: ${cursor};
+
+            :hover,
+            &.hovered {
+            	color: ${highlight_color};
+            	outline: 1px solid ${highlight_color};
+            }
+        "#,
+        highlight_color = highlight_color,
+        cursor = if title.is_empty() {
+            "default"
+        } else {
+            "pointer"
+        },
+    );
 
     html! {
         <span
-            class="token"
             ref={node_ref}
-            data-type={token_type.to_string()}
+            {class}
             {title}
             {onmouseover}
             {onmouseout}
