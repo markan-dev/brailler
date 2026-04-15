@@ -158,11 +158,13 @@ pub fn App() -> Html {
     let on_textarea_keyup = {
         let keyboard = keyboard.clone();
         let textarea = textarea.clone();
-        let key_states: IArray<_> = keyboard.keys.values().copied().collect();
         use_callback((), {
             move |event: KeyboardEvent, ()| {
                 let key = IString::from(event.key());
                 keyboard.dispatch(KeyboardAction::KeyUp(key));
+
+                let key_states: IArray<_> =
+                    keyboard.keys.values().copied().collect();
 
                 if !key_states.contains(&KeyState::Pressed)
                     && key_states.contains(&KeyState::Released)
