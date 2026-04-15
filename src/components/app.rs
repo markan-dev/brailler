@@ -57,12 +57,6 @@ pub fn App() -> Html {
     });
 
     {
-        let error_message = error_message.clone();
-        use_effect_with(textarea.value.clone(), move |_| {
-            error_message.set("".into());
-        });
-    }
-    {
         let textarea = textarea.clone();
         use_effect_with(textarea.update_caret, move |_| {
             let node = textarea.node_ref.get().unwrap();
@@ -129,12 +123,10 @@ pub fn App() -> Html {
         let textarea = textarea.clone();
         let error_message = error_message.clone();
         use_callback((), move |event: KeyboardEvent, ()| {
-            if is_paste_event(&event) {
-                paste_clipboard.emit(());
-                return;
-            }
+            error_message.set("".into());
 
             let key = IString::from(event.key());
+
             if let Some(text) = insert_key_map.get(&key) {
                 textarea.dispatch(TextAreaAction::Insert(text.into()));
                 return;
@@ -142,6 +134,11 @@ pub fn App() -> Html {
 
             if let Some(offset) = delete_key_map.get(&key) {
                 textarea.dispatch(TextAreaAction::Delete(*offset));
+                return;
+            }
+
+            if is_paste_event(&event) {
+                paste_clipboard.emit(());
                 return;
             }
 
@@ -161,13 +158,11 @@ pub fn App() -> Html {
     let on_textarea_keyup = {
         let keyboard = keyboard.clone();
         let textarea = textarea.clone();
+        let key_states: IArray<_> = keyboard.keys.values().copied().collect();
         use_callback((), {
             move |event: KeyboardEvent, ()| {
                 let key = IString::from(event.key());
                 keyboard.dispatch(KeyboardAction::KeyUp(key));
-
-                let key_states: IArray<_> =
-                    keyboard.keys.values().copied().collect();
 
                 if !key_states.contains(&KeyState::Pressed)
                     && key_states.contains(&KeyState::Released)
