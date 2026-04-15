@@ -24,7 +24,7 @@ impl ThemeKind {
         bg_color: "#282c34",
         border_color: "#404653",
         scrollbar: "#505663 transparent",
-        box_shadow: "0 0 5px 0 #232327",
+        box_shadow: "0 0 8px 0 #232327",
         braille_font_family: "SimBraille",
         error_color: "#e06c75",
         font_color: "#c7cbd3",
