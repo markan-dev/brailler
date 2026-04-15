@@ -1,44 +1,14 @@
-@import "./action_buttons.css";
-@import "./font.css";
-@import "./footer.css";
-@import "./footer_link.css";
-@import "./input_container.css";
-@import "./keyboard.css";
-@import "./main.css";
-@import "./nav.css";
-@import "./nav_button.css";
-@import "./preview.css";
-@import "./status_bar.css";
-@import "./textarea.css";
-@import "./title.css";
-@import "./token.css";
-@import "./vars.css";
-
-body {
-	margin: 0;
-	min-height: 100vh;
-	display: flex;
-	flex-flow: column;
-	font-family: var(--font-family);
-	color: var(--font-color);
-	font-weight: 500;
-	background-color: var(--bg-color);
+@font-face {
+	font-family: "SwellBraille";
+	src: url("../font/SwellBraille.ttf");
 }
 
-*,
-*::after,
-*::before {
-	box-sizing: border-box;
+@font-face {
+	font-family: "SimBraille";
+	src: url("../font/SimBraille.ttf");
 }
 
-main {
-	flex: 1 0 auto;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-::selection {
-	background-color: var(--border-color);
-	color: var(--font-color);
+@font-face {
+	font-family: "JetBrainsMonoNerdFont";
+	src: url("../font/JetBrainsMonoNerdFont.ttf");
 }
