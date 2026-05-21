@@ -26,7 +26,10 @@ pub fn App() -> Html {
 
     let textarea = {
         let value = IString::from(Store::TEXTAREA_VALUE.get());
-        use_reducer(|| TextAreaState::new(&value, MAX_CHAR_COUNT))
+        let save_value = Callback::from(|text: IString| {
+            Store::TEXTAREA_VALUE.set(text.to_string());
+        });
+        use_reducer(|| TextAreaState::new(&value, save_value, MAX_CHAR_COUNT))
     };
 
     let keyboard = {

@@ -11,23 +11,30 @@ pub struct TextAreaState {
     pub node_ref: NodeRef,
     pub value: IString,
     pub caret_pos: usize,
-    pub max_char_count: usize,
     pub update_caret: u32,
+    save_value: Callback<IString>,
+    max_char_count: usize,
 }
 
 impl TextAreaState {
-    pub fn new(value: &str, max_char_count: usize) -> Self {
+    pub fn new(
+        value: &str,
+        save_value: Callback<IString>,
+        max_char_count: usize,
+    ) -> Self {
         let caret_pos = value.chars().count();
         let filtered_value = value
             .chars()
-            .filter(|ch| is_braille_char(*ch))
+            .filter(is_braille_char)
+            .take(max_char_count)
             .collect::<String>();
         Self {
             node_ref: NodeRef::default(),
             value: filtered_value.into(),
             caret_pos,
-            max_char_count,
             update_caret: 0,
+            max_char_count,
+            save_value,
         }
     }
 
@@ -52,7 +59,7 @@ impl TextAreaState {
         let tail_pos = selections().last().map_or(caret_pos, |range| range.end);
 
         let head = self.value.chars().take(caret_pos);
-        let filtered_text = text.chars().filter(|ch| is_braille_char(*ch));
+        let filtered_text = text.chars().filter(is_braille_char);
         let mid = selections().tuple_windows().flat_map(|(a, b)| {
             self.value.chars().skip(a.end).take(b.start - a.end)
         });
@@ -103,9 +110,11 @@ impl Reducible for TextAreaState {
     type Action = TextAreaAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        match action {
+        let updated = match action {
             TextAreaAction::Insert(text) => Rc::new(self.inserted(&text)),
             TextAreaAction::Delete(offset) => Rc::new(self.deleted(offset)),
-        }
+        };
+        self.save_value.emit(updated.value.clone());
+        updated
     }
 }

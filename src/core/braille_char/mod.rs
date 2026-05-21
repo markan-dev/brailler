@@ -3,9 +3,10 @@ const BRAILLE_ASCII_END: u32 = BRAILLE_ASCII_POSITION + 64;
 const BRAILLE_DOT_COUNT: usize = 6;
 
 #[must_use]
-pub const fn is_braille_char(ch: char) -> bool {
+#[allow(clippy::trivially_copy_pass_by_ref)]
+pub const fn is_braille_char(ch: &char) -> bool {
     ch.is_whitespace() || {
-        let code = ch as u32;
+        let code = *ch as u32;
         code >= BRAILLE_ASCII_POSITION && code < BRAILLE_ASCII_END
     }
 }
