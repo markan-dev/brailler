@@ -8,6 +8,10 @@
   - [License](#license)
 <!--toc:end-->
 
+## Overview
+
+![showcase](examples/showcase.gif)
+
 > [!WARNING]
 > This project is currently under development.
 
