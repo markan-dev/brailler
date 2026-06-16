@@ -43,11 +43,25 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 
 ## Running
 
-Start a server:
+### Development
+
+Start the development server with hot-reload:
 
 ```bash
-trunk serve --release --open
+trunk serve --open
 ```
+
+The application will be available at <http://localhost:8080>.
+
+### Production
+
+Create an optimized production build:
+
+```bash
+trunk build --release
+```
+
+The compiled output will be in the `dist/` directory.
 
 ## License
 
