@@ -1,11 +1,11 @@
+use std::iter::ExactSizeIterator;
 use std::rc::Rc;
 
 use implicit_clone::unsync::IString;
-use itertools::Itertools;
 use yew::prelude::*;
 
 use crate::core::is_braille_char;
-use crate::node::{get_caret_position, get_node_selection_ranges};
+use crate::core::node::{caret_position, node_selections};
 
 #[derive(Clone, PartialEq)]
 pub struct TextAreaState {
@@ -52,21 +52,25 @@ impl TextAreaState {
     #[must_use]
     fn inserted(&self, text: &str) -> Self {
         let node = self.node_ref.get().unwrap();
-        let selections = || get_node_selection_ranges(&node);
 
-        let selection_len: usize = selections().map(|range| range.len()).sum();
-        let caret_pos = get_caret_position(&node).unwrap();
+        let selections: Vec<_> = node_selections(&node).collect();
+        let selection_len: usize =
+            selections.iter().map(ExactSizeIterator::len).sum();
+        let caret_pos = caret_position(&node).unwrap();
         let prev_value_len = self.value.chars().count();
-        let tail_pos = selections().last().map_or(caret_pos, |range| range.end);
+        let tail_pos = selections.last().map_or(caret_pos, |range| range.end);
 
-        let head = self.value.chars().take(caret_pos);
-        let filtered_text = text.chars().filter(is_braille_char);
-        let mid = selections().tuple_windows().flat_map(|(a, b)| {
-            self.value.chars().skip(a.end).take(b.start - a.end)
+        let chars: Vec<char> = self.value.chars().collect();
+        let inserted: Vec<char> =
+            text.chars().filter(is_braille_char).collect();
+        let head = chars.iter().take(caret_pos);
+        let mid = selections.windows(2).flat_map(|window| {
+            let (a, b) = (&window[0], &window[1]);
+            chars[a.end..b.start].iter()
         });
-        let tail = self.value.chars().skip(tail_pos);
+        let tail = chars.iter().skip(tail_pos);
 
-        let mut combined = head.chain(filtered_text).chain(mid).chain(tail);
+        let mut combined = head.chain(inserted.iter()).chain(mid).chain(tail);
         let new_value: String =
             combined.by_ref().take(self.max_char_count).collect();
 
@@ -83,12 +87,11 @@ impl TextAreaState {
     #[must_use]
     fn deleted(&self, offset: isize) -> Self {
         let node = self.node_ref.get().unwrap();
-        let selections = || get_node_selection_ranges(&node);
-        if selections().any(|range| !range.is_empty()) {
+        if node_selections(&node).any(|range| !range.is_empty()) {
             return self.inserted("");
         }
 
-        let caret_pos = get_caret_position(&node).unwrap();
+        let caret_pos = caret_position(&node).unwrap();
         let offset_left = offset.min(0);
         let offset_right = offset.max(0) as usize;
         let new_caret_pos = caret_pos.saturating_add_signed(offset_left);
@@ -112,10 +115,10 @@ impl Reducible for TextAreaState {
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
         let updated = match action {
-            TextAreaAction::Insert(text) => Rc::new(self.inserted(&text)),
-            TextAreaAction::Delete(offset) => Rc::new(self.deleted(offset)),
+            TextAreaAction::Insert(text) => self.inserted(&text),
+            TextAreaAction::Delete(offset) => self.deleted(offset),
         };
         self.save_value.emit(updated.value.clone());
-        updated
+        Rc::new(updated)
     }
 }

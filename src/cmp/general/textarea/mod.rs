@@ -1,7 +1,7 @@
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 
-use crate::node::focus;
+use crate::core::node::focus;
 use crate::cmp::general::{TokenNode, TokenProps};
 
 #[derive(Properties, PartialEq)]

@@ -27,11 +27,16 @@ pub struct KeyboardState {
 }
 
 impl KeyboardState {
-    #[must_use]
-    fn updated(&self, key: &IString, value: KeyState) -> Self {
+    pub fn updated(&self, key: &IString, state: KeyState) -> Self {
         Self {
-            keys: self.keys.updated(key, value),
+            keys: self.keys.updated(key, state),
         }
+    }
+
+    pub fn new(keys: impl Iterator<Item = IString>) -> Self {
+        let keys = keys.zip(iter::repeat_with(KeyState::default)).collect();
+
+        Self { keys }
     }
 }
 
@@ -39,29 +44,17 @@ impl Reducible for KeyboardState {
     type Action = KeyboardAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        match action {
+        let new = match action {
             KeyboardAction::KeyDown(key) => {
                 let key = key.to_lowercase().into();
-                if self.keys.contains_key(&key) {
-                    return Rc::new(self.updated(&key, KeyState::Pressed));
-                }
+                self.updated(&key, KeyState::Pressed)
             }
             KeyboardAction::KeyUp(key) => {
                 let key = key.to_lowercase().into();
-                if self.keys.contains_key(&key) {
-                    return Rc::new(self.updated(&key, KeyState::Released));
-                }
+                self.updated(&key, KeyState::Released)
             }
-            KeyboardAction::Reset => {
-                let keys = self
-                    .keys
-                    .keys()
-                    .cloned()
-                    .zip(iter::repeat_with(KeyState::default))
-                    .collect();
-                return Rc::new(Self { keys });
-            }
-        }
-        self
+            KeyboardAction::Reset => Self::new(self.keys.keys().cloned()),
+        };
+        Rc::new(new)
     }
 }

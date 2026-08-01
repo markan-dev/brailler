@@ -1,6 +1,5 @@
 use std::collections::{HashMap, HashSet};
 use std::convert::Into;
-use std::iter;
 
 use gloo::storage::{LocalStorage, Storage};
 use implicit_clone::unsync::{IArray, IString};
@@ -16,19 +15,19 @@ use crate::config::{
     BRAILLE_KEY_NAMES, DELETE_KEY_MAP, INSERT_KEY_MAP, INVALID_KEYS,
     KEY_MODIFIERS, MAX_CHAR_COUNT,
 };
-use crate::core::{BrailleNotationConfig, braille_char};
-use crate::node::{is_paste_event, read_clipboard, set_caret_position};
+use crate::core::braille_char;
+use crate::core::node::{is_paste_event, read_clipboard, set_caret_position};
 use crate::state::{
     KeyState, KeyboardAction, KeyboardState, TextAreaAction, TextAreaState,
 };
 
 #[component]
 pub fn TranslatorNode() -> Html {
-    let invalid_key = use_state(|| IString::Static(""));
+    let invalid_key = use_state(IString::default);
     let notation = use_notation().unwrap();
 
     let textarea = {
-        let value: String =
+        let value =
             LocalStorage::get::<String>("textarea_value").unwrap_or_default();
         let save_value = Callback::from(|text: IString| {
             LocalStorage::set("textarea_value", text.to_string())
@@ -38,20 +37,13 @@ pub fn TranslatorNode() -> Html {
     };
 
     let keyboard = {
-        let keys = BRAILLE_KEY_NAMES
-            .iter()
-            .copied()
-            .map(IString::from)
-            .zip(iter::repeat_with(KeyState::default))
-            .collect();
-        use_reducer(|| KeyboardState { keys })
+        let keys = BRAILLE_KEY_NAMES.into_iter().map(IString::from);
+        use_reducer(|| KeyboardState::new(keys))
     };
 
     let io_tokens = use_memo((textarea.value.clone(), *notation), |props| {
         let (input, notation) = props;
-        let BrailleNotationConfig {
-            parser, translator, ..
-        } = notation.cfg();
+        let (parser, translator) = notation.cfg();
         let input_tokens = parser.parse(input);
         let translated_tokens = translator.translate(&input_tokens);
         create_io_tokens(&input_tokens, &translated_tokens)
@@ -71,24 +63,14 @@ pub fn TranslatorNode() -> Html {
     };
 
     let delete_key_map = use_memo((), |()| {
-        DELETE_KEY_MAP
-            .iter()
-            .map(|(name, offset)| (IString::from(*name), *offset))
-            .collect::<HashMap<_, _>>()
+        DELETE_KEY_MAP.into_iter().collect::<HashMap<_, _>>()
     });
 
     let insert_key_map = use_memo((), |()| {
-        INSERT_KEY_MAP
-            .iter()
-            .map(|(name, char)| (IString::from(*name), IString::from(*char)))
-            .collect::<HashMap<_, _>>()
+        INSERT_KEY_MAP.into_iter().collect::<HashMap<_, _>>()
     });
-    let invalid_keys = use_memo((), |()| {
-        INVALID_KEYS
-            .iter()
-            .map(|key| IString::from(*key))
-            .collect::<HashSet<IString>>()
-    });
+    let invalid_keys =
+        use_memo((), |()| INVALID_KEYS.into_iter().collect::<HashSet<_>>());
 
     let paste_clipboard = {
         let textarea = textarea.clone();
@@ -109,15 +91,16 @@ pub fn TranslatorNode() -> Html {
         use_callback((), move |event: KeyboardEvent, ()| {
             invalid_key.set("".into());
 
-            let key = IString::from(event.key());
+            let event_key = event.key();
+            let key = event_key.as_str();
 
-            if let Some(text) = insert_key_map.get(&key) {
-                textarea.dispatch(TextAreaAction::Insert(text.clone()));
+            if let Some(&text) = insert_key_map.get(key) {
+                textarea.dispatch(TextAreaAction::Insert(text.into()));
                 return;
             }
 
-            if let Some(offset) = delete_key_map.get(&key) {
-                textarea.dispatch(TextAreaAction::Delete(*offset));
+            if let Some(&offset) = delete_key_map.get(key) {
+                textarea.dispatch(TextAreaAction::Delete(offset));
                 return;
             }
 
@@ -126,14 +109,14 @@ pub fn TranslatorNode() -> Html {
                 return;
             }
 
-            keyboard.dispatch(KeyboardAction::KeyDown(key.clone()));
+            keyboard.dispatch(KeyboardAction::KeyDown(key.into()));
 
             let modifier_pressed = KEY_MODIFIERS
                 .iter()
                 .any(|modifier| event.get_modifier_state(modifier));
 
-            if !modifier_pressed && invalid_keys.contains(&key) {
-                invalid_key.set(key);
+            if !modifier_pressed && invalid_keys.contains(key) {
+                invalid_key.set(key.into());
             }
         })
     };

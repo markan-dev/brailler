@@ -3,8 +3,8 @@ use implicit_clone::unsync::{IArray, IString};
 use yew::prelude::*;
 
 use crate::config::SCROLL_OFFSET;
+use crate::core::node::{scroll_into_view, select_node, toggle_class};
 use crate::core::{Token, TokenType};
-use crate::node::{scroll_into_view, select_node, toggle_class};
 
 fn toggle_hover_cb<T>(node_ref: NodeRef, enabled: bool) -> Callback<T> {
     Callback::from(move |_| {

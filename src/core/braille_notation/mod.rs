@@ -31,31 +31,19 @@ pub enum BrailleNotation {
     Chemical,
 }
 
-pub struct BrailleNotationConfig {
-    pub parser: &'static dyn Parser,
-    pub translator: &'static dyn Translator,
-}
-
 impl BrailleNotation {
-    const LITERARY: BrailleNotationConfig = BrailleNotationConfig {
-        parser: &LiteraryNotationParser,
-        translator: &LiteraryNotationTranslator,
-    };
-    const MATHEMATICAL: BrailleNotationConfig = BrailleNotationConfig {
-        parser: &MathematicalNotationParser,
-        translator: &MathematicalNotationTranslator,
-    };
-    const CHEMICAL: BrailleNotationConfig = BrailleNotationConfig {
-        parser: &ChemicalNotationParser,
-        translator: &ChemicalNotationTranslator,
-    };
-
     #[must_use]
-    pub const fn cfg(self) -> &'static BrailleNotationConfig {
+    pub const fn cfg(self) -> (&'static dyn Parser, &'static dyn Translator) {
         match self {
-            Self::Literary => &Self::LITERARY,
-            Self::Mathematical => &Self::MATHEMATICAL,
-            Self::Chemical => &Self::CHEMICAL,
+            Self::Literary => {
+                (&LiteraryNotationParser, &LiteraryNotationTranslator)
+            }
+            Self::Mathematical => {
+                (&MathematicalNotationParser, &MathematicalNotationTranslator)
+            }
+            Self::Chemical => {
+                (&ChemicalNotationParser, &ChemicalNotationTranslator)
+            }
         }
     }
 
