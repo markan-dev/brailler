@@ -19,4 +19,6 @@ pub const LOGO_URL: &str = "assets/img/icon.png";
 pub const NAV_LINKS: [(&str, &str); 1] =
     [("Repozytorium", "https://codeberg.org/markan/brailler")];
 
+pub const HOST_PATHNAME: &str = "/brailler";
+
 pub const SCROLL_OFFSET: i32 = 10;

@@ -1,6 +1,6 @@
 use yew::prelude::*;
 
-use crate::config::{LOGO_URL, NAV_LINKS};
+use crate::config::{HOST_PATHNAME, LOGO_URL, NAV_LINKS};
 use crate::cmp::general::{NavButton, use_theme};
 
 #[component]
@@ -30,7 +30,7 @@ pub fn Header() -> Html {
             >
                 <div class="flex justify-start">
                     <a
-                        href="/"
+                        href={HOST_PATHNAME}
                         class="px-2 py-1 rounded flex items-center gap-3 overflow-hidden"
                     >
                         <img class="w-8 h-8" src={LOGO_URL} />
