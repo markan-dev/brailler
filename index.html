@@ -3,14 +3,15 @@
 	<head>
 		<meta charset="utf-8">
 		<title>Brailler</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="https://markan.codeberg.page/brailler/tailwind-ebed5c231e0536ab.css" integrity="sha384-ewII6NurK3Tk+0lsPBeU0SD05tN1IjUKUzviwDBeXYSim+iUBeVEOzv0GUwkRb0+"/>
 		
-		<link rel="stylesheet" href="./assets/css/style.css">
-		<link rel="icon" id="favicon" href="#">
-	<link rel="modulepreload" href="https://markan.codeberg.page/brailler/brailler-289771aaabb95c85.js" crossorigin="anonymous" integrity="sha384-PNrfSshSvCXxSJ6GDRnZgnfhb7Worc05EsBslIm+acFM1oW7Szv21MByWVePHjba"><link rel="preload" href="https://markan.codeberg.page/brailler/brailler-289771aaabb95c85_bg.wasm" crossorigin="anonymous" integrity="sha384-ezyBjK5P4oY6nODlcCWU6mLgCvP3TrsjbMQzLb9OUeAGLQb2xc5OMgcxvbMR2RD8" as="fetch" type="application/wasm"></head>
-	<body>
+		<link rel="icon" href="assets/img/icon.png">
+	<link rel="modulepreload" href="https://markan.codeberg.page/brailler/brailler-b715d59b899d6f59.js" crossorigin="anonymous" integrity="sha384-KHE3yit5LJSiz5VDiyivk3ktxjHJTacOZZliT0gWSBuu0Dr7Igh/vAN7yixS6yG9"><link rel="preload" href="https://markan.codeberg.page/brailler/brailler-b715d59b899d6f59_bg.wasm" crossorigin="anonymous" integrity="sha384-7V+yRHhcKP312HXhtFUwrZmCU53oz6WtzH84+BrBNIl82hy4gWxWtmsdRcFF3iK1" as="fetch" type="application/wasm"></head>
+	<body class="font-[JetBrains] bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
 <script type="module">
-import init, * as bindings from 'https://markan.codeberg.page/brailler/brailler-289771aaabb95c85.js';
-const wasm = await init({ module_or_path: 'https://markan.codeberg.page/brailler/brailler-289771aaabb95c85_bg.wasm' });
+import init, * as bindings from 'https://markan.codeberg.page/brailler/brailler-b715d59b899d6f59.js';
+const wasm = await init({ module_or_path: 'https://markan.codeberg.page/brailler/brailler-b715d59b899d6f59_bg.wasm' });
 
 
 window.wasmBindings = bindings;
