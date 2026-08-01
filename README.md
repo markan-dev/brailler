@@ -5,7 +5,10 @@
   - [Overview](#overview)
   - [Features](#features)
   - [Prerequisites](#prerequisites)
+  - [Using Nix](#using-nix)
   - [Running](#running)
+    - [Development](#development)
+    - [Production](#production)
   - [License](#license)
 <!--toc:end-->
 
