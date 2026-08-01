@@ -43,7 +43,8 @@ pub fn StatusBar(props: &StatusBarProps) -> Html {
     let text = if invalid_key.is_empty() {
         format!("Naciśnięto {pressed_key_count} klawiszy")
     } else {
-        format!("Naciśnięto niepoprawny klawisz -> {invalid_key}")
+        let key = invalid_key.to_uppercase();
+        format!("Naciśnięto niepoprawny klawisz -> {key}")
     };
 
     html! {
