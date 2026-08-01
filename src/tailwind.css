@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+	font-family: "SwellBraille";
+	src: url("assets/fonts/SwellBraille.ttf");
+}
+
+@font-face {
+	font-family: "SimBraille";
+	src: url("assets/fonts/SimBraille.ttf");
+}
+
+@font-face {
+	font-family: "JetBrains";
+	src: url("assets/fonts/JetBrains.ttf");
+}

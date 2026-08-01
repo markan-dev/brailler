@@ -4,7 +4,8 @@ use implicit_clone::unsync::IString;
 use itertools::Itertools;
 use yew::prelude::*;
 
-use crate::{core::is_braille_char, node};
+use crate::core::is_braille_char;
+use crate::node::{get_caret_position, get_node_selection_ranges};
 
 #[derive(Clone, PartialEq)]
 pub struct TextAreaState {
@@ -51,10 +52,10 @@ impl TextAreaState {
     #[must_use]
     fn inserted(&self, text: &str) -> Self {
         let node = self.node_ref.get().unwrap();
-        let selections = || node::get_node_selection_ranges(&node);
+        let selections = || get_node_selection_ranges(&node);
 
         let selection_len: usize = selections().map(|range| range.len()).sum();
-        let caret_pos = node::get_caret_position(&node).unwrap();
+        let caret_pos = get_caret_position(&node).unwrap();
         let prev_value_len = self.value.chars().count();
         let tail_pos = selections().last().map_or(caret_pos, |range| range.end);
 
@@ -82,12 +83,12 @@ impl TextAreaState {
     #[must_use]
     fn deleted(&self, offset: isize) -> Self {
         let node = self.node_ref.get().unwrap();
-        let selections = || node::get_node_selection_ranges(&node);
+        let selections = || get_node_selection_ranges(&node);
         if selections().any(|range| !range.is_empty()) {
             return self.inserted("");
         }
 
-        let caret_pos = node::get_caret_position(&node).unwrap();
+        let caret_pos = get_caret_position(&node).unwrap();
         let offset_left = offset.min(0);
         let offset_right = offset.max(0) as usize;
         let new_caret_pos = caret_pos.saturating_add_signed(offset_left);

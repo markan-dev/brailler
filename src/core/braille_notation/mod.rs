@@ -1,6 +1,5 @@
-use enum_iterator::{Sequence, first};
-use implicit_clone::ImplicitClone;
 use serde::{Deserialize, Serialize};
+use strum::{Display, EnumIter, EnumString};
 
 use crate::core::parser::{
     ChemicalNotationParser, LiteraryNotationParser, MathematicalNotationParser,
@@ -18,48 +17,35 @@ use crate::core::translator::{
     Deserialize,
     Default,
     PartialEq,
-    Eq,
-    Sequence,
-    ImplicitClone,
+    EnumString,
+    EnumIter,
+    Display,
 )]
 pub enum BrailleNotation {
     #[default]
+    #[strum(serialize = "literacka")]
     Literary,
+    #[strum(serialize = "matematyczna")]
     Mathematical,
+    #[strum(serialize = "chemiczna")]
     Chemical,
 }
 
 pub struct BrailleNotationConfig {
-    pub color: &'static str,
-    pub name: &'static str,
-    pub icon: &'static str,
-    pub favicon_path: &'static str,
     pub parser: &'static dyn Parser,
     pub translator: &'static dyn Translator,
 }
 
 impl BrailleNotation {
     const LITERARY: BrailleNotationConfig = BrailleNotationConfig {
-        color: "#61afef",
-        name: "LITERACKA",
-        icon: "󰉾",
-        favicon_path: "./assets/img/icon/literary.png",
         parser: &LiteraryNotationParser,
         translator: &LiteraryNotationTranslator,
     };
     const MATHEMATICAL: BrailleNotationConfig = BrailleNotationConfig {
-        color: "#98c379",
-        name: "MATEMATYCZNA",
-        icon: "󰏿",
-        favicon_path: "./assets/img/icon/mathematical.png",
         parser: &MathematicalNotationParser,
         translator: &MathematicalNotationTranslator,
     };
     const CHEMICAL: BrailleNotationConfig = BrailleNotationConfig {
-        color: "#c678dd",
-        name: "CHEMICZNA",
-        icon: "",
-        favicon_path: "./assets/img/icon/chemical.png",
         parser: &ChemicalNotationParser,
         translator: &ChemicalNotationTranslator,
     };
@@ -74,7 +60,11 @@ impl BrailleNotation {
     }
 
     #[must_use]
-    pub fn cycle(self) -> Self {
-        self.next().unwrap_or_else(|| first().unwrap())
+    pub const fn cycle_next(self) -> Self {
+        match self {
+            Self::Literary => Self::Mathematical,
+            Self::Mathematical => Self::Chemical,
+            Self::Chemical => Self::Literary,
+        }
     }
 }

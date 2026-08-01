@@ -1,11 +1,11 @@
-use crate::components::Root;
+use crate::cmp::App;
 
-mod components;
+mod cmp;
 mod config;
 mod core;
 mod node;
 mod state;
 
 fn main() {
-    yew::Renderer::<Root>::new().render();
+    yew::Renderer::<App>::new().render();
 }

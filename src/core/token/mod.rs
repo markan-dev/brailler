@@ -18,17 +18,3 @@ impl Token {
 pub enum TokenType {
     Word,
 }
-
-pub struct TokenTypeConfig {
-    pub color: &'static str,
-}
-
-impl TokenType {
-    const WORD: TokenTypeConfig = TokenTypeConfig { color: "#e5c07b" };
-
-    pub const fn cfg(self) -> &'static TokenTypeConfig {
-        match self {
-            Self::Word => &Self::WORD,
-        }
-    }
-}

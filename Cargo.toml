@@ -7,25 +7,26 @@ readme = "README.md"
 repository = "codeberg.org/markan/brailler"
 license = "MIT"
 keywords = ["braille", "translator"]
-categories = ["translator"]
+categories = ["braille", "tools"]
 
 [dependencies]
-enum-iterator = "2.3"
 gloo = "0.12"
-im = "15.1.0"
 implicit-clone = "0.6"
 itertools = "0.14.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-stylist = { version = "0.15", features = ["yew_integration"] }
+strum = { version = "0.28", features = ["derive"] }
 web-sys = { version = "0.3", features = [
   "Clipboard",
   "DomTokenList",
   "HtmlAnchorElement",
   "HtmlElement",
+  "HtmlSelectElement",
+  "MediaQueryList",
   "Navigator",
   "Range",
   "Selection",
+  "Window",
 ] }
 yew = { version = "0.23", features = ["csr"] }
 
@@ -38,6 +39,7 @@ cast_precision_loss = "allow"
 cast_sign_loss = "allow"
 complexity = { level = "warn", priority = -1 }
 correctness = { level = "deny", priority = -1 }
+derive_partial_eq_without_eq = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 multiple_crate_versions = "allow"

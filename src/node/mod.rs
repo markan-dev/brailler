@@ -1,9 +1,7 @@
 mod caret;
-mod file;
 mod selection;
 
 pub use caret::*;
-pub use file::*;
 pub use selection::*;
 
 use implicit_clone::unsync::IString;
@@ -17,8 +15,14 @@ pub fn children(node: &Node) -> impl Iterator<Item = Element> {
     (0..children.length()).map(move |index| children.item(index).unwrap_throw())
 }
 
-pub fn scroll_into_view(node: &Node) {
-    node.dyn_ref::<Element>().unwrap_throw().scroll_into_view();
+pub fn scroll_into_view(node: &Node, offset: i32) {
+    let element = node.dyn_ref::<HtmlElement>().unwrap_throw();
+    let parent = element
+        .parent_node()
+        .unwrap_throw()
+        .dyn_into::<HtmlElement>()
+        .unwrap_throw();
+    parent.set_scroll_top(element.offset_top() - offset);
 }
 
 #[must_use]
@@ -48,11 +52,6 @@ pub async fn read_clipboard() -> Option<IString> {
         .await
         .ok()
         .map(|text| IString::from(text.as_string().unwrap_throw()))
-}
-
-#[must_use]
-pub fn elem_by_id(id: &str) -> Option<Element> {
-    gloo::utils::document().get_element_by_id(id)
 }
 
 pub fn focus(node: &Node) {
