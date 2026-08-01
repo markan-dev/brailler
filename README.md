@@ -41,6 +41,16 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 - [rust](https://rust-lang.org/)
 - [trunk](https://trunk-rs.github.io/trunk/)
 
+## Using Nix
+
+If you use Nix run:
+
+```bash
+nix develop
+```
+
+This automatically installs all dependencies.
+
 ## Running
 
 ### Development
