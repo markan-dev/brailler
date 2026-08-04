@@ -706,8 +706,8 @@ video {
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 
-.grid-rows-\[50vh_auto\] {
-  grid-template-rows: 50vh auto;
+.grid-rows-\[50vh_2rem\] {
+  grid-template-rows: 50vh 2rem;
 }
 
 .flex-col {
