@@ -159,7 +159,7 @@ pub fn TranslatorNode() -> Html {
         pressed_keys.iter().filter(|(_, pressed)| *pressed).count();
 
     html! {
-        <div class="grid grid-cols-[1fr_auto_1fr] grid-rows-[50vh_auto] gap-2">
+        <div class="grid grid-cols-[1fr_auto_1fr] grid-rows-[50vh_2rem] gap-2">
             <TextArea
                 node_ref={&textarea.node_ref}
                 onblur={on_textarea_blur}
