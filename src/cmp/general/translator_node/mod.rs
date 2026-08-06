@@ -59,7 +59,11 @@ pub fn TranslatorNode() -> Html {
 
     let on_textarea_blur = {
         let invalid_key = invalid_key.clone();
-        Callback::from(move |_| invalid_key.set("".into()))
+        let keyboard = keyboard.clone();
+        Callback::from(move |_| {
+            invalid_key.set("".into());
+            keyboard.dispatch(KeyboardAction::Reset);
+        })
     };
 
     let delete_key_map = use_memo((), |()| {
