@@ -1,10 +1,8 @@
 use std::collections::{HashMap, HashSet};
 use std::convert::Into;
 
-use gloo::storage::{LocalStorage, Storage};
 use implicit_clone::unsync::{IArray, IString};
 use web_sys::js_sys::futures::spawn_local;
-use web_sys::wasm_bindgen::UnwrapThrowExt;
 use yew::prelude::*;
 
 use crate::cmp::general::{
@@ -12,11 +10,13 @@ use crate::cmp::general::{
     use_notation,
 };
 use crate::config::{
-    BRAILLE_KEY_NAMES, DELETE_KEY_MAP, INSERT_KEY_MAP, INVALID_KEYS,
-    KEY_MODIFIERS, MAX_CHAR_COUNT,
+    BRAILLE_KEY_NAMES, DELETE_KEY_MAP, HISTORY_CAP, INSERT_KEY_MAP,
+    INVALID_KEYS, MAX_CHAR_COUNT,
 };
 use crate::core::braille_char;
-use crate::core::node::{is_paste_event, read_clipboard, set_caret_position};
+use crate::core::node::{
+    modifier_pressed, read_clipboard, set_caret_position, super_pressed,
+};
 use crate::state::{
     KeyState, KeyboardAction, KeyboardState, TextAreaAction, TextAreaState,
 };
@@ -26,22 +26,12 @@ pub fn TranslatorNode() -> Html {
     let invalid_key = use_state(IString::default);
     let notation = use_notation().unwrap();
 
-    let textarea = {
-        let value =
-            LocalStorage::get::<String>("textarea_value").unwrap_or_default();
-        let save_value = Callback::from(|text: IString| {
-            LocalStorage::set("textarea_value", text.to_string())
-                .unwrap_throw();
-        });
-        use_reducer(|| TextAreaState::new(&value, save_value, MAX_CHAR_COUNT))
-    };
+    let textarea =
+        use_reducer(TextAreaState::<MAX_CHAR_COUNT, HISTORY_CAP>::new);
 
-    let keyboard = {
-        let keys = BRAILLE_KEY_NAMES.into_iter().map(IString::from);
-        use_reducer(|| KeyboardState::new(keys))
-    };
+    let keyboard = use_reducer(|| KeyboardState::new(BRAILLE_KEY_NAMES));
 
-    let io_tokens = use_memo((textarea.value.clone(), *notation), |props| {
+    let io_tokens = use_memo((textarea.text.clone(), *notation), |props| {
         let (input, notation) = props;
         let (parser, translator) = notation.cfg();
         let input_tokens = parser.parse(input);
@@ -98,6 +88,16 @@ pub fn TranslatorNode() -> Html {
             let event_key = event.key();
             let key = event_key.as_str();
 
+            if super_pressed(&event) {
+                match key {
+                    "v" => paste_clipboard.emit(()),
+                    "y" => textarea.dispatch(TextAreaAction::Redo),
+                    "z" => textarea.dispatch(TextAreaAction::Undo),
+                    _ => (),
+                }
+                return;
+            }
+
             if let Some(&text) = insert_key_map.get(key) {
                 textarea.dispatch(TextAreaAction::Insert(text.into()));
                 return;
@@ -108,18 +108,9 @@ pub fn TranslatorNode() -> Html {
                 return;
             }
 
-            if is_paste_event(&event) {
-                paste_clipboard.emit(());
-                return;
-            }
-
             keyboard.dispatch(KeyboardAction::KeyDown(key.into()));
 
-            let modifier_pressed = KEY_MODIFIERS
-                .iter()
-                .any(|modifier| event.get_modifier_state(modifier));
-
-            if !modifier_pressed && invalid_keys.contains(key) {
+            if !modifier_pressed(&event) && invalid_keys.contains(key) {
                 invalid_key.set(key.into());
             }
         })
@@ -152,10 +143,9 @@ pub fn TranslatorNode() -> Html {
     };
 
     let pressed_keys = use_memo(keyboard, |keyboard| {
-        keyboard
-            .keys
-            .iter()
-            .map(|(name, state)| (name.clone(), *state != KeyState::Reset))
+        BRAILLE_KEY_NAMES
+            .into_iter()
+            .map(|name| (name.into(), keyboard.keys[name] != KeyState::Reset))
             .collect::<IArray<_>>()
     });
 
@@ -170,7 +160,7 @@ pub fn TranslatorNode() -> Html {
                 onkeydown={on_textarea_keydown}
                 onkeyup={on_textarea_keyup}
                 tokens={&io_tokens.0}
-                char_count={textarea.value.chars().count()}
+                char_count={textarea.text.chars().count()}
                 max_char_count={MAX_CHAR_COUNT}
                 error={!invalid_key.is_empty()}
             />

@@ -11,22 +11,26 @@ categories = ["braille", "tools"]
 
 [dependencies]
 gloo = "0.12"
+im = "15.1"
 implicit-clone = "0.6"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 strum = { version = "0.28", features = ["derive"] }
-web-sys = { version = "0.3", features = [
-  "Clipboard",
-  "DomTokenList",
-  "HtmlAnchorElement",
-  "HtmlElement",
-  "HtmlSelectElement",
-  "MediaQueryList",
-  "Navigator",
-  "Range",
-  "Selection",
-  "Window",
-] }
+web-sys = {
+  version = "0.3",
+  features = [
+    "Clipboard",
+    "DomTokenList",
+    "HtmlAnchorElement",
+    "HtmlElement",
+    "HtmlSelectElement",
+    "MediaQueryList",
+    "Navigator",
+    "Range",
+    "Selection",
+    "Window",
+  ]
+}
 yew = { version = "0.23", features = ["csr"] }
 
 [lints.clippy]
@@ -52,7 +56,7 @@ suspicious = { level = "warn", priority = -1 }
 unsafe_code = "forbid"
 
 [profile.release]
-panic = 'abort'
-codegen-units = 1
-opt-level = 'z'
+opt-level = "z"
 lto = true
+panic = "abort"
+codegen-units = 1

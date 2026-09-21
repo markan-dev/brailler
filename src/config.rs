@@ -10,8 +10,6 @@ pub const INVALID_KEYS: [&str; 28] = [
     "h", ";", "'", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/",
 ];
 
-pub const KEY_MODIFIERS: [&str; 4] = ["Meta", "Shift", "Alt", "Control"];
-
 pub const MAX_CHAR_COUNT: usize = 3000;
 
 pub const LOGO_URL: &str = "assets/img/icon.png";
@@ -22,3 +20,9 @@ pub const NAV_LINKS: [(&str, &str); 1] =
 pub const HOST_PATHNAME: &str = "/brailler";
 
 pub const SCROLL_OFFSET: i32 = 10;
+
+pub const HISTORY_CAP: usize = 30;
+
+pub const TEXTAREA_KEY: &str = "textarea";
+pub const NOTATION_KEY: &str = "notation";
+pub const THEME_KEY: &str = "theme";

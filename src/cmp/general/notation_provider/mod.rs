@@ -1,4 +1,4 @@
-use crate::core::BrailleNotation;
+use crate::{config::NOTATION_KEY, core::BrailleNotation};
 use gloo::storage::{LocalStorage, Storage};
 use yew::prelude::*;
 
@@ -16,12 +16,13 @@ pub fn use_notation() -> Option<UseStateHandle<BrailleNotation>> {
 #[component]
 pub fn NotationProvider(props: &NotationProviderProps) -> Html {
     let NotationProviderProps { children } = props;
-    let notation =
-        use_state(|| LocalStorage::get::<BrailleNotation>("notation").unwrap_or_default());
+    let notation = use_state(|| {
+        LocalStorage::get::<BrailleNotation>(NOTATION_KEY).unwrap_or_default()
+    });
 
     {
         use_effect_with(*notation, move |&notation| {
-            LocalStorage::set("notation", notation).unwrap();
+            LocalStorage::set(NOTATION_KEY, notation).unwrap();
         });
     }
 

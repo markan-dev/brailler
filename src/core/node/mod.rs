@@ -1,13 +1,14 @@
 mod caret;
+mod event;
 mod selection;
 
 pub use caret::*;
+pub use event::*;
 pub use selection::*;
 
 use implicit_clone::unsync::IString;
 use web_sys::wasm_bindgen::prelude::*;
 use web_sys::{Element, HtmlElement, Node};
-use yew::KeyboardEvent;
 
 pub fn children(node: &Node) -> impl Iterator<Item = Element> {
     let element = node.dyn_ref::<Element>().unwrap_throw();
@@ -28,11 +29,6 @@ pub fn scroll_into_view(node: &Node, offset: i32) {
 #[must_use]
 pub fn text_content(node: &Node) -> IString {
     node.text_content().unwrap_or_default().into()
-}
-
-#[must_use]
-pub fn is_paste_event(event: &KeyboardEvent) -> bool {
-    (event.ctrl_key() || event.meta_key()) && event.key().to_lowercase() == "v"
 }
 
 pub fn toggle_class(node: &Node, class: &str, enabled: bool) {

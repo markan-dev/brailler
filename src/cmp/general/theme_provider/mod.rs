@@ -1,3 +1,4 @@
+use crate::config::THEME_KEY;
 use crate::core::Theme;
 use gloo::storage::{LocalStorage, Storage};
 use gloo::utils::document_element;
@@ -17,7 +18,8 @@ pub fn use_theme() -> Option<UseStateHandle<Theme>> {
 #[component]
 pub fn ThemeProvider(props: &ThemeProviderProps) -> Html {
     let ThemeProviderProps { children } = props;
-    let theme = use_state(|| LocalStorage::get::<Theme>("theme").unwrap_or_default());
+    let theme =
+        use_state(|| LocalStorage::get::<Theme>(THEME_KEY).unwrap_or_default());
 
     {
         use_effect_with(*theme, move |&theme| {
@@ -25,7 +27,7 @@ pub fn ThemeProvider(props: &ThemeProviderProps) -> Html {
                 .class_list()
                 .toggle_with_force("dark", theme.is_dark())
                 .unwrap();
-            LocalStorage::set("theme", theme).unwrap();
+            LocalStorage::set(THEME_KEY, theme).unwrap();
         });
     }
 

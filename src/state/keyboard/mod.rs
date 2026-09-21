@@ -1,11 +1,10 @@
 use std::iter;
 use std::rc::Rc;
 
+use im::OrdMap;
 use implicit_clone::ImplicitClone;
-use implicit_clone::unsync::{IMap, IString};
+use implicit_clone::unsync::IString;
 use yew::prelude::*;
-
-use crate::core::UpdateMap;
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, ImplicitClone, Debug)]
 pub enum KeyState {
@@ -23,19 +22,16 @@ pub enum KeyboardAction {
 
 #[derive(Clone, PartialEq, Eq)]
 pub struct KeyboardState {
-    pub keys: IMap<IString, KeyState>,
+    pub keys: OrdMap<IString, KeyState>,
 }
 
 impl KeyboardState {
-    pub fn updated(&self, key: &IString, state: KeyState) -> Self {
-        Self {
-            keys: self.keys.updated(key, state),
-        }
-    }
-
-    pub fn new(keys: impl Iterator<Item = IString>) -> Self {
-        let keys = keys.zip(iter::repeat_with(KeyState::default)).collect();
-
+    pub fn new(keys: [&str; 6]) -> Self {
+        let keys = keys
+            .into_iter()
+            .map(IString::from)
+            .zip(iter::repeat_with(KeyState::default))
+            .collect();
         Self { keys }
     }
 }
@@ -44,17 +40,20 @@ impl Reducible for KeyboardState {
     type Action = KeyboardAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        let new = match action {
+        let mut new_keys = self.keys.clone();
+        match action {
             KeyboardAction::KeyDown(key) => {
-                let key = key.to_lowercase().into();
-                self.updated(&key, KeyState::Pressed)
+                new_keys.entry(key).and_modify(|v| *v = KeyState::Pressed);
             }
             KeyboardAction::KeyUp(key) => {
-                let key = key.to_lowercase().into();
-                self.updated(&key, KeyState::Released)
+                new_keys.entry(key).and_modify(|v| *v = KeyState::Released);
             }
-            KeyboardAction::Reset => Self::new(self.keys.keys().cloned()),
-        };
+            KeyboardAction::Reset => {
+                new_keys =
+                    new_keys.keys().map(|k| (k, KeyState::Reset)).collect();
+            }
+        }
+        let new = Self { keys: new_keys };
         Rc::new(new)
     }
 }
