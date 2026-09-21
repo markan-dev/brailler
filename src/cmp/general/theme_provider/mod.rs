@@ -3,21 +3,16 @@ use crate::core::Theme;
 use gloo::storage::{LocalStorage, Storage};
 use gloo::utils::document_element;
 use yew::prelude::*;
-
-#[derive(Properties, PartialEq)]
-pub struct ThemeProviderProps {
-    #[prop_or_default]
-    pub children: Html,
-}
+use yew_autoprops::autoprops;
 
 #[hook]
 pub fn use_theme() -> Option<UseStateHandle<Theme>> {
     use_context::<UseStateHandle<Theme>>()
 }
 
+#[autoprops]
 #[component]
-pub fn ThemeProvider(props: &ThemeProviderProps) -> Html {
-    let ThemeProviderProps { children } = props;
+pub fn ThemeProvider(#[prop_or_default] children: Html) -> Html {
     let theme =
         use_state(|| LocalStorage::get::<Theme>(THEME_KEY).unwrap_or_default());
 

@@ -1,22 +1,13 @@
 use implicit_clone::unsync::IString;
 use yew::prelude::*;
+use yew_autoprops::autoprops;
 
 use crate::cmp::general::{Select, use_notation};
 use crate::core::BrailleNotation;
 
-#[derive(Properties, PartialEq, Eq)]
-pub struct StatusBarProps {
-    pub pressed_key_count: usize,
-    pub invalid_key: IString,
-}
-
+#[autoprops]
 #[component]
-pub fn StatusBar(props: &StatusBarProps) -> Html {
-    let StatusBarProps {
-        pressed_key_count,
-        invalid_key,
-    } = props;
-
+pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
     let notation = use_notation().unwrap();
 
     let onchange = {

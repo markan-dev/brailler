@@ -1,21 +1,16 @@
 use crate::{config::NOTATION_KEY, core::BrailleNotation};
 use gloo::storage::{LocalStorage, Storage};
 use yew::prelude::*;
-
-#[derive(Properties, PartialEq)]
-pub struct NotationProviderProps {
-    #[prop_or_default]
-    pub children: Html,
-}
+use yew_autoprops::autoprops;
 
 #[hook]
 pub fn use_notation() -> Option<UseStateHandle<BrailleNotation>> {
     use_context::<UseStateHandle<BrailleNotation>>()
 }
 
+#[autoprops]
 #[component]
-pub fn NotationProvider(props: &NotationProviderProps) -> Html {
-    let NotationProviderProps { children } = props;
+pub fn NotationProvider(#[prop_or_default] children: Html) -> Html {
     let notation = use_state(|| {
         LocalStorage::get::<BrailleNotation>(NOTATION_KEY).unwrap_or_default()
     });

@@ -32,6 +32,7 @@ web-sys = {
   ]
 }
 yew = { version = "0.23", features = ["csr"] }
+yew-autoprops = "0.5"
 
 [lints.clippy]
 all = { level = "deny", priority = -1 }

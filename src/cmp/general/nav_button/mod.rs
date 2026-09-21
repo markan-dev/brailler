@@ -1,23 +1,13 @@
 use yew::prelude::*;
+use yew_autoprops::autoprops;
 
-#[derive(PartialEq, Properties)]
-pub struct NavButtonProps {
-    #[prop_or_default]
-    pub class: Classes,
-    #[prop_or_default]
-    pub onclick: Callback<MouseEvent>,
-    #[prop_or_default]
-    pub children: Html,
-}
-
+#[autoprops]
 #[component]
-pub fn NavButton(props: &NavButtonProps) -> Html {
-    let NavButtonProps {
-        class,
-        onclick,
-        children,
-    } = props;
-
+pub fn NavButton(
+    #[prop_or_default] class: Classes,
+    #[prop_or_default] onclick: Callback<MouseEvent>,
+    #[prop_or_default] children: Html,
+) -> Html {
     let class = classes!(
         class,
         "inline-block",

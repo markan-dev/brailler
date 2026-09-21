@@ -4,23 +4,18 @@ use implicit_clone::unsync::IString;
 use strum::IntoEnumIterator;
 use web_sys::HtmlSelectElement;
 use yew::prelude::*;
-#[derive(PartialEq, Properties)]
-pub struct SelectProps<T>
-where
-    T: Default + PartialEq,
-{
-    #[prop_or_default]
-    pub onchange: Callback<T>,
-    #[prop_or_default]
-    pub value: T,
-}
+use yew_autoprops::autoprops;
 
+
+#[autoprops]
 #[component]
-pub fn Select<T>(props: &SelectProps<T>) -> Html
+pub fn Select<T>(
+    #[prop_or_default] onchange: Callback<T>,
+    #[prop_or_default] value: &T
+) -> Html
 where
     T: FromStr + ToString + IntoEnumIterator + PartialEq + Default + 'static,
 {
-    let SelectProps { onchange, value } = props;
 
     let options = T::iter()
         .map(|option| option.to_string())
@@ -28,15 +23,11 @@ where
 
     let selected = value.to_string();
 
-
-let onchange = {
-    let onchange = onchange.clone();
-    Callback::from(move |e: Event| {
+    let onchange = Callback::from(move |e: Event| {
         let select = e.target_dyn_into::<HtmlSelectElement>().unwrap();
         let value = select.value().parse::<T>().unwrap_or_default();
         onchange.emit(value);
-    })
-};
+    });
 
     html! {
         <select

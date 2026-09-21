@@ -1,18 +1,12 @@
 use implicit_clone::unsync::IString;
 use yew::prelude::*;
+use yew_autoprops::autoprops;
 
-#[derive(Properties, PartialEq, Eq)]
-pub struct BrailleKeyProps {
-    pub name: IString,
-    pub pressed: bool,
-}
-
+#[autoprops]
 #[component]
-pub fn BrailleKey(props: &BrailleKeyProps) -> Html {
-    let BrailleKeyProps { name, pressed } = props;
-
+pub fn BrailleKey(name: IString, pressed: bool) -> Html {
     let class = classes!(
-        if *pressed {
+        if pressed {
             "bg-blue-600 dark:bg-blue-400 border-blue-600 dark:border-blue-400 text-gray-100 dark:text-gray-900"
         } else {
             "border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800"

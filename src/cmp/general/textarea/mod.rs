@@ -1,34 +1,22 @@
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
+use yew_autoprops::autoprops;
 
 use crate::core::node::focus;
 use crate::cmp::general::{TokenNode, TokenProps};
 
-#[derive(Properties, PartialEq)]
-pub struct TextAreaProps {
-    pub node_ref: NodeRef,
-    pub onblur: Callback<FocusEvent>,
-    pub onkeydown: Callback<KeyboardEvent>,
-    pub onkeyup: Callback<KeyboardEvent>,
-    pub tokens: IArray<TokenProps>,
-    pub char_count: usize,
-    pub max_char_count: usize,
-    pub error: bool,
-}
-
+#[autoprops]
 #[component]
-pub fn TextArea(props: &TextAreaProps) -> Html {
-    let TextAreaProps {
-        node_ref,
-        onblur,
-        onkeydown,
-        onkeyup,
-        tokens,
-        char_count,
-        max_char_count,
-        error,
-    } = props;
-
+pub fn TextArea(
+    node_ref: NodeRef,
+    onblur: Callback<FocusEvent>,
+    onkeydown: Callback<KeyboardEvent>,
+    onkeyup: Callback<KeyboardEvent>,
+    tokens: IArray<TokenProps>,
+    char_count: usize,
+    max_char_count: usize,
+    error: bool,
+) -> Html {
     {
         let node_ref = node_ref.clone();
         use_effect_with((), move |()| {
@@ -40,7 +28,7 @@ pub fn TextArea(props: &TextAreaProps) -> Html {
     let keyed_tokens = tokens.iter().enumerate();
 
     let class = classes!(
-        if *error {
+        if error {
             "border-red-600 dark:border-red-400"
         } else {
             "border-gray-300 dark:border-gray-700 focus:border-blue-600 dark:focus:border-blue-400"

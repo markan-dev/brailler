@@ -1,13 +1,12 @@
 use yew::prelude::*;
+use yew_autoprops::autoprops;
 
-#[derive(Properties, PartialEq)]
-pub struct MainProps {
-    #[prop_or_default]
-    pub children: Html,
-}
-
+#[autoprops]
 #[component]
-pub fn Main(props: &MainProps) -> Html {
-    let MainProps { children } = props;
-    html! { <main class="container mx-auto px-6 py-16 min-h-screen">{ children }</main> }
+pub fn Main(#[prop_or_default] children: Html) -> Html {
+    html! {
+        <main class="container mx-auto px-6 py-16 min-h-screen">
+            { children }
+        </main>
+    }
 }

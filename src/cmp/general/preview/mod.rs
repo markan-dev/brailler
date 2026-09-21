@@ -1,17 +1,12 @@
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
+use yew_autoprops::autoprops;
 
 use crate::cmp::general::{TokenNode, TokenProps};
 
-#[derive(Properties, PartialEq)]
-pub struct PreviewProps {
-    pub tokens: IArray<TokenProps>,
-}
-
+#[autoprops]
 #[component]
-pub fn Preview(props: &PreviewProps) -> Html {
-    let PreviewProps { tokens } = props;
-
+pub fn Preview(tokens: IArray<TokenProps>) -> Html {
     let keyed_tokens = tokens.iter().enumerate();
 
     html! {
