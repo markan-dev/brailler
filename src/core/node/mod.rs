@@ -39,7 +39,6 @@ pub fn toggle_class(node: &Node, class: &str, enabled: bool) {
         .unwrap_throw();
 }
 
-#[allow(clippy::future_not_send)]
 pub async fn read_clipboard() -> Option<IString> {
     gloo::utils::window()
         .navigator()

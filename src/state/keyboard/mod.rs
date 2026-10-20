@@ -1,9 +1,8 @@
 use std::iter;
 use std::rc::Rc;
 
-use im::OrdMap;
 use implicit_clone::ImplicitClone;
-use implicit_clone::unsync::IString;
+use implicit_clone::unsync::{IArray, IMap, IString};
 use yew::prelude::*;
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, ImplicitClone, Debug)]
@@ -14,6 +13,12 @@ pub enum KeyState {
     Released,
 }
 
+impl KeyState {
+    pub fn was_pressed(self) -> bool {
+        self != Self::Reset
+    }
+}
+
 pub enum KeyboardAction {
     KeyDown(IString),
     KeyUp(IString),
@@ -22,7 +27,7 @@ pub enum KeyboardAction {
 
 #[derive(Clone, PartialEq, Eq)]
 pub struct KeyboardState {
-    pub keys: OrdMap<IString, KeyState>,
+    pub keys: IMap<IString, KeyState>,
 }
 
 impl KeyboardState {
@@ -34,26 +39,57 @@ impl KeyboardState {
             .collect();
         Self { keys }
     }
+
+    pub fn pressed_keys(&self) -> IArray<(IString, bool)> {
+        self.keys
+            .iter()
+            .map(|(k, v)| (k.clone(), v.was_pressed()))
+            .collect()
+    }
+
+    pub fn pressed_key_count(&self) -> usize {
+        self.keys.values().filter(|s| s.was_pressed()).count()
+    }
+
+    pub fn chord(&self) -> Option<IArray<bool>> {
+        let states: IArray<KeyState> = self.keys.values().copied().collect();
+        let complete = !states.contains(&KeyState::Pressed)
+            && states.contains(&KeyState::Released);
+        complete.then(|| {
+            states
+                .into_iter()
+                .map(|s| s == KeyState::Released)
+                .collect()
+        })
+    }
+
+    fn map_states(&self, f: impl Fn(&IString, KeyState) -> KeyState) -> Self {
+        let keys = self
+            .keys
+            .iter()
+            .map(|(k, v)| (k.clone(), f(k, *v)))
+            .collect();
+        Self { keys }
+    }
+
+    fn with_key(&self, key: &IString, state: KeyState) -> Self {
+        self.map_states(|k, current| if k == key { state } else { current })
+    }
 }
 
 impl Reducible for KeyboardState {
     type Action = KeyboardAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        let mut new_keys = self.keys.clone();
-        match action {
+        let new = match action {
             KeyboardAction::KeyDown(key) => {
-                new_keys.entry(key).and_modify(|v| *v = KeyState::Pressed);
+                self.with_key(&key, KeyState::Pressed)
             }
             KeyboardAction::KeyUp(key) => {
-                new_keys.entry(key).and_modify(|v| *v = KeyState::Released);
+                self.with_key(&key, KeyState::Released)
             }
-            KeyboardAction::Reset => {
-                new_keys =
-                    new_keys.keys().map(|k| (k, KeyState::Reset)).collect();
-            }
-        }
-        let new = Self { keys: new_keys };
+            KeyboardAction::Reset => self.map_states(|_, _| KeyState::Reset),
+        };
         Rc::new(new)
     }
 }

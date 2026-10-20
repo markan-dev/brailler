@@ -18,27 +18,18 @@ where
         undo: impl IntoIterator<Item = T>,
         redo: impl IntoIterator<Item = T>,
     ) -> Self {
-        let undo = undo.into_iter().take(CAP).collect();
-        let redo = redo.into_iter().take(CAP).collect();
-        Self { undo, redo }
+        Self {
+            undo: Self::capped(undo),
+            redo: Self::capped(redo),
+        }
     }
 
     pub fn push_undo(&mut self, entry: T) {
-        if self.undo.last().is_none_or(|last| last != &entry) {
-            self.undo.push_back(entry);
-            if self.undo.len() > CAP {
-                self.undo.pop_front();
-            }
-        }
+        Self::push(&mut self.undo, entry);
     }
 
     pub fn push_redo(&mut self, entry: T) {
-        if self.redo.last().is_none_or(|last| last != &entry) {
-            self.redo.push_back(entry);
-            if self.redo.len() > CAP {
-                self.redo.pop_front();
-            }
-        }
+        Self::push(&mut self.redo, entry);
     }
 
     pub fn back(&mut self, entry: T) -> Option<T> {
@@ -47,5 +38,19 @@ where
 
     pub fn forward(&mut self, entry: T) -> Option<T> {
         self.redo.pop_back().inspect(|_| self.push_undo(entry))
+    }
+
+    fn capped(entries: impl IntoIterator<Item = T>) -> Vector<T> {
+        entries.into_iter().take(CAP).collect()
+    }
+
+    fn push(stack: &mut Vector<T>, entry: T) {
+        if stack.last() == Some(&entry) {
+            return;
+        }
+        stack.push_back(entry);
+        if stack.len() > CAP {
+            stack.pop_front();
+        }
     }
 }

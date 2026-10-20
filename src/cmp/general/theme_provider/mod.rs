@@ -22,7 +22,7 @@ pub fn ThemeProvider(#[prop_or_default] children: Html) -> Html {
                 .class_list()
                 .toggle_with_force("dark", theme.is_dark())
                 .unwrap();
-            LocalStorage::set(THEME_KEY, theme).unwrap();
+            _ = LocalStorage::set(THEME_KEY, theme);
         });
     }
 

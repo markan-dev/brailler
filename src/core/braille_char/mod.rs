@@ -11,8 +11,9 @@ pub const fn is_braille_char(ch: &char) -> bool {
     }
 }
 
-pub fn braille_char(dots: impl Iterator<Item = bool>) -> char {
+pub fn braille_char(dots: impl IntoIterator<Item = bool>) -> char {
     let offset = dots
+        .into_iter()
         .take(BRAILLE_DOT_COUNT)
         .enumerate()
         .fold(0u32, |acc, (i, dot)| acc | (u32::from(dot) << i));

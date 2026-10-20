@@ -18,7 +18,6 @@ pub fn select_range(range: &web_sys::Range) {
     }
 }
 
-#[must_use]
 pub fn node_selections(node: &Node) -> Box<dyn Iterator<Item = Range<usize>>> {
     let Some(selection) = window().get_selection().unwrap_throw() else {
         return Box::new(iter::empty());

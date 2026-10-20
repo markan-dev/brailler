@@ -17,7 +17,7 @@ pub fn NotationProvider(#[prop_or_default] children: Html) -> Html {
 
     {
         use_effect_with(*notation, move |&notation| {
-            LocalStorage::set(NOTATION_KEY, notation).unwrap();
+            _ = LocalStorage::set(NOTATION_KEY, notation);
         });
     }
 
