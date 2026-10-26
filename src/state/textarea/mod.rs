@@ -1,32 +1,52 @@
 use std::rc::Rc;
 
-use gloo::storage::{LocalStorage, Storage};
 use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::IString;
 use serde::{Deserialize, Serialize};
 use yew::prelude::*;
 
-use crate::config::{HISTORY_CAP, MAX_CHAR_COUNT, TEXTAREA_KEY};
+use crate::config::{CACHE, HISTORY_CAP, MAX_CHAR_COUNT};
+use crate::core::is_braille_char;
 use crate::core::node::{caret_position, node_selections};
-use crate::core::{is_braille_char, istring_serde};
 use crate::state::History;
 
 type EntryHistory = History<Entry, HISTORY_CAP>;
 
-#[derive(
-    PartialEq, Default, Clone, ImplicitClone, Debug, Serialize, Deserialize,
-)]
+#[derive(PartialEq, Clone, ImplicitClone, Debug)]
 pub struct Entry {
-    #[serde(with = "istring_serde")]
     pub text: IString,
     pub caret_pos: usize,
 }
 
 #[derive(Serialize, Deserialize, Default)]
+pub struct EntryDef {
+    pub text: String,
+    pub caret_pos: usize,
+}
+
+impl From<EntryDef> for Entry {
+    fn from(value: EntryDef) -> Self {
+        Self {
+            text: value.text.into(),
+            caret_pos: value.caret_pos,
+        }
+    }
+}
+
+impl From<Entry> for EntryDef {
+    fn from(value: Entry) -> Self {
+        Self {
+            text: value.text.to_string(),
+            caret_pos: value.caret_pos,
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Default)]
 pub struct TextAreaDef {
-    entry: Entry,
-    undo: Vec<Entry>,
-    redo: Vec<Entry>,
+    entry: EntryDef,
+    undo: Vec<EntryDef>,
+    redo: Vec<EntryDef>,
 }
 
 pub enum TextAreaAction {
@@ -49,20 +69,23 @@ impl From<TextAreaDef> for TextAreaState {
     fn from(def: TextAreaDef) -> Self {
         Self {
             node_ref: NodeRef::default(),
-            text: def.entry.text,
+            text: def.entry.text.into(),
             caret_pos: def.entry.caret_pos,
             update_caret: 0,
-            history: History::new(def.undo, def.redo),
+            history: History::new(
+                def.undo.into_iter().map(Entry::from),
+                def.redo.into_iter().map(Entry::from),
+            ),
         }
     }
 }
 
-impl From<&TextAreaState> for TextAreaDef {
-    fn from(state: &TextAreaState) -> Self {
+impl From<TextAreaState> for TextAreaDef {
+    fn from(state: TextAreaState) -> Self {
         Self {
-            entry: state.entry(),
-            undo: state.history.undo.iter().cloned().collect(),
-            redo: state.history.redo.iter().cloned().collect(),
+            entry: state.entry().into(),
+            undo: state.history.undo.into_iter().map(EntryDef::from).collect(),
+            redo: state.history.redo.into_iter().map(EntryDef::from).collect(),
         }
     }
 }
@@ -77,20 +100,15 @@ impl Reducible for TextAreaState {
             TextAreaAction::Undo => self.undo(),
             TextAreaAction::Redo => self.redo(),
         };
-        updated.persist();
+        CACHE.textarea.set(updated.clone().into());
         Rc::new(updated)
     }
 }
 
 impl TextAreaState {
     pub fn new() -> Self {
-        let saved: TextAreaDef =
-            LocalStorage::get(TEXTAREA_KEY).unwrap_or_default();
+        let saved: TextAreaDef = CACHE.textarea.get();
         Self::from(saved)
-    }
-
-    fn persist(&self) {
-        _ = LocalStorage::set(TEXTAREA_KEY, TextAreaDef::from(self));
     }
 
     #[must_use]

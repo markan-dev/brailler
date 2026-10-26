@@ -49,6 +49,14 @@ pub async fn read_clipboard() -> Option<IString> {
         .map(|text| IString::from(text.as_string().unwrap_throw()))
 }
 
+pub async fn write_clipboard(text: &str) {
+    _ = gloo::utils::window()
+        .navigator()
+        .clipboard()
+        .write_text(text)
+        .await;
+}
+
 pub fn focus(node: &Node) {
     node.dyn_ref::<HtmlElement>()
         .unwrap_throw()

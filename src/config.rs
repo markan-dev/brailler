@@ -1,3 +1,5 @@
+use crate::core::{Cache, CacheEntry};
+
 pub const BRAILLE_KEY_NAMES: [&str; 6] = ["f", "d", "s", "j", "k", "l"];
 
 pub const INSERT_KEY_MAP: [(&str, &str); 2] = [(" ", "⠀"), ("Enter", "\n")];
@@ -23,6 +25,8 @@ pub const SCROLL_OFFSET: i32 = 10;
 
 pub const HISTORY_CAP: usize = 30;
 
-pub const TEXTAREA_KEY: &str = "textarea";
-pub const NOTATION_KEY: &str = "notation";
-pub const THEME_KEY: &str = "theme";
+pub static CACHE: Cache = Cache {
+    notation: CacheEntry::new("notation"),
+    theme: CacheEntry::new("theme"),
+    textarea: CacheEntry::new("textarea"),
+};

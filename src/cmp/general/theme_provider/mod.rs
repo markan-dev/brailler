@@ -1,6 +1,5 @@
-use crate::config::THEME_KEY;
+use crate::config::CACHE;
 use crate::core::Theme;
-use gloo::storage::{LocalStorage, Storage};
 use gloo::utils::document_element;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
@@ -13,8 +12,7 @@ pub fn use_theme() -> Option<UseStateHandle<Theme>> {
 #[autoprops]
 #[component]
 pub fn ThemeProvider(#[prop_or_default] children: Html) -> Html {
-    let theme =
-        use_state(|| LocalStorage::get::<Theme>(THEME_KEY).unwrap_or_default());
+    let theme = use_state(|| CACHE.theme.get());
 
     {
         use_effect_with(*theme, move |&theme| {
@@ -22,7 +20,7 @@ pub fn ThemeProvider(#[prop_or_default] children: Html) -> Html {
                 .class_list()
                 .toggle_with_force("dark", theme.is_dark())
                 .unwrap();
-            _ = LocalStorage::set(THEME_KEY, theme);
+            CACHE.theme.set(theme);
         });
     }
 

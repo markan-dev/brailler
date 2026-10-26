@@ -15,6 +15,7 @@ use crate::config::{
 use crate::core::braille_char;
 use crate::core::node::{
     modifier_pressed, read_clipboard, set_caret_position, super_pressed,
+    write_clipboard,
 };
 use crate::state::{
     KeyboardAction, KeyboardState, TextAreaAction, TextAreaState,
@@ -64,6 +65,16 @@ pub fn TranslatorNode() -> Html {
         })
     };
 
+    let copy_to_clipboard = {
+        let textarea = textarea.clone();
+        Callback::from(move |()| {
+            let textarea = textarea.clone();
+            spawn_local(async move {
+                write_clipboard(&textarea.text).await;
+            });
+        })
+    };
+
     let on_textarea_blur = {
         let invalid_key = invalid_key.clone();
         let keyboard = keyboard.clone();
@@ -89,8 +100,12 @@ pub fn TranslatorNode() -> Html {
                     "v" => paste_clipboard.emit(()),
                     "y" => textarea.dispatch(TextAreaAction::Redo),
                     "z" => textarea.dispatch(TextAreaAction::Undo),
-                    "x" => textarea
-                        .dispatch(TextAreaAction::Insert(IString::default())),
+                    "x" => {
+                        copy_to_clipboard.emit(());
+                        textarea.dispatch(TextAreaAction::Insert(
+                            IString::default(),
+                        ));
+                    }
                     _ => (),
                 }
             } else if let Some(&text) = insert_keys.get(key) {
