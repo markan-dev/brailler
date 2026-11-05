@@ -11,7 +11,6 @@ mod select;
 mod status_bar;
 mod textarea;
 mod theme_provider;
-mod token_node;
 mod translator_node;
 
 pub use braille_key::*;
@@ -27,5 +26,4 @@ pub use select::*;
 pub use status_bar::*;
 pub use textarea::*;
 pub use theme_provider::*;
-pub use token_node::*;
 pub use translator_node::*;

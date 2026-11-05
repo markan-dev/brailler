@@ -12,8 +12,8 @@ pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
 
     let onchange = {
         let notation = notation.clone();
-        Callback::from(move |_| {
-            notation.set(notation.cycle_next());
+        Callback::from(move |selected| {
+            notation.set(selected);
         })
     };
 

@@ -4,15 +4,12 @@ use gloo::storage::{LocalStorage, Storage};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
-use crate::{
-    core::{BrailleNotation, Theme},
-    state::TextAreaDef,
-};
+use crate::core::{BrailleNotation, Theme};
 
 pub struct Cache {
+    pub input: CacheEntry<LocalStorage, String>,
     pub notation: CacheEntry<LocalStorage, BrailleNotation>,
     pub theme: CacheEntry<LocalStorage, Theme>,
-    pub textarea: CacheEntry<LocalStorage, TextAreaDef>,
 }
 
 pub struct CacheEntry<S, T> {

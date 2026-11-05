@@ -2,12 +2,12 @@ use serde::{Deserialize, Serialize};
 use strum::{Display, EnumIter, EnumString};
 
 use crate::core::parser::{
-    ChemicalNotationParser, LiteraryNotationParser, MathematicalNotationParser,
-    Parser,
+    ChemicalNotationParser, LiteraryG1NotationParser, LiteraryG2NotationParser,
+    MathematicalNotationParser, Parser,
 };
 use crate::core::translator::{
-    ChemicalNotationTranslator, LiteraryNotationTranslator,
-    MathematicalNotationTranslator, Translator,
+    ChemicalNotationTranslator, LiteraryG1NotationTranslator,
+    LiteraryG2NotationTranslator, MathematicalNotationTranslator, Translator,
 };
 
 #[derive(
@@ -23,8 +23,10 @@ use crate::core::translator::{
 )]
 pub enum BrailleNotation {
     #[default]
-    #[strum(serialize = "literacka")]
-    Literary,
+    #[strum(serialize = "literacka (1 stopień)")]
+    LiteraryG1,
+    #[strum(serialize = "literacka (2 stopień)")]
+    LiteraryG2,
     #[strum(serialize = "matematyczna")]
     Mathematical,
     #[strum(serialize = "chemiczna")]
@@ -35,8 +37,11 @@ impl BrailleNotation {
     #[must_use]
     pub const fn cfg(self) -> (&'static dyn Parser, &'static dyn Translator) {
         match self {
-            Self::Literary => {
-                (&LiteraryNotationParser, &LiteraryNotationTranslator)
+            Self::LiteraryG1 => {
+                (&LiteraryG1NotationParser, &LiteraryG1NotationTranslator)
+            }
+            Self::LiteraryG2 => {
+                (&LiteraryG2NotationParser, &LiteraryG2NotationTranslator)
             }
             Self::Mathematical => {
                 (&MathematicalNotationParser, &MathematicalNotationTranslator)
@@ -44,15 +49,6 @@ impl BrailleNotation {
             Self::Chemical => {
                 (&ChemicalNotationParser, &ChemicalNotationTranslator)
             }
-        }
-    }
-
-    #[must_use]
-    pub const fn cycle_next(self) -> Self {
-        match self {
-            Self::Literary => Self::Mathematical,
-            Self::Mathematical => Self::Chemical,
-            Self::Chemical => Self::Literary,
         }
     }
 }

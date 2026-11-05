@@ -1,15 +1,14 @@
 use implicit_clone::ImplicitClone;
-use implicit_clone::unsync::IString;
 
 #[derive(Clone, ImplicitClone, PartialEq, Eq)]
 pub struct Token {
     pub token_type: TokenType,
-    pub value: IString,
+    pub value: String,
 }
 
 impl Token {
     #[must_use]
-    pub const fn new(token_type: TokenType, value: IString) -> Self {
+    pub const fn new(token_type: TokenType, value: String) -> Self {
         Self { token_type, value }
     }
 }
@@ -17,4 +16,8 @@ impl Token {
 #[derive(Clone, ImplicitClone, Copy, PartialEq, Eq)]
 pub enum TokenType {
     Word,
+    Space,
+    Number,
+    Punctuation,
+    Unknown,
 }

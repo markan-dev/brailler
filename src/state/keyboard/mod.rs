@@ -5,6 +5,8 @@ use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::{IArray, IMap, IString};
 use yew::prelude::*;
 
+use crate::config::BRAILLE_KEY_NAMES;
+
 #[derive(Clone, Copy, Default, PartialEq, Eq, ImplicitClone, Debug)]
 pub enum KeyState {
     #[default]
@@ -31,8 +33,8 @@ pub struct KeyboardState {
 }
 
 impl KeyboardState {
-    pub fn new(keys: [&str; 6]) -> Self {
-        let keys = keys
+    pub fn new() -> Self {
+        let keys = BRAILLE_KEY_NAMES
             .into_iter()
             .map(IString::from)
             .zip(iter::repeat_with(KeyState::default))

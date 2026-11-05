@@ -1,19 +1,18 @@
-use implicit_clone::unsync::IArray;
+use implicit_clone::unsync::IString;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
 use crate::core::node::focus;
-use crate::cmp::general::{TokenNode, TokenProps};
 
 #[autoprops]
 #[component]
 pub fn TextArea(
     node_ref: NodeRef,
     onblur: Callback<FocusEvent>,
+    oninput: Callback<InputEvent>,
     onkeydown: Callback<KeyboardEvent>,
     onkeyup: Callback<KeyboardEvent>,
-    tokens: IArray<TokenProps>,
-    char_count: usize,
+    value: IString,
     max_char_count: usize,
     error: bool,
 ) -> Html {
@@ -25,8 +24,6 @@ pub fn TextArea(
         });
     }
 
-    let keyed_tokens = tokens.iter().enumerate();
-
     let class = classes!(
         if error {
             "border-red-600 dark:border-red-400"
@@ -34,8 +31,7 @@ pub fn TextArea(
             "border-gray-300 dark:border-gray-700 focus:border-blue-600 dark:focus:border-blue-400"
         },
         "text-3xl",
-        "whitespace-pre-wrap",
-        "break-all",
+        "resize-none",
         "font-[SimBraille]",
         "px-3",
         "py-2",
@@ -45,35 +41,33 @@ pub fn TextArea(
         "shadow",
         "border",
         "focus:outline-none",
-        "overflow-y-scroll",
         "scrollbar-thin",
         "relative",
-        "h-full"
+        "h-full",
+        "w-full",
     );
+
+    let char_count = format!("{}/{}", value.chars().count(), max_char_count);
 
     html! {
         <div class="relative">
-            <pre
+            <textarea
                 ref={node_ref}
                 {class}
                 {onblur}
+                {oninput}
                 {onkeydown}
                 {onkeyup}
-                onbeforeinput="return false;"
-                contenteditable=true
+                {value}
                 spellcheck=false
                 autocapitalize="off"
                 autocorrect="off"
+            />
+            <div
+                class="text-sm absolute bottom-2 right-2 px-2 py-1 backdrop-blur rounded-lg bg-gray-200/60 dark:bg-gray-800/60 "
             >
-                for (key, props) in keyed_tokens {
-                    <TokenNode {key} ..props.clone() />
-                }
-                <br />
-            </pre>
-            <div class="text-sm absolute bottom-2 right-2 px-2 py-1 backdrop-blur rounded-lg bg-gray-200/60 dark:bg-gray-800/60 ">
-                { format!("{}/{}", char_count, max_char_count) }
+                { char_count }
             </div>
         </div>
-
     }
 }

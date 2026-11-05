@@ -1,11 +1,32 @@
 use crate::core::{Cache, CacheEntry};
 
+pub const SUPER_MODIFIERS: [&str; 2] = ["Meta", "Control"];
+
 pub const BRAILLE_KEY_NAMES: [&str; 6] = ["f", "d", "s", "j", "k", "l"];
 
-pub const INSERT_KEY_MAP: [(&str, &str); 2] = [(" ", "⠀"), ("Enter", "\n")];
-
-pub const DELETE_KEY_MAP: [(&str, isize); 2] =
-    [("Delete", 1), ("Backspace", -1)];
+pub const IGNORED_KEYS: [&str; 21] = [
+    " ",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowUp",
+    "Backspace",
+    "Delete",
+    "Enter",
+    "Tab",
+    "F1",
+    "F10",
+    "F11",
+    "F12",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+];
 
 pub const INVALID_KEYS: [&str; 28] = [
     "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "\\", "a", "g",
@@ -21,12 +42,8 @@ pub const NAV_LINKS: [(&str, &str); 1] =
 
 pub const HOST_PATHNAME: &str = "/brailler";
 
-pub const SCROLL_OFFSET: i32 = 10;
-
-pub const HISTORY_CAP: usize = 30;
-
 pub static CACHE: Cache = Cache {
     notation: CacheEntry::new("notation"),
     theme: CacheEntry::new("theme"),
-    textarea: CacheEntry::new("textarea"),
+    input: CacheEntry::new("input"),
 };

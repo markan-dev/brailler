@@ -1,22 +1,14 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 use implicit_clone::unsync::IString;
-use web_sys::js_sys::futures::spawn_local;
 use yew::prelude::*;
 
 use crate::cmp::general::{
-    KeyboardPreview, Preview, StatusBar, TextArea, create_io_tokens,
-    use_notation,
+    KeyboardPreview, Preview, StatusBar, TextArea, use_notation,
 };
-use crate::config::{
-    BRAILLE_KEY_NAMES, DELETE_KEY_MAP, INSERT_KEY_MAP, INVALID_KEYS,
-    MAX_CHAR_COUNT,
-};
+use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
 use crate::core::braille_char;
-use crate::core::node::{
-    modifier_pressed, read_clipboard, set_caret_position, super_pressed,
-    write_clipboard,
-};
+use crate::core::node::super_pressed;
 use crate::state::{
     KeyboardAction, KeyboardState, TextAreaAction, TextAreaState,
 };
@@ -26,54 +18,26 @@ pub fn TranslatorNode() -> Html {
     let notation = use_notation().unwrap();
     let invalid_key = use_state(IString::default);
     let textarea = use_reducer(TextAreaState::new);
-    let keyboard = use_reducer(|| KeyboardState::new(BRAILLE_KEY_NAMES));
+    let keyboard = use_reducer(KeyboardState::new);
 
-    let key_maps = use_memo((), |()| {
+    let keys = use_memo((), |()| {
         (
-            INSERT_KEY_MAP.into_iter().collect::<HashMap<_, _>>(),
-            DELETE_KEY_MAP.into_iter().collect::<HashMap<_, _>>(),
+            IGNORED_KEYS.into_iter().collect::<HashSet<_>>(),
             INVALID_KEYS.into_iter().collect::<HashSet<_>>(),
         )
     });
 
-    let io_tokens = use_memo((textarea.text.clone(), *notation), |props| {
+    let output = use_memo((textarea.text.clone(), *notation), |props| {
         let (input, notation) = props;
         let (parser, translator) = notation.cfg();
         let input_tokens = parser.parse(input);
         let translated_tokens = translator.translate(&input_tokens);
-        create_io_tokens(&input_tokens, &translated_tokens)
+        let str_tokens: String = translated_tokens
+            .into_iter()
+            .map(|token| token.value)
+            .collect();
+        IString::from(str_tokens)
     });
-
-    {
-        let textarea = textarea.clone();
-        use_effect_with(textarea.update_caret, move |_| {
-            if let Some(node) = textarea.node_ref.get() {
-                set_caret_position(&node, textarea.caret_pos);
-            }
-        });
-    }
-
-    let paste_clipboard = {
-        let textarea = textarea.clone();
-        Callback::from(move |()| {
-            let textarea = textarea.clone();
-            spawn_local(async move {
-                if let Some(text) = read_clipboard().await {
-                    textarea.dispatch(TextAreaAction::Insert(text));
-                }
-            });
-        })
-    };
-
-    let copy_to_clipboard = {
-        let textarea = textarea.clone();
-        Callback::from(move |()| {
-            let textarea = textarea.clone();
-            spawn_local(async move {
-                write_clipboard(&textarea.text).await;
-            });
-        })
-    };
 
     let on_textarea_blur = {
         let invalid_key = invalid_key.clone();
@@ -86,35 +50,20 @@ pub fn TranslatorNode() -> Html {
 
     let on_textarea_keydown = {
         let keyboard = keyboard.clone();
-        let textarea = textarea.clone();
         let invalid_key = invalid_key.clone();
         use_callback((), move |event: KeyboardEvent, ()| {
-            let (insert_keys, delete_keys, invalid_keys) = &*key_maps;
+            let (ignored_keys, invalid_keys) = &*keys;
             invalid_key.set(IString::default());
 
             let event_key = event.key();
             let key = event_key.as_str();
 
-            if super_pressed(&event) {
-                match key {
-                    "v" => paste_clipboard.emit(()),
-                    "y" => textarea.dispatch(TextAreaAction::Redo),
-                    "z" => textarea.dispatch(TextAreaAction::Undo),
-                    "x" => {
-                        copy_to_clipboard.emit(());
-                        textarea.dispatch(TextAreaAction::Insert(
-                            IString::default(),
-                        ));
-                    }
-                    _ => (),
+            if !super_pressed(&event) {
+                if !ignored_keys.contains(key) {
+                    event.prevent_default();
                 }
-            } else if let Some(&text) = insert_keys.get(key) {
-                textarea.dispatch(TextAreaAction::Insert(text.into()));
-            } else if let Some(&offset) = delete_keys.get(key) {
-                textarea.dispatch(TextAreaAction::Delete(offset));
-            } else {
                 keyboard.dispatch(KeyboardAction::KeyDown(key.into()));
-                if !modifier_pressed(&event) && invalid_keys.contains(key) {
+                if invalid_keys.contains(key) {
                     invalid_key.set(key.into());
                 }
             }
@@ -135,6 +84,13 @@ pub fn TranslatorNode() -> Html {
         })
     };
 
+    let on_textarea_input = {
+        let textarea = textarea.clone();
+        use_callback((), move |_, ()| {
+            textarea.dispatch(TextAreaAction::Validate);
+        })
+    };
+
     html! {
         <div class="grid grid-cols-[1fr_auto_1fr] grid-rows-[50vh_2rem] gap-2">
             <TextArea
@@ -142,13 +98,13 @@ pub fn TranslatorNode() -> Html {
                 onblur={on_textarea_blur}
                 onkeydown={on_textarea_keydown}
                 onkeyup={on_textarea_keyup}
-                tokens={&io_tokens.0}
-                char_count={textarea.text.chars().count()}
+                oninput={on_textarea_input}
+                value={&textarea.text}
                 max_char_count={MAX_CHAR_COUNT}
                 error={!invalid_key.is_empty()}
             />
             <KeyboardPreview keys={keyboard.pressed_keys()} />
-            <Preview tokens={&io_tokens.1} />
+            <Preview value={&*output} />
             <StatusBar
                 invalid_key={&*invalid_key}
                 pressed_key_count={keyboard.pressed_key_count()}
