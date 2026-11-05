@@ -2,12 +2,8 @@ use serde::{Deserialize, Serialize};
 use strum::{Display, EnumIter, EnumString};
 
 use crate::core::parser::{
-    ChemicalNotationParser, LiteraryG1NotationParser, LiteraryG2NotationParser,
-    MathematicalNotationParser, Parser,
-};
-use crate::core::translator::{
-    ChemicalNotationTranslator, LiteraryG1NotationTranslator,
-    LiteraryG2NotationTranslator, MathematicalNotationTranslator, Translator,
+    BoxedParser, ChemicalNotationParser, LiteraryG1NotationParser,
+    LiteraryG2NotationParser, MathematicalNotationParser,
 };
 
 #[derive(
@@ -35,20 +31,12 @@ pub enum BrailleNotation {
 
 impl BrailleNotation {
     #[must_use]
-    pub const fn cfg(self) -> (&'static dyn Parser, &'static dyn Translator) {
+    pub fn parser(self) -> Box<dyn BoxedParser> {
         match self {
-            Self::LiteraryG1 => {
-                (&LiteraryG1NotationParser, &LiteraryG1NotationTranslator)
-            }
-            Self::LiteraryG2 => {
-                (&LiteraryG2NotationParser, &LiteraryG2NotationTranslator)
-            }
-            Self::Mathematical => {
-                (&MathematicalNotationParser, &MathematicalNotationTranslator)
-            }
-            Self::Chemical => {
-                (&ChemicalNotationParser, &ChemicalNotationTranslator)
-            }
+            Self::LiteraryG1 => Box::new(LiteraryG1NotationParser::new()),
+            Self::LiteraryG2 => Box::new(LiteraryG2NotationParser),
+            Self::Mathematical => Box::new(MathematicalNotationParser),
+            Self::Chemical => Box::new(ChemicalNotationParser),
         }
     }
 }

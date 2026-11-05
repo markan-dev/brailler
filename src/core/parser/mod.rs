@@ -8,11 +8,20 @@ pub use literary_g1::*;
 pub use literary_g2::*;
 pub use mathematical::*;
 
-use implicit_clone::unsync::IArray;
-
 use crate::core::Token;
 
 pub trait Parser {
     #[must_use]
-    fn parse(&self, input: &str) -> IArray<Token>;
+    fn parse(self, input: &str) -> Vec<Token>;
+}
+
+pub trait BoxedParser {
+    #[must_use]
+    fn parse_boxed(self: Box<Self>, input: &str) -> Vec<Token>;
+}
+
+impl<T: Parser> BoxedParser for T {
+    fn parse_boxed(self: Box<Self>, input: &str) -> Vec<Token> {
+        (*self).parse(input)
+    }
 }

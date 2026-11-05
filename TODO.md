@@ -1,4 +1,5 @@
 # TO-DO
 
+- selecting tokens
 - .brf export
-- translators
+- parsers
