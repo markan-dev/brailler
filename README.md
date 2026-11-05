@@ -34,7 +34,6 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
   - literal
   - mathematical
   - chemical
-- **Hover preview**
 - **Miss-click alerts**
 - **Input dot-grid display**
 - **Offline functionality**
