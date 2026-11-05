@@ -1,25 +1,21 @@
 use yew::prelude::*;
 
-use crate::config::{HOST_PATHNAME, LOGO_URL, NAV_LINKS};
 use crate::cmp::general::{NavButton, use_theme};
+use crate::config::{HOST_PATHNAME, LOGO_URL, NAV_LINKS};
 
 #[component]
 pub fn Header() -> Html {
     let mobile_open = use_state(|| false);
     let theme = use_theme().unwrap();
 
-    let toggle_mobile = {
-        let mobile_open = mobile_open.clone();
-        Callback::from(move |_| mobile_open.set(!*mobile_open))
-    };
+    let toggle_mobile = use_callback(mobile_open.clone(), |_, mobile_open| {
+        mobile_open.set(!**mobile_open);
+    });
 
-    let toggle_theme = {
-        let theme = theme.clone();
-        Callback::from(move |_| {
-            let new_theme = theme.cycle_next();
-            theme.set(new_theme);
-        })
-    };
+    let toggle_theme = use_callback(theme.clone(), |_, theme| {
+        let new_theme = theme.cycle_next();
+        theme.set(new_theme);
+    });
 
     html! {
         <header

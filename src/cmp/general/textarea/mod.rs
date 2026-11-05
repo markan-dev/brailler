@@ -1,4 +1,6 @@
 use implicit_clone::unsync::IString;
+use wasm_bindgen::UnwrapThrowExt;
+use web_sys::HtmlElement;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
@@ -19,8 +21,8 @@ pub fn TextArea(
     {
         let node_ref = node_ref.clone();
         use_effect_with((), move |()| {
-            let node = node_ref.get().unwrap();
-            focus(&node);
+            let element = node_ref.cast::<HtmlElement>().unwrap_throw();
+            focus(&element);
         });
     }
 

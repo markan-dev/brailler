@@ -10,12 +10,9 @@ use crate::core::BrailleNotation;
 pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
     let notation = use_notation().unwrap();
 
-    let onchange = {
-        let notation = notation.clone();
-        Callback::from(move |selected| {
-            notation.set(selected);
-        })
-    };
+    let onchange = use_callback(notation.clone(), |selected, notation| {
+        notation.set(selected);
+    });
 
     let class = classes!(
         if invalid_key.is_empty() {
@@ -34,8 +31,7 @@ pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
     let text = if invalid_key.is_empty() {
         format!("Naciśnięto {pressed_key_count} klawiszy")
     } else {
-        let key = invalid_key.to_uppercase();
-        format!("Naciśnięto niepoprawny klawisz -> {key}")
+        format!("Naciśnięto niepoprawny klawisz -> {invalid_key}")
     };
 
     html! {

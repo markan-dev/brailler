@@ -4,8 +4,18 @@ pub const SUPER_MODIFIERS: [&str; 2] = ["Meta", "Control"];
 
 pub const BRAILLE_KEY_NAMES: [&str; 6] = ["f", "d", "s", "j", "k", "l"];
 
-pub const IGNORED_KEYS: [&str; 21] = [
+pub const IGNORED_KEYS: [&str; 31] = [
     " ",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
     "ArrowDown",
     "ArrowLeft",
     "ArrowRight",
@@ -13,7 +23,6 @@ pub const IGNORED_KEYS: [&str; 21] = [
     "Backspace",
     "Delete",
     "Enter",
-    "Tab",
     "F1",
     "F10",
     "F11",
@@ -26,6 +35,7 @@ pub const IGNORED_KEYS: [&str; 21] = [
     "F7",
     "F8",
     "F9",
+    "Tab",
 ];
 
 pub const INVALID_KEYS: [&str; 28] = [
@@ -41,6 +51,10 @@ pub const NAV_LINKS: [(&str, &str); 1] =
     [("Repozytorium", "https://codeberg.org/markan/brailler")];
 
 pub const HOST_PATHNAME: &str = "/brailler";
+
+pub const BRAILLE_ASCII_POSITION: u32 = 0x2800;
+pub const BRAILLE_ASCII_END: u32 = BRAILLE_ASCII_POSITION + 64;
+pub const BRAILLE_DOT_COUNT: usize = 6;
 
 pub static CACHE: Cache = Cache {
     notation: CacheEntry::new("notation"),

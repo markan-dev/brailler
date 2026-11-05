@@ -1,4 +1,3 @@
-use std::iter;
 use std::rc::Rc;
 
 use implicit_clone::ImplicitClone;
@@ -32,14 +31,21 @@ pub struct KeyboardState {
     pub keys: IMap<IString, KeyState>,
 }
 
+impl Default for KeyboardState {
+    fn default() -> Self {
+        let keys = BRAILLE_KEY_NAMES
+            .iter()
+            .copied()
+            .map(|k| (IString::from(k), KeyState::default()))
+            .collect();
+
+        Self { keys }
+    }
+}
+
 impl KeyboardState {
     pub fn new() -> Self {
-        let keys = BRAILLE_KEY_NAMES
-            .into_iter()
-            .map(IString::from)
-            .zip(iter::repeat_with(KeyState::default))
-            .collect();
-        Self { keys }
+        Self::default()
     }
 
     pub fn pressed_keys(&self) -> IArray<(IString, bool)> {
@@ -54,13 +60,13 @@ impl KeyboardState {
     }
 
     pub fn chord(&self) -> Option<IArray<bool>> {
-        let states: IArray<KeyState> = self.keys.values().copied().collect();
-        let complete = !states.contains(&KeyState::Pressed)
-            && states.contains(&KeyState::Released);
-        complete.then(|| {
-            states
-                .into_iter()
-                .map(|s| s == KeyState::Released)
+        let pressed = self.keys.values().any(|s| s == &KeyState::Pressed);
+        let released = self.keys.values().any(|s| s == &KeyState::Released);
+
+        (!pressed && released).then(|| {
+            self.keys
+                .values()
+                .map(|s| s == &KeyState::Released)
                 .collect()
         })
     }
@@ -75,7 +81,7 @@ impl KeyboardState {
     }
 
     fn with_key(&self, key: &IString, state: KeyState) -> Self {
-        self.map_states(|k, current| if k == key { state } else { current })
+        self.map_states(|k, v| if k == key { state } else { v })
     }
 }
 

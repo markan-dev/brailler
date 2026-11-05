@@ -16,18 +16,17 @@ pub fn Select<T>(
 where
     T: FromStr + ToString + IntoEnumIterator + PartialEq + Default + 'static,
 {
+    let onchange = use_callback((), move |e: Event, ()| {
+        let select = e.target_dyn_into::<HtmlSelectElement>().unwrap();
+        let value = select.value().parse::<T>().unwrap_or_default();
+        onchange.emit(value);
+    });
 
     let options = T::iter()
         .map(|option| option.to_string())
         .map(IString::from);
 
     let selected = value.to_string();
-
-    let onchange = Callback::from(move |e: Event| {
-        let select = e.target_dyn_into::<HtmlSelectElement>().unwrap();
-        let value = select.value().parse::<T>().unwrap_or_default();
-        onchange.emit(value);
-    });
 
     html! {
         <select

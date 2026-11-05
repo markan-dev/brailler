@@ -27,53 +27,52 @@ pub fn TranslatorNode() -> Html {
         )
     });
 
-    let output = use_memo((textarea.text.clone(), *notation), |props| {
-        let (input, notation) = props;
-        let (parser, translator) = notation.cfg();
-        let input_tokens = parser.parse(input);
-        let translated_tokens = translator.translate(&input_tokens);
-        let str_tokens: String = translated_tokens
-            .into_iter()
-            .map(|token| token.value)
-            .collect();
-        IString::from(str_tokens)
-    });
+    let output =
+        use_memo((textarea.text.clone(), *notation), |(input, notation)| {
+            let (parser, translator) = notation.cfg();
+            let input_tokens = parser.parse(input);
+            let translated_tokens = translator.translate(&input_tokens);
 
-    let on_textarea_blur = {
-        let invalid_key = invalid_key.clone();
-        let keyboard = keyboard.clone();
-        Callback::from(move |_| {
+            let str = translated_tokens
+                .into_iter()
+                .map(|token| token.value)
+                .collect::<String>();
+
+            IString::from(str)
+        });
+
+    let on_textarea_blur = use_callback(
+        (invalid_key.clone(), keyboard.clone()),
+        |_, (invalid_key, keyboard)| {
             invalid_key.set(IString::default());
             keyboard.dispatch(KeyboardAction::Reset);
-        })
-    };
+        },
+    );
 
-    let on_textarea_keydown = {
-        let keyboard = keyboard.clone();
-        let invalid_key = invalid_key.clone();
-        use_callback((), move |event: KeyboardEvent, ()| {
+    let on_textarea_keydown = use_callback(
+        (keyboard.clone(), invalid_key.clone()),
+        move |event: KeyboardEvent, (keyboard, invalid_key)| {
             let (ignored_keys, invalid_keys) = &*keys;
             invalid_key.set(IString::default());
 
-            let event_key = event.key();
-            let key = event_key.as_str();
+            let key = event.key();
+            let key_str = key.as_str();
 
             if !super_pressed(&event) {
-                if !ignored_keys.contains(key) {
+                if !ignored_keys.contains(key_str) {
                     event.prevent_default();
                 }
-                keyboard.dispatch(KeyboardAction::KeyDown(key.into()));
-                if invalid_keys.contains(key) {
-                    invalid_key.set(key.into());
+                keyboard.dispatch(KeyboardAction::KeyDown(key_str.into()));
+                if invalid_keys.contains(key_str) {
+                    invalid_key.set(key_str.into());
                 }
             }
-        })
-    };
+        },
+    );
 
-    let on_textarea_keyup = {
-        let keyboard = keyboard.clone();
-        let textarea = textarea.clone();
-        use_callback((), move |event: KeyboardEvent, ()| {
+    let on_textarea_keyup = use_callback(
+        (keyboard.clone(), textarea.clone()),
+        |event: KeyboardEvent, (keyboard, textarea)| {
             keyboard.dispatch(KeyboardAction::KeyUp(event.key().into()));
 
             if let Some(dots) = keyboard.chord() {
@@ -81,15 +80,12 @@ pub fn TranslatorNode() -> Html {
                 textarea.dispatch(TextAreaAction::Insert(text.into()));
                 keyboard.dispatch(KeyboardAction::Reset);
             }
-        })
-    };
+        },
+    );
 
-    let on_textarea_input = {
-        let textarea = textarea.clone();
-        use_callback((), move |_, ()| {
-            textarea.dispatch(TextAreaAction::Validate);
-        })
-    };
+    let on_textarea_input = use_callback(textarea.clone(), |_, textarea| {
+        textarea.dispatch(TextAreaAction::Validate);
+    });
 
     html! {
         <div class="grid grid-cols-[1fr_auto_1fr] grid-rows-[50vh_2rem] gap-2">

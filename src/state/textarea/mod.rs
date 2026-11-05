@@ -5,13 +5,14 @@ use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlTextAreaElement;
 use yew::prelude::*;
 
-use crate::{
-    config::{CACHE, MAX_CHAR_COUNT},
-    core::{
-        is_braille_char,
-        node::{selection_end, selection_start},
-    },
-};
+use crate::config::CACHE;
+use crate::config::MAX_CHAR_COUNT;
+use crate::core::is_braille_char;
+use crate::core::node::set_range_text;
+use crate::core::node::set_selection_end;
+use crate::core::node::set_selection_start;
+use crate::core::node::{selection_end, selection_start};
+use crate::core::parse_braille_str;
 
 pub enum TextAreaAction {
     Insert(IString),
@@ -24,83 +25,80 @@ pub struct TextAreaState {
     pub text: IString,
 }
 
+impl Default for TextAreaState {
+    fn default() -> Self {
+        let filtered = parse_braille_str(&CACHE.input.get());
+
+        Self {
+            node_ref: NodeRef::default(),
+            text: filtered.into(),
+        }
+    }
+}
+
 impl Reducible for TextAreaState {
     type Action = TextAreaAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        let updated = match action {
-            TextAreaAction::Insert(text) => self.inserted(&text),
-            TextAreaAction::Validate => self.validated(),
-        };
-        CACHE.input.set(updated.text.to_string());
-        Rc::new(updated)
+        let textarea = self.textarea_element();
+
+        match action {
+            TextAreaAction::Insert(text) => Self::insert(&textarea, &text),
+            TextAreaAction::Validate => Self::validate(&textarea),
+        }
+
+        Rc::new(self.updated(&textarea))
     }
 }
 
 impl TextAreaState {
     pub fn new() -> Self {
-        let cached = CACHE.input.get();
+        Self::default()
+    }
+
+    fn textarea_element(&self) -> HtmlTextAreaElement {
+        self.node_ref.cast::<HtmlTextAreaElement>().unwrap_throw()
+    }
+
+    fn updated(&self, textarea: &HtmlTextAreaElement) -> Self {
+        let value = textarea.value();
+        CACHE.input.set(value.clone());
+
         Self {
-            node_ref: NodeRef::default(),
-            text: cached.into(),
+            text: value.into(),
+            node_ref: self.node_ref.clone(),
         }
     }
 
-    #[must_use]
-    fn inserted(&self, text: &str) -> Self {
-        let textarea =
-            self.node_ref.cast::<HtmlTextAreaElement>().unwrap_throw();
-
-        let start = selection_start(&textarea);
-        let end = selection_end(&textarea);
+    fn insert(textarea: &HtmlTextAreaElement, text: &str) {
+        let start = selection_start(textarea);
+        let end = selection_end(textarea);
 
         let value_len = textarea.value().chars().count();
-        let deleted = end.saturating_sub(start) as usize;
-        let max_insert_len = MAX_CHAR_COUNT.saturating_sub(value_len + deleted);
+        let deleted = (end - start) as usize;
+
+        let remaining_len = value_len - deleted;
+        let max_insert_len = MAX_CHAR_COUNT - remaining_len;
+
         let insert_text: String = text.chars().take(max_insert_len).collect();
 
-        textarea
-            .set_range_text_with_start_and_end_and_mode(
-                &insert_text,
-                start,
-                end,
-                "end",
-            )
-            .unwrap_throw();
-
-        Self {
-            text: textarea.value().into(),
-            node_ref: self.node_ref.clone(),
-        }
+        set_range_text(textarea, &insert_text, start, end, "end");
     }
 
-    #[must_use]
-    fn validated(&self) -> Self {
-        let textarea =
-            self.node_ref.cast::<HtmlTextAreaElement>().unwrap_throw();
-
-        let end = selection_end(&textarea);
+    fn validate(textarea: &HtmlTextAreaElement) {
+        let end = selection_end(textarea) as usize;
         let value = textarea.value();
 
-        let filtered: String = textarea
-            .value()
+        let caret_pos = value
             .chars()
+            .take(end.min(MAX_CHAR_COUNT))
             .filter(is_braille_char)
-            .take(MAX_CHAR_COUNT)
-            .collect();
+            .count() as u32;
 
-        let offset =
-            filtered.chars().count() as i32 - value.chars().count() as i32;
-
-        let caret_pos = (end as i32 + offset) as u32;
+        let filtered: String = parse_braille_str(&value);
 
         textarea.set_value(&filtered);
-        textarea.set_selection_start(Some(caret_pos)).unwrap_throw();
-        textarea.set_selection_end(Some(caret_pos)).unwrap_throw();
-
-        Self {
-            text: filtered.into(),
-            node_ref: self.node_ref.clone(),
-        }
+        set_selection_start(textarea, caret_pos);
+        set_selection_end(textarea, caret_pos);
     }
 }
