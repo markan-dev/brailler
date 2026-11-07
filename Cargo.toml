@@ -20,16 +20,10 @@ wasm-bindgen = "0.2"
 web-sys = {
   version = "0.3",
   features = [
-    "Clipboard",
     "DomTokenList",
-    "HtmlAnchorElement",
-    "HtmlElement",
+    "Element",
     "HtmlSelectElement",
     "MediaQueryList",
-    "Navigator",
-    "Range",
-    "Selection",
-    "Window",
   ]
 }
 yew = { version = "0.23", features = ["csr"] }
