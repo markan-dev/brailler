@@ -4,17 +4,17 @@ use yew::prelude::*;
 use yew_autoprops::autoprops;
 
 use crate::core::node::{focus, set_selection_end, set_selection_start};
-use crate::core::{TStyle, TType};
+use crate::core::{TStyle, TType, Token};
 
 #[autoprops]
 #[component]
 pub fn TokenNode(token: Token, textarea_ref: NodeRef) -> Html {
-    let onclick = use_callback(input_range, move |_, input_range| {
+    let onclick = use_callback((), move |_, ()| {
         let textarea =
             textarea_ref.cast::<HtmlTextAreaElement>().unwrap_throw();
         focus(&textarea);
-        set_selection_start(&textarea, *input_range.start() as u32);
-        set_selection_end(&textarea, *input_range.end() as u32);
+        set_selection_start(&textarea, token.position as u32);
+        set_selection_end(&textarea, (token.position + 1) as u32);
     });
 
     let class = classes!(

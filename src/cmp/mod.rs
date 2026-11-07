@@ -14,7 +14,7 @@ mod select;
 mod status_bar;
 mod textarea;
 mod theme_provider;
-mod token;
+mod token_node;
 mod translator;
 
 pub use app::*;
@@ -31,5 +31,5 @@ pub use select::*;
 pub use status_bar::*;
 pub use textarea::*;
 pub use theme_provider::*;
-pub use token::*;
+pub use token_node::*;
 pub use translator::*;
