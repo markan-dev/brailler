@@ -1,5 +1,35 @@
-mod app;
-pub mod general;
 pub mod subpages;
 
+mod app;
+mod braille_key;
+mod footer;
+mod header;
+mod keyboard_preview;
+mod main;
+mod math;
+mod nav_button;
+mod notation_provider;
+mod preview;
+mod select;
+mod status_bar;
+mod textarea;
+mod theme_provider;
+mod token;
+mod translator;
+
 pub use app::*;
+pub use braille_key::*;
+pub use footer::*;
+pub use header::*;
+pub use keyboard_preview::*;
+pub use main::*;
+pub use math::*;
+pub use nav_button::*;
+pub use notation_provider::*;
+pub use preview::*;
+pub use select::*;
+pub use status_bar::*;
+pub use textarea::*;
+pub use theme_provider::*;
+pub use token::*;
+pub use translator::*;

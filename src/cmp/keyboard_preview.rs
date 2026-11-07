@@ -1,4 +1,4 @@
-use crate::cmp::general::BrailleKey;
+use crate::cmp::BrailleKey;
 use implicit_clone::unsync::{IArray, IString};
 pub use yew::prelude::*;
 pub use yew_autoprops::autoprops;

@@ -1,5 +1,6 @@
 pub mod node;
 pub mod parser;
+pub mod translate;
 
 mod braille_char;
 mod braille_notation;

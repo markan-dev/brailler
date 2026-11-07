@@ -1,15 +1,22 @@
-use yew::prelude::*;
+use implicit_clone::ImplicitClone;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, ImplicitClone, PartialEq, Eq)]
 pub struct Token {
-    pub value: String,
+    pub position: usize,
+    pub value: char,
     pub type_: TType,
     pub style: TStyle,
 }
 
 impl Token {
-    pub const fn new(value: String, type_: TType, style: TStyle) -> Self {
+    pub const fn new(
+        position: usize,
+        value: char,
+        type_: TType,
+        style: TStyle,
+    ) -> Self {
         Self {
+            position,
             value,
             type_,
             style,
@@ -17,50 +24,42 @@ impl Token {
     }
 
     #[must_use]
-    pub fn unknown(c: char) -> Self {
+    pub const fn unknown(position: usize) -> Self {
         Self {
-            value: c.to_string(),
+            position,
+            value: '#',
             type_: TType::Unknown,
             style: TStyle::Normal,
         }
     }
 
     #[must_use]
-    pub fn paren(opened: bool, style: TStyle) -> Self {
+    pub const fn paren(position: usize, opened: bool, style: TStyle) -> Self {
         Self {
-            value: if opened { "(" } else { ")" }.into(),
+            position,
+            value: if opened { '(' } else { ')' },
             type_: TType::Parenthesis,
             style,
         }
     }
 
     #[must_use]
-    pub fn verse() -> Self {
+    pub const fn verse(position: usize) -> Self {
         Self {
-            value: "\n".into(),
+            position,
+            value: '\n',
             type_: TType::Verse,
             style: TStyle::Normal,
         }
     }
 
     #[must_use]
-    pub fn whitespace(c: char) -> Self {
+    pub const fn whitespace(position: usize, value: char) -> Self {
         Self {
-            value: c.to_string(),
+            position,
+            value,
             type_: TType::Whitespace,
             style: TStyle::Normal,
-        }
-    }
-
-    pub fn into_html(self) -> Html {
-        let err = classes!("text-red-600", "dark:text-red-400");
-
-        match self.type_ {
-            TType::Unknown => html! { <span class={err}>{ "#" }</span> },
-            _ => match self.style {
-                TStyle::Normal => html! { <span>{ self.value }</span> },
-                TStyle::Italic => html! { <i>{ self.value }</i> },
-            },
         }
     }
 }

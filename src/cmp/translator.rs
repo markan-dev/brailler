@@ -1,20 +1,19 @@
 use std::collections::HashSet;
 
+use implicit_clone::unsync::IArray;
 use implicit_clone::unsync::IString;
 use yew::prelude::*;
 
-use crate::cmp::general::{
-    KeyboardPreview, Preview, StatusBar, TextArea, use_notation,
-};
+use crate::cmp::{KeyboardPreview, Preview, StatusBar, TextArea, use_notation};
 use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
+use crate::core::braille_char;
 use crate::core::node::super_pressed;
-use crate::core::{Token, braille_char};
 use crate::state::{
     KeyboardAction, KeyboardState, TextAreaAction, TextAreaState,
 };
 
 #[component]
-pub fn TranslatorNode() -> Html {
+pub fn Translator() -> Html {
     let notation = use_notation().unwrap();
     let invalid_key = use_state(IString::default);
     let textarea = use_reducer(TextAreaState::new);
@@ -30,8 +29,8 @@ pub fn TranslatorNode() -> Html {
     let output =
         use_memo((textarea.text.clone(), *notation), |(input, notation)| {
             let parser = notation.parser();
-            let tokens = parser.parse_boxed(input);
-            tokens.into_iter().map(Token::into_html).collect::<Html>()
+            let tokens = (parser)(input);
+            tokens.into_iter().collect::<IArray<_>>()
         });
 
     let on_textarea_blur = use_callback(
@@ -93,7 +92,7 @@ pub fn TranslatorNode() -> Html {
                 error={!invalid_key.is_empty()}
             />
             <KeyboardPreview keys={keyboard.pressed_keys()} />
-            <Preview>{ &*output }</Preview>
+            <Preview tokens={&*output} textarea_ref={&textarea.node_ref} />
             <StatusBar
                 invalid_key={&*invalid_key}
                 pressed_key_count={keyboard.pressed_key_count()}

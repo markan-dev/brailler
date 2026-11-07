@@ -1,6 +1,6 @@
 use yew::prelude::*;
 
-use crate::cmp::general::{NavButton, use_theme};
+use crate::cmp::{NavButton, use_theme};
 use crate::config::{HOST_PATHNAME, LOGO_URL, NAV_LINKS};
 
 #[component]

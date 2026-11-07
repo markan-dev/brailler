@@ -1,13 +1,13 @@
 use yew::prelude::*;
 
-use crate::cmp::general::{NotationProvider, TranslatorNode};
+use crate::cmp::{NotationProvider, Translator};
 
 #[component]
 pub fn Home() -> Html {
     html! {
         <NotationProvider>
             <h1 class="text-5xl text-center py-10">{ "Brailler" }</h1>
-            <TranslatorNode />
+            <Translator />
         </NotationProvider>
     }
 }
