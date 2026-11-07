@@ -27,9 +27,8 @@ pub fn TokenNode(token: Token, textarea_ref: NodeRef) -> Html {
             TStyle::Normal => "",
             TStyle::Italic => "italic",
         },
-        "hover:bg-blue-600",
-        "dark:hover:bg-blue-400",
-        "hover:text-gray-100",
+        "hover:bg-gray-300/60",
+        "dark:hover:bg-gray-700/60",
     );
 
     html! { <span {class} {onclick}>{ token.value }</span> }
