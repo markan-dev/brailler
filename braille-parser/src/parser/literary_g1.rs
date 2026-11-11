@@ -1,5 +1,5 @@
-use crate::core::translate::{digit, letter, punct, upper_letter};
-use crate::core::{TStyle, TType, TValue, Token};
+use crate::token::{TStyle, TType, TValue, Token};
+use crate::translate::{digit, letter, punct, upper_letter};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 enum State {
@@ -16,6 +16,7 @@ impl State {
     fn translate(self, ch: char) -> Option<TValue> {
         let sets = match self {
             Self::Normal => vec![letter, punct],
+
             Self::Number => vec![digit, punct],
             Self::CapitalNext => vec![upper_letter as _],
             Self::CapsLock => vec![upper_letter, punct],

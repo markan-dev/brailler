@@ -1,17 +1,20 @@
+use std::rc::Rc;
+
+use braille_parser::token::{TStyle, TType, Token};
 use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlTextAreaElement;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
 use crate::core::node::{focus, set_selection_end, set_selection_start};
-use crate::core::{TStyle, TType, Token};
 
 #[autoprops]
 #[component]
-pub fn TokenNode(token: Token, textarea_ref: NodeRef) -> Html {
+pub fn TokenNode(token: Rc<Token>, textarea_ref: NodeRef) -> Html {
     let onclick = if token.type_ == TType::Whitespace {
         Callback::from(|_| {})
     } else {
+        let token = token.clone();
         Callback::from(move |_| {
             let textarea =
                 textarea_ref.cast::<HtmlTextAreaElement>().unwrap_throw();
@@ -29,5 +32,5 @@ pub fn TokenNode(token: Token, textarea_ref: NodeRef) -> Html {
         (token.style == TStyle::Italic).then_some("italic"),
     );
 
-    html! { <span {class} {onclick}>{ token.value }</span> }
+    html! { <span {class} {onclick}>{ token.value.to_string() }</span> }
 }

@@ -1,10 +1,10 @@
 use std::borrow::Cow;
 
-use implicit_clone::ImplicitClone;
+use crate::token::{TStyle, TType};
 
 pub type TValue = Cow<'static, str>;
 
-#[derive(Debug, Clone, ImplicitClone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Token {
     pub position: usize,
     pub value: TValue,
@@ -46,20 +46,4 @@ impl Token {
         };
         Self::new(position, value, TType::Whitespace, TStyle::Normal)
     }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum TType {
-    Letter,
-    Number,
-    Parenthesis,
-    Whitespace,
-    Unknown,
-}
-
-#[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
-pub enum TStyle {
-    #[default]
-    Normal,
-    Italic,
 }

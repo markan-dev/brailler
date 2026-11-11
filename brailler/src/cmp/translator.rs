@@ -1,11 +1,12 @@
 use std::collections::HashSet;
+use std::rc::Rc;
 
+use braille_parser::braille_char;
 use implicit_clone::unsync::{IArray, IString};
 use yew::prelude::*;
 
 use crate::cmp::{KeyboardPreview, Preview, StatusBar, TextArea, use_notation};
 use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
-use crate::core::braille_char;
 use crate::core::node::super_pressed;
 use crate::state::{
     KeyboardAction,
@@ -30,7 +31,7 @@ pub fn Translator() -> Html {
 
     let output =
         use_memo((textarea.text.clone(), *notation), |(input, notation)| {
-            notation.parse(input).collect::<IArray<_>>()
+            notation.parse(input).map(Rc::from).collect::<IArray<_>>()
         });
 
     let on_textarea_blur = use_callback(
@@ -68,7 +69,7 @@ pub fn Translator() -> Html {
             keyboard.dispatch(KeyboardAction::KeyUp(event.key().into()));
 
             if let Some(dots) = keyboard.chord() {
-                let text = braille_char(dots).to_string();
+                let text = braille_char::from_dots(dots).to_string();
                 textarea.dispatch(TextAreaAction::Insert(text.into()));
                 keyboard.dispatch(KeyboardAction::Reset);
             }

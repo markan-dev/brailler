@@ -1,13 +1,12 @@
-use serde::{Deserialize, Serialize};
-use strum::{Display, EnumIter, EnumString};
-
-use crate::core::Token;
-use crate::core::parser::{
+use braille_parser::parser::{
     parse_chemical,
     parse_literary_g1,
     parse_literary_g2,
     parse_mathematical,
 };
+use braille_parser::token::Token;
+use serde::{Deserialize, Serialize};
+use strum::{Display, EnumIter, EnumString};
 
 #[derive(
     Clone,

@@ -52,10 +52,6 @@ pub const NAV_LINKS: [(&str, &str); 1] =
 
 pub const HOST_PATHNAME: &str = "/brailler";
 
-pub const BRAILLE_ASCII_POSITION: u32 = 0x2800;
-pub const BRAILLE_ASCII_END: u32 = BRAILLE_ASCII_POSITION + 64;
-pub const BRAILLE_DOT_COUNT: usize = 6;
-
 pub static CACHE: Cache = Cache {
     notation: CacheEntry::new("notation"),
     theme: CacheEntry::new("theme"),

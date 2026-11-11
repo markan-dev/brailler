@@ -1,6 +1,6 @@
-use crate::core::{TStyle, TType, Token};
+use crate::token::{TStyle, TType, Token};
 
-pub fn parse_chemical(input: &str) -> impl Iterator<Item = Token> {
+pub fn parse_mathematical(input: &str) -> impl Iterator<Item = Token> {
     input
         .chars()
         .map(String::from)

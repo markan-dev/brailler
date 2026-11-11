@@ -1,0 +1,33 @@
+[package]
+name = "brailler"
+version = "0.1.0"
+edition.workspace = true
+description = "Braille translator"
+readme.workspace = true
+repository.workspace = true
+license.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+braille-parser.path = "../braille-parser"
+gloo.workspace = true
+implicit-clone.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+strum = { workspace = true, features = ["derive"] }
+wasm-bindgen.workspace = true
+web-sys = {
+  workspace = true,
+  features = [
+    "DomTokenList",
+    "Element",
+    "HtmlSelectElement",
+    "MediaQueryList",
+  ]
+}
+yew = { workspace = true, features = ["csr"] }
+yew-autoprops.workspace = true
+
+[lints]
+workspace = true

@@ -1,18 +1,27 @@
 use std::rc::Rc;
 
+use braille_parser::braille_char;
 use implicit_clone::unsync::IString;
 use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlTextAreaElement;
 use yew::prelude::*;
 
-use crate::config::CACHE;
-use crate::config::MAX_CHAR_COUNT;
-use crate::core::is_braille_char;
-use crate::core::node::set_range_text;
-use crate::core::node::set_selection_end;
-use crate::core::node::set_selection_start;
-use crate::core::node::{selection_end, selection_start};
-use crate::core::parse_braille_str;
+use crate::config::{CACHE, MAX_CHAR_COUNT};
+use crate::core::node::{
+    selection_end,
+    selection_start,
+    set_range_text,
+    set_selection_end,
+    set_selection_start,
+};
+
+pub fn validate_value(input: &str) -> String {
+    input
+        .chars()
+        .filter(braille_char::is_valid)
+        .take(MAX_CHAR_COUNT)
+        .collect()
+}
 
 pub enum TextAreaAction {
     Insert(IString),
@@ -27,7 +36,7 @@ pub struct TextAreaState {
 
 impl Default for TextAreaState {
     fn default() -> Self {
-        let filtered = parse_braille_str(&CACHE.input.get());
+        let filtered = validate_value(&CACHE.input.get());
 
         Self {
             node_ref: NodeRef::default(),
@@ -91,11 +100,11 @@ impl TextAreaState {
 
         let caret_pos = value
             .chars()
+            .filter(braille_char::is_valid)
             .take(end.min(MAX_CHAR_COUNT))
-            .filter(is_braille_char)
             .count() as u32;
 
-        let filtered: String = parse_braille_str(&value);
+        let filtered = validate_value(&value);
 
         textarea.set_value(&filtered);
         set_selection_start(textarea, caret_pos);

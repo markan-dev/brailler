@@ -1,13 +1,16 @@
+use std::rc::Rc;
+
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
-use crate::{cmp::TokenNode, core::Token};
+use braille_parser::token::Token;
 
+use crate::cmp::TokenNode;
 
 #[autoprops]
 #[component]
-pub fn Preview(#[prop_or_default] tokens: IArray<Token>, textarea_ref: NodeRef) -> Html {
+pub fn Preview(#[prop_or_default] tokens: IArray<Rc<Token>>, textarea_ref: NodeRef) -> Html {
     html! {
         <pre
             tabindex="-1"

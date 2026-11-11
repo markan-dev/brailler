@@ -1,4 +1,4 @@
-use crate::core::{TStyle, TType, Token};
+use crate::token::{TStyle, TType, Token};
 
 pub fn parse_literary_g2(input: &str) -> impl Iterator<Item = Token> {
     input

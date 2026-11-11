@@ -1,4 +1,4 @@
-use crate::core::TValue;
+use crate::token::TValue;
 
 #[must_use]
 pub fn digit(ch: char) -> Option<TValue> {
