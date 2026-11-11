@@ -1,6 +1,6 @@
 use crate::token::{TStyle, TType, Token};
 
-pub fn parse_literary_g2(input: &str) -> impl Iterator<Item = Token> {
+pub fn parse(input: &str) -> impl Iterator<Item = Token> {
     input
         .chars()
         .map(String::from)

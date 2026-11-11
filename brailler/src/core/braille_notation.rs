@@ -1,8 +1,8 @@
 use braille_parser::parser::{
-    parse_chemical,
-    parse_literary_g1,
-    parse_literary_g2,
-    parse_mathematical,
+    chemical,
+    literary_g1,
+    literary_g2,
+    mathematical,
 };
 use braille_parser::token::Token;
 use serde::{Deserialize, Serialize};
@@ -34,10 +34,10 @@ pub enum BrailleNotation {
 impl BrailleNotation {
     pub fn parse(self, input: &str) -> Box<dyn Iterator<Item = Token> + '_> {
         match self {
-            Self::LiteraryG1 => Box::new(parse_literary_g1(input)),
-            Self::LiteraryG2 => Box::new(parse_literary_g2(input)),
-            Self::Mathematical => Box::new(parse_mathematical(input)),
-            Self::Chemical => Box::new(parse_chemical(input)),
+            Self::LiteraryG1 => Box::new(literary_g1::parse(input)),
+            Self::LiteraryG2 => Box::new(literary_g2::parse(input)),
+            Self::Mathematical => Box::new(mathematical::parse(input)),
+            Self::Chemical => Box::new(chemical::parse(input)),
         }
     }
 }
