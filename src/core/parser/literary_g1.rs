@@ -1,5 +1,5 @@
 use crate::core::translate::{digit, letter, punct, upper_letter};
-use crate::core::{TStyle, TType, Token};
+use crate::core::{TStyle, TType, TValue, Token};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 enum State {
@@ -13,7 +13,7 @@ enum State {
 
 impl State {
     #[must_use]
-    fn translate(self, ch: char) -> Option<char> {
+    fn translate(self, ch: char) -> Option<TValue> {
         let sets = match self {
             Self::Normal => vec![letter, punct],
             Self::Number => vec![digit, punct],
@@ -29,7 +29,7 @@ impl From<State> for TType {
     fn from(value: State) -> Self {
         match value {
             State::Number => Self::Number,
-            _ => Self::Word,
+            _ => Self::Letter,
         }
     }
 }
@@ -41,20 +41,17 @@ pub struct LiteraryG1ParserContext {
     paren: bool,
 }
 
-pub fn parse_literary_g1(input: &str) -> Vec<Token> {
+pub fn parse_literary_g1(input: &str) -> impl Iterator<Item = Token> {
     input
         .chars()
         .enumerate()
         .scan(LiteraryG1ParserContext::default(), |ctx, (i, ch)| {
             match (ctx.state, ch) {
                 (state, ch @ (' ' | '\n')) => {
-                    let token = match state {
-                        State::Verse => Token::verse(i),
-                        _ => Token::whitespace(i, ch),
-                    };
+                    let ch = if state == State::Verse { '\n' } else { ch };
                     ctx.state = State::Normal;
                     ctx.style = TStyle::Normal;
-                    Some(Some(token))
+                    Some(Some(Token::whitespace(i, ch)))
                 }
                 (_, '⠜') => {
                     ctx.state = State::Verse;
@@ -83,7 +80,7 @@ pub fn parse_literary_g1(input: &str) -> Vec<Token> {
                 _ => {
                     let token = ctx.state.translate(ch).map_or_else(
                         || Token::unknown(i),
-                        |ch| Token::new(i, ch, ctx.state.into(), ctx.style),
+                        |val| Token::new(i, val, ctx.state.into(), ctx.style),
                     );
                     if ctx.state == State::CapitalNext {
                         ctx.state = State::Normal;
@@ -93,5 +90,4 @@ pub fn parse_literary_g1(input: &str) -> Vec<Token> {
             }
         })
         .flatten()
-        .collect()
 }

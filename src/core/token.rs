@@ -1,76 +1,58 @@
+use std::borrow::Cow;
+
 use implicit_clone::ImplicitClone;
 
-#[derive(Debug, Clone, Default, ImplicitClone, PartialEq, Eq)]
+pub type TValue = Cow<'static, str>;
+
+#[derive(Debug, Clone, ImplicitClone, PartialEq, Eq)]
 pub struct Token {
     pub position: usize,
-    pub value: char,
+    pub value: TValue,
     pub type_: TType,
     pub style: TStyle,
 }
 
 impl Token {
-    pub const fn new(
+    pub fn new(
         position: usize,
-        value: char,
+        value: impl Into<TValue>,
         type_: TType,
         style: TStyle,
     ) -> Self {
         Self {
             position,
-            value,
+            value: value.into(),
             type_,
             style,
         }
     }
 
     #[must_use]
-    pub const fn unknown(position: usize) -> Self {
-        Self {
-            position,
-            value: '#',
-            type_: TType::Unknown,
-            style: TStyle::Normal,
-        }
+    pub fn unknown(position: usize) -> Self {
+        Self::new(position, "#", TType::Unknown, TStyle::Normal)
     }
 
     #[must_use]
-    pub const fn paren(position: usize, opened: bool, style: TStyle) -> Self {
-        Self {
-            position,
-            value: if opened { '(' } else { ')' },
-            type_: TType::Parenthesis,
-            style,
-        }
+    pub fn paren(position: usize, opened: bool, style: TStyle) -> Self {
+        let value = if opened { "(" } else { ")" };
+        Self::new(position, value, TType::Parenthesis, style)
     }
 
     #[must_use]
-    pub const fn verse(position: usize) -> Self {
-        Self {
-            position,
-            value: '\n',
-            type_: TType::Verse,
-            style: TStyle::Normal,
-        }
-    }
-
-    #[must_use]
-    pub const fn whitespace(position: usize, value: char) -> Self {
-        Self {
-            position,
-            value,
-            type_: TType::Whitespace,
-            style: TStyle::Normal,
-        }
+    pub fn whitespace(position: usize, ch: char) -> Self {
+        let value = match ch {
+            '\n' => "\n",
+            _ => " ",
+        };
+        Self::new(position, value, TType::Whitespace, TStyle::Normal)
     }
 }
 
-#[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TType {
-    #[default]
-    Word,
+    Letter,
     Number,
     Parenthesis,
-    Verse,
     Whitespace,
     Unknown,
 }

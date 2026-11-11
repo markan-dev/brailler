@@ -1,9 +1,9 @@
 use crate::core::{TStyle, TType, Token};
 
-pub fn parse_chemical(input: &str) -> Vec<Token> {
+pub fn parse_chemical(input: &str) -> impl Iterator<Item = Token> {
     input
         .chars()
+        .map(String::from)
         .enumerate()
-        .map(|(i, ch)| Token::new(i, ch, TType::Word, TStyle::Normal))
-        .collect()
+        .map(|(i, value)| Token::new(i, value, TType::Letter, TStyle::Normal))
 }

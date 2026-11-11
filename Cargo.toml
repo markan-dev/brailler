@@ -11,7 +11,6 @@ categories = ["braille", "tools"]
 
 [dependencies]
 gloo = "0.12"
-im = "15.1"
 implicit-clone = "0.6"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

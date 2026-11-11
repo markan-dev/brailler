@@ -1,7 +1,6 @@
 use std::collections::HashSet;
 
-use implicit_clone::unsync::IArray;
-use implicit_clone::unsync::IString;
+use implicit_clone::unsync::{IArray, IString};
 use yew::prelude::*;
 
 use crate::cmp::{KeyboardPreview, Preview, StatusBar, TextArea, use_notation};
@@ -9,7 +8,10 @@ use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
 use crate::core::braille_char;
 use crate::core::node::super_pressed;
 use crate::state::{
-    KeyboardAction, KeyboardState, TextAreaAction, TextAreaState,
+    KeyboardAction,
+    KeyboardState,
+    TextAreaAction,
+    TextAreaState,
 };
 
 #[component]
@@ -28,9 +30,7 @@ pub fn Translator() -> Html {
 
     let output =
         use_memo((textarea.text.clone(), *notation), |(input, notation)| {
-            let parser = notation.parser();
-            let tokens = (parser)(input);
-            tokens.into_iter().collect::<IArray<_>>()
+            notation.parse(input).collect::<IArray<_>>()
         });
 
     let on_textarea_blur = use_callback(
