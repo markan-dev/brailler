@@ -3,9 +3,7 @@ resolver = "3"
 members = ["braille-parser", "brailler"]
 
 [workspace.package]
-version = "0.1.0"
 edition = "2024"
-description = "Braille translator"
 readme = "README.md"
 repository = "codeberg.org/markan/brailler"
 license = "MIT"
