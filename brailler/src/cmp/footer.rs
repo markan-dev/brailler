@@ -4,32 +4,20 @@ use yew::prelude::*;
 pub fn Footer() -> Html {
     html! {
         <footer
-            class="w-full bg-gray-200 dark:bg-gray-950 text-gray-700 dark:text-gray-300"
+            class="w-full bg-gray-200 dark:bg-gray-950 text-gray-700 dark:text-gray-300 px-4 py-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm"
         >
-            <div
-                class="max-w-3xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-center gap-1 text-sm text-center"
+            <strong>{ "Marek Kandulski" }</strong>
+            <span>{ "·" }</span>
+            <a
+                href="https://matrix.to/#/@supersas:matrix.org"
+                class="hover:underline"
             >
-                <span>
-                    { "Author: " }
-                    <strong class="whitespace-nowrap">
-                        { "Marek Kandulski" }
-                    </strong>
-                </span>
-                <span class="p-2 text-gray-400 text-lg">{ "·" }</span>
-                <a
-                    href="https://matrix.to/#/@supersas:matrix.org"
-                    class="p-2 rounded hover:underline"
-                >
-                    { "Matrix" }
-                </a>
-                <span class="text-gray-400 text-lg">{ "·" }</span>
-                <a
-                    href="https://codeberg.org/markan"
-                    class="p-2 rounded hover:underline"
-                >
-                    { "Codeberg" }
-                </a>
-            </div>
+                { "Matrix" }
+            </a>
+            <span>{ "·" }</span>
+            <a href="https://codeberg.org/markan" class="hover:underline">
+                { "Codeberg" }
+            </a>
         </footer>
     }
 }

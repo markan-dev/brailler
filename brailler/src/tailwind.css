@@ -14,5 +14,10 @@
 
 @font-face {
 	font-family: "JetBrains";
-	src: url("assets/fonts/JetBrains.ttf");
+	src: url("assets/fonts/JetBrainsMonoNerdFont.ttf");
+}
+
+@font-face {
+	font-family: "JetBrainsNL";
+	src: url("assets/fonts/JetBrainsMonoNerdFontNL.ttf");
 }
