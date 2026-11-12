@@ -4,12 +4,16 @@ use yew_autoprops::autoprops;
 
 #[autoprops]
 #[component]
-pub fn BrailleKey(name: IString, pressed: bool) -> Html {
+pub fn BrailleKey(
+    name: IString,
+    pressed: bool,
+    set_state: Callback<bool>,
+) -> Html {
     let class = classes!(
         if pressed {
             "bg-blue-600 dark:bg-blue-400 border-blue-600 dark:border-blue-400 text-gray-100 dark:text-gray-900"
         } else {
-            "border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800"
+            "border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 hover:border-blue-600 hover:dark:border-blue-400"
         },
         "font-semibold",
         "rounded-lg",
@@ -23,5 +27,9 @@ pub fn BrailleKey(name: IString, pressed: bool) -> Html {
         "border",
     );
 
-    html! { <div {class}>{ name.to_uppercase() }</div> }
+    let onclick = Callback::from(move |_| set_state.emit(!pressed));
+
+    html! {
+        <button tabindex="-1" {class} {onclick}>{ name.to_uppercase() }</button>
+    }
 }

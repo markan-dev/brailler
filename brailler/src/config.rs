@@ -1,8 +1,9 @@
-use crate::core::{Cache, CacheEntry};
+use braille_parser::braille_char::BRAILLE_DOT_COUNT;
 
 pub const SUPER_MODIFIERS: [&str; 2] = ["Meta", "Control"];
 
-pub const BRAILLE_KEY_NAMES: [&str; 6] = ["f", "d", "s", "j", "k", "l"];
+pub const BRAILLE_KEY_NAMES: [&str; BRAILLE_DOT_COUNT] =
+    ["f", "d", "s", "j", "k", "l"];
 
 pub const IGNORED_KEYS: [&str; 31] = [
     " ",
@@ -48,12 +49,6 @@ pub const MAX_CHAR_COUNT: usize = 3000;
 pub const LOGO_URL: &str = "assets/img/icon.png";
 
 pub const NAV_LINKS: [(&str, &str); 1] =
-    [("Repozytorium", "https://codeberg.org/markan/brailler")];
+    [("Codeberg", "https://codeberg.org/markan/brailler")];
 
 pub const HOST_PATHNAME: &str = "/brailler";
-
-pub static CACHE: Cache = Cache {
-    notation: CacheEntry::new("notation"),
-    theme: CacheEntry::new("theme"),
-    input: CacheEntry::new("input"),
-};

@@ -1,12 +1,13 @@
 use std::rc::Rc;
 
 use braille_parser::braille_char;
+use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::IString;
 use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlTextAreaElement;
 use yew::prelude::*;
 
-use crate::config::{CACHE, MAX_CHAR_COUNT};
+use crate::config::MAX_CHAR_COUNT;
 use crate::core::node::{
     selection_end,
     selection_start,
@@ -23,6 +24,36 @@ pub fn validate_value(input: &str) -> String {
         .collect()
 }
 
+#[hook]
+pub fn use_textarea(input: &str) -> UseTextAreaHandle {
+    UseTextAreaHandle {
+        inner: use_reducer_eq(|| TextAreaState::new(input)),
+    }
+}
+
+#[derive(Clone, PartialEq, ImplicitClone)]
+pub struct UseTextAreaHandle {
+    inner: UseReducerHandle<TextAreaState>,
+}
+
+impl UseTextAreaHandle {
+    pub fn insert(&self, text: &str) {
+        self.inner.dispatch(TextAreaAction::Insert(text.into()));
+    }
+
+    pub fn validate(&self) {
+        self.inner.dispatch(TextAreaAction::Validate);
+    }
+
+    pub fn value(&self) -> IString {
+        self.inner.value.clone()
+    }
+
+    pub fn node_ref(&self) -> &NodeRef {
+        &self.inner.node_ref
+    }
+}
+
 pub enum TextAreaAction {
     Insert(IString),
     Validate,
@@ -31,18 +62,7 @@ pub enum TextAreaAction {
 #[derive(Clone, PartialEq)]
 pub struct TextAreaState {
     pub node_ref: NodeRef,
-    pub text: IString,
-}
-
-impl Default for TextAreaState {
-    fn default() -> Self {
-        let filtered = validate_value(&CACHE.input.get());
-
-        Self {
-            node_ref: NodeRef::default(),
-            text: filtered.into(),
-        }
-    }
+    pub value: IString,
 }
 
 impl Reducible for TextAreaState {
@@ -61,8 +81,11 @@ impl Reducible for TextAreaState {
 }
 
 impl TextAreaState {
-    pub fn new() -> Self {
-        Self::default()
+    pub fn new(value: &str) -> Self {
+        Self {
+            node_ref: NodeRef::default(),
+            value: validate_value(value).into(),
+        }
     }
 
     fn textarea_element(&self) -> HtmlTextAreaElement {
@@ -71,10 +94,9 @@ impl TextAreaState {
 
     fn updated(&self, textarea: &HtmlTextAreaElement) -> Self {
         let value = textarea.value();
-        CACHE.input.set(value.clone());
 
         Self {
-            text: value.into(),
+            value: value.into(),
             node_ref: self.node_ref.clone(),
         }
     }

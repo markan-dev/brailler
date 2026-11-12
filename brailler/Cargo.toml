@@ -12,7 +12,6 @@ categories.workspace = true
 [dependencies]
 auto_enums.workspace = true
 braille-parser.path = "../braille-parser"
-gloo.workspace = true
 implicit-clone.workspace = true
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
@@ -29,6 +28,7 @@ web-sys = {
 }
 yew = { workspace = true, features = ["csr"] }
 yew-autoprops.workspace = true
+yew-hooks.workspace = true
 
 [lints]
 workspace = true

@@ -12,7 +12,6 @@ categories = ["braille", "tools"]
 
 [workspace.dependencies]
 auto_enums = "0.8"
-gloo = "0.12"
 implicit-clone = "0.6"
 serde = "1.0"
 serde_json = "1.0"
@@ -21,6 +20,7 @@ wasm-bindgen = "0.2"
 web-sys = "0.3"
 yew = "0.23"
 yew-autoprops = "0.5"
+yew-hooks = "0.6"
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
@@ -45,3 +45,9 @@ suspicious = { level = "warn", priority = -1 }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+codegen-units = 1

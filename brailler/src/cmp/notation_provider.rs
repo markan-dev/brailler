@@ -1,26 +1,27 @@
-use crate::{config::CACHE, core::BrailleNotation};
 use yew::prelude::*;
 use yew_autoprops::autoprops;
+use yew_hooks::use_local_storage;
+
+use crate::core::BrailleNotation;
+
+type NotationHandle = UseStateHandle<BrailleNotation>;
 
 #[hook]
-pub fn use_notation() -> Option<UseStateHandle<BrailleNotation>> {
-    use_context::<UseStateHandle<BrailleNotation>>()
+pub fn use_notation() -> Option<NotationHandle> {
+    use_context::<NotationHandle>()
 }
 
 #[autoprops]
 #[component]
 pub fn NotationProvider(#[prop_or_default] children: Html) -> Html {
-    let notation = use_state(|| CACHE.notation.get());
+    let storage = use_local_storage::<BrailleNotation>("notation".to_string());
+    let notation = use_state(|| storage.unwrap_or_default());
 
-    {
-        use_effect_with(*notation, move |&notation| {
-            CACHE.notation.set(notation);
-        });
-    }
+    use_effect_with(notation.clone(), move |notation| storage.set(**notation));
 
     html! {
-        <ContextProvider<UseStateHandle<BrailleNotation>> context={notation}>
+        <ContextProvider<NotationHandle> context={notation}>
             { children }
-        </ContextProvider<UseStateHandle<BrailleNotation>>>
+        </ContextProvider<NotationHandle>>
     }
 }

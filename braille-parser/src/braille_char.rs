@@ -1,6 +1,6 @@
+pub const BRAILLE_DOT_COUNT: usize = 6;
 const BRAILLE_ASCII_POSITION: u32 = 0x2800;
 const BRAILLE_ASCII_END: u32 = BRAILLE_ASCII_POSITION + 64;
-const BRAILLE_DOT_COUNT: usize = 6;
 
 #[must_use]
 #[allow(clippy::trivially_copy_pass_by_ref)]

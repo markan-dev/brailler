@@ -1,103 +1,91 @@
-use std::rc::Rc;
+use std::iter::repeat_with;
 
+use braille_parser::braille_char::{self, BRAILLE_DOT_COUNT};
 use implicit_clone::ImplicitClone;
-use implicit_clone::unsync::{IArray, IMap, IString};
+use implicit_clone::unsync::IString;
 use yew::prelude::*;
+use yew_hooks::{UseMapHandle, use_map};
 
 use crate::config::BRAILLE_KEY_NAMES;
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, ImplicitClone, Debug)]
-pub enum KeyState {
+pub enum Key {
     #[default]
     Reset,
     Pressed,
     Released,
 }
 
-impl KeyState {
+impl Key {
     pub fn was_pressed(self) -> bool {
         self != Self::Reset
     }
 }
 
-pub enum KeyboardAction {
-    KeyDown(IString),
-    KeyUp(IString),
-    Reset,
+#[derive(Clone, PartialEq, ImplicitClone)]
+pub struct UseBrailleKeyboardHandle {
+    map: UseMapHandle<&'static str, Key>,
 }
 
-#[derive(Clone, PartialEq, Eq)]
-pub struct KeyboardState {
-    pub keys: IMap<IString, KeyState>,
-}
-
-impl Default for KeyboardState {
-    fn default() -> Self {
-        let keys = BRAILLE_KEY_NAMES
-            .iter()
-            .copied()
-            .map(|k| (IString::from(k), KeyState::default()))
-            .collect();
-
-        Self { keys }
+#[hook]
+pub fn use_braille_keyboard() -> UseBrailleKeyboardHandle {
+    UseBrailleKeyboardHandle {
+        map: use_map(
+            BRAILLE_KEY_NAMES
+                .into_iter()
+                .zip(repeat_with(Key::default))
+                .collect(),
+        ),
     }
 }
 
-impl KeyboardState {
-    pub fn new() -> Self {
-        Self::default()
+impl UseBrailleKeyboardHandle {
+    fn set_key(&self, key: &str, state: Key) {
+        if let Some(key) = BRAILLE_KEY_NAMES.iter().find(|&&k| k == key) {
+            self.map.update(key, state);
+        }
     }
 
-    pub fn pressed_keys(&self) -> IArray<(IString, bool)> {
-        self.keys
-            .iter()
-            .map(|(k, v)| (k.clone(), v.was_pressed()))
-            .collect()
+    pub fn press(&self, key: &str) {
+        self.set_key(key, Key::Pressed);
+    }
+
+    pub fn release(&self, key: &str) {
+        self.set_key(key, Key::Released);
+    }
+
+    pub fn reset(&self, key: &str) {
+        self.set_key(key, Key::Reset);
+    }
+
+    pub fn reset_all(&self) {
+        for key in BRAILLE_KEY_NAMES {
+            self.reset(key);
+        }
+    }
+
+    pub fn pressed_keys(&self) -> [(IString, bool); BRAILLE_DOT_COUNT] {
+        let map = self.map.current();
+        BRAILLE_KEY_NAMES.map(|key| (key.into(), map[key].was_pressed()))
     }
 
     pub fn pressed_key_count(&self) -> usize {
-        self.keys.values().filter(|s| s.was_pressed()).count()
+        self.map
+            .current()
+            .values()
+            .filter(|v| v.was_pressed())
+            .count()
     }
 
-    pub fn chord(&self) -> Option<IArray<bool>> {
-        let pressed = self.keys.values().any(|s| s == &KeyState::Pressed);
-        let released = self.keys.values().any(|s| s == &KeyState::Released);
+    pub fn chord(&self) -> Option<char> {
+        let map = self.map.current();
+
+        let pressed = map.values().any(|s| s == &Key::Pressed);
+        let released = map.values().any(|s| s == &Key::Released);
 
         (!pressed && released).then(|| {
-            self.keys
-                .values()
-                .map(|s| s == &KeyState::Released)
-                .collect()
+            let dots = BRAILLE_KEY_NAMES.map(|key| map[key] == Key::Released);
+            braille_char::from_dots(dots)
         })
-    }
-
-    fn map_states(&self, f: impl Fn(&IString, KeyState) -> KeyState) -> Self {
-        let keys = self
-            .keys
-            .iter()
-            .map(|(k, v)| (k.clone(), f(k, *v)))
-            .collect();
-        Self { keys }
-    }
-
-    fn with_key(&self, key: &IString, state: KeyState) -> Self {
-        self.map_states(|k, v| if k == key { state } else { v })
-    }
-}
-
-impl Reducible for KeyboardState {
-    type Action = KeyboardAction;
-
-    fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        let new = match action {
-            KeyboardAction::KeyDown(key) => {
-                self.with_key(&key, KeyState::Pressed)
-            }
-            KeyboardAction::KeyUp(key) => {
-                self.with_key(&key, KeyState::Released)
-            }
-            KeyboardAction::Reset => self.map_states(|_, _| KeyState::Reset),
-        };
-        Rc::new(new)
     }
 }

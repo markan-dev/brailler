@@ -1,6 +1,6 @@
 # TO-DO
 
-- update showcase
 - responsive UI
+- update showcase
 - parsers
 - .brf export

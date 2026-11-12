@@ -1,21 +1,19 @@
 use yew::prelude::*;
+use yew_hooks::use_theme;
 
-use crate::cmp::{NavButton, use_theme};
+use crate::cmp::{NavButton };
 use crate::config::{HOST_PATHNAME, LOGO_URL, NAV_LINKS};
 
 #[component]
 pub fn Header() -> Html {
     let mobile_open = use_state(|| false);
-    let theme = use_theme().unwrap();
+    let theme = use_theme("theme".to_string());
 
     let toggle_mobile = use_callback(mobile_open.clone(), |_, mobile_open| {
         mobile_open.set(!**mobile_open);
     });
 
-    let toggle_theme = use_callback(theme.clone(), |_, theme| {
-        let new_theme = theme.cycle_next();
-        theme.set(new_theme);
-    });
+    let toggle_theme = use_callback(theme.clone(), |_, theme| theme.toggle());
 
     html! {
         <header
@@ -48,7 +46,7 @@ pub fn Header() -> Html {
                 </nav>
                 <div class="flex justify-end gap-3">
                     <NavButton onclick={toggle_theme}>
-                        { theme.icon() }
+                        { if theme.is_dark() { "" } else { "" } }
                     </NavButton>
                     <NavButton class="md:hidden" onclick={&toggle_mobile}>
                         { if *mobile_open { "" } else { "󰍜" } }
