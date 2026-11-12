@@ -11,9 +11,7 @@ use crate::core::node::{focus, set_selection_end, set_selection_start};
 #[autoprops]
 #[component]
 pub fn TokenNode(token: Rc<Token>, textarea_ref: NodeRef) -> Html {
-    let onclick = if token.type_ == TType::Whitespace {
-        Callback::from(|_| {})
-    } else {
+    let onclick = (token.type_ != TType::Whitespace).then(|| {
         let token = token.clone();
         Callback::from(move |_| {
             let textarea =
@@ -22,7 +20,7 @@ pub fn TokenNode(token: Rc<Token>, textarea_ref: NodeRef) -> Html {
             set_selection_start(&textarea, token.position as u32);
             set_selection_end(&textarea, (token.position + 1) as u32);
         })
-    };
+    });
 
     let class = classes!(
         (token.type_ == TType::Unknown)
@@ -32,5 +30,10 @@ pub fn TokenNode(token: Rc<Token>, textarea_ref: NodeRef) -> Html {
         (token.style == TStyle::Italic).then_some("italic"),
     );
 
-    html! { <span {class} {onclick}>{ token.value.to_string() }</span> }
+    let value = match token.type_ {
+        TType::Unknown => "#",
+        _ => &token.value,
+    };
+
+    html! { <span {class} {onclick}>{ value }</span> }
 }

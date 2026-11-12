@@ -29,21 +29,20 @@ impl Token {
 
     #[must_use]
     pub fn unknown(position: usize) -> Self {
-        Self::new(position, "#", TType::Unknown, TStyle::Normal)
+        Self::new(position, "", TType::Unknown, TStyle::Normal)
     }
 
     #[must_use]
-    pub fn paren(position: usize, opened: bool, style: TStyle) -> Self {
-        let value = if opened { "(" } else { ")" };
+    pub fn paren(
+        position: usize,
+        value: impl Into<TValue>,
+        style: TStyle,
+    ) -> Self {
         Self::new(position, value, TType::Parenthesis, style)
     }
 
     #[must_use]
-    pub fn whitespace(position: usize, ch: char) -> Self {
-        let value = match ch {
-            '\n' => "\n",
-            _ => " ",
-        };
+    pub fn whitespace(position: usize, value: impl Into<TValue>) -> Self {
         Self::new(position, value, TType::Whitespace, TStyle::Normal)
     }
 }
