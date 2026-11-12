@@ -15,7 +15,7 @@ pub fn NavButton(
         "overflow-hidden",
         "w-9",
         "h-9",
-        "rounded-lg",
+        "rounded",
         "hover:bg-gray-300/60",
         "dark:hover:bg-gray-700/60",
     );

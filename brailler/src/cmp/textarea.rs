@@ -30,7 +30,7 @@ pub fn TextArea(
         if error {
             "border-red-600 dark:border-red-400"
         } else {
-            "border-gray-300 dark:border-gray-700 focus:border-blue-600 dark:focus:border-blue-400"
+            "border-gray-900 dark:border-gray-700 focus:border-blue-600 dark:focus:border-blue-400"
         },
         "text-3xl",
         "resize-none",
@@ -39,9 +39,9 @@ pub fn TextArea(
         "py-2",
         "bg-gray-200",
         "dark:bg-gray-800",
-        "rounded-lg",
+        "rounded",
         "shadow",
-        "border",
+        "border-2",
         "focus:outline-none",
         "scrollbar-thin",
         "relative",
@@ -66,7 +66,7 @@ pub fn TextArea(
                 autocorrect="off"
             />
             <div
-                class="text-sm absolute bottom-2 right-2 px-2 py-1 backdrop-blur rounded-lg bg-gray-200/60 dark:bg-gray-800/60 "
+                class="absolute bottom-2 right-2 px-2 py-1 backdrop-blur rounded bg-gray-200/60 dark:bg-gray-800/60"
             >
                 { char_count }
             </div>

@@ -17,18 +17,11 @@ serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 strum = { workspace = true, features = ["derive"] }
 wasm-bindgen.workspace = true
-web-sys = {
-  workspace = true,
-  features = [
-    "DomTokenList",
-    "Element",
-    "HtmlSelectElement",
-    "MediaQueryList",
-  ]
-}
+web-sys = { workspace = true, features = ["HtmlSelectElement"] }
 yew = { workspace = true, features = ["csr"] }
 yew-autoprops.workspace = true
 yew-hooks.workspace = true
+yew-router.workspace = true
 
 [lints]
 workspace = true

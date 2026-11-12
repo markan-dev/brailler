@@ -30,7 +30,7 @@ where
 
     html! {
         <select
-            class="cursor-pointer px-2 py-1 bg-gray-200 dark:bg-gray-800 font-semibold rounded-lg border border-gray-300 dark:border-gray-700 hover:border-blue-600 dark:hover:border-blue-400 focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none shadow"
+            class="cursor-pointer px-2 py-1 bg-gray-200 dark:bg-gray-800 font-semibold rounded border-2 border-gray-900 dark:border-gray-700 hover:border-blue-600 dark:hover:border-blue-400 focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none shadow"
             {onchange}
         >
             for opt in options {

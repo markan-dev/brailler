@@ -21,6 +21,7 @@ web-sys = "0.3"
 yew = "0.23"
 yew-autoprops = "0.5"
 yew-hooks = "0.6"
+yew-router = "0.20"
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }

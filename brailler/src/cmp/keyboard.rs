@@ -36,8 +36,8 @@ pub fn Keyboard(
             <button
                 {onclick}
                 tabindex="-1"
-                class="border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 rounded-lg shadow h-8 text-2xl border hover:border-blue-600 flex justify-center items-center hover:dark:border-blue-400 text-blue-600 dark:text-blue-400">
-                {""}
+                class="border-gray-900 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 rounded shadow h-8 text-3xl border-2 hover:border-blue-600 flex justify-center items-center hover:dark:border-blue-400 text-blue-600 dark:text-blue-400">
+                {""}
             </button>
         </div>
     }

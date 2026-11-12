@@ -45,10 +45,3 @@ pub const INVALID_KEYS: [&str; 28] = [
 ];
 
 pub const MAX_CHAR_COUNT: usize = 3000;
-
-pub const LOGO_URL: &str = "assets/img/icon.png";
-
-pub const NAV_LINKS: [(&str, &str); 1] =
-    [("Codeberg", "https://codeberg.org/markan/brailler")];
-
-pub const HOST_PATHNAME: &str = "/brailler";

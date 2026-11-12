@@ -13,10 +13,10 @@ pub fn BrailleKey(
         if pressed {
             "bg-blue-600 dark:bg-blue-400 border-blue-600 dark:border-blue-400 text-gray-100 dark:text-gray-900"
         } else {
-            "border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 hover:border-blue-600 hover:dark:border-blue-400"
+            "border-gray-900 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 hover:border-blue-600 hover:dark:border-blue-400"
         },
         "font-semibold",
-        "rounded-lg",
+        "rounded",
         "shadow",
         "w-8",
         "h-8",
@@ -24,7 +24,7 @@ pub fn BrailleKey(
         "justify-center",
         "items-center",
         "text-lg",
-        "border",
+        "border-2",
     );
 
     let onclick = Callback::from(move |_| set_state.emit(!pressed));

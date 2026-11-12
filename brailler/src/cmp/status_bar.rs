@@ -16,15 +16,18 @@ pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
 
     let class = classes!(
         if invalid_key.is_empty() {
-            "border border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800"
+            "bg-gray-200 dark:bg-gray-800"
         } else {
-            "bg-red-600 dark:bg-red-400 text-gray-100 dark:text-gray-900"
+            "bg-red-600 dark:bg-red-400 text-gray-900"
         },
+        "border-2",
+        "border-gray-900",
+        "dark:border-gray-700",
         "grow",
         "px-2",
         "flex",
         "items-center",
-        "rounded-lg",
+        "rounded",
         "shadow",
     );
 
