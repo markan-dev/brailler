@@ -1,8 +1,10 @@
+use auto_enums::auto_enum;
+use braille_parser::Parser;
 use braille_parser::chemical::ChemicalParser;
 use braille_parser::literary_g1::LiteraryG1Parser;
 use braille_parser::literary_g2::LiteraryG2Parser;
 use braille_parser::mathematical::MathematicalParser;
-use braille_parser::parser::{Parser, ParserWrapper};
+use braille_parser::token::Token;
 use serde::{Deserialize, Serialize};
 use strum::{Display, EnumIter, EnumString};
 
@@ -30,20 +32,13 @@ pub enum BrailleNotation {
 }
 
 impl BrailleNotation {
-    pub fn parse(self, input: &str) -> ParserWrapper<'_> {
+    #[auto_enum(Iterator)]
+    pub fn parse(self, input: &str) -> impl Iterator<Item = Token> {
         match self {
-            Self::LiteraryG1 => {
-                ParserWrapper::LiteraryG1(LiteraryG1Parser::new(input))
-            }
-            Self::LiteraryG2 => {
-                ParserWrapper::LiteraryG2(LiteraryG2Parser::new(input))
-            }
-            Self::Mathematical => {
-                ParserWrapper::Mathematical(MathematicalParser::new(input))
-            }
-            Self::Chemical => {
-                ParserWrapper::Chemical(ChemicalParser::new(input))
-            }
+            Self::LiteraryG1 => LiteraryG1Parser::new(input),
+            Self::LiteraryG2 => LiteraryG2Parser::new(input),
+            Self::Mathematical => MathematicalParser::new(input),
+            Self::Chemical => ChemicalParser::new(input),
         }
     }
 }
