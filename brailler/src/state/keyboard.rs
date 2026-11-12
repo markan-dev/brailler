@@ -77,7 +77,7 @@ impl UseBrailleKeyboardHandle {
             .count()
     }
 
-    pub fn chord(&self) -> Option<char> {
+    pub fn resolve_chord(&self) -> Option<char> {
         let map = self.map.current();
 
         let pressed = map.values().any(|s| s == &Key::Pressed);

@@ -59,7 +59,7 @@ pub fn Translator() -> Html {
     let commit = use_callback(
         (keyboard.clone(), textarea.clone()),
         |(), (keyboard, textarea)| {
-            if let Some(ch) = keyboard.chord() {
+            if let Some(ch) = keyboard.resolve_chord() {
                 textarea.insert(&ch.to_string());
                 keyboard.reset_all();
             }
