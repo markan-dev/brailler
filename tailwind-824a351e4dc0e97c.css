@@ -670,10 +670,6 @@ video {
   width: 100%;
 }
 
-.max-w-3xl {
-  max-width: 48rem;
-}
-
 .max-w-6xl {
   max-width: 72rem;
 }
@@ -734,10 +730,6 @@ video {
   justify-content: center;
 }
 
-.gap-1 {
-  gap: 0.25rem;
-}
-
 .gap-2 {
   gap: 0.5rem;
 }
@@ -765,10 +757,6 @@ video {
 .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.whitespace-nowrap {
   white-space: nowrap;
 }
 
@@ -887,16 +875,16 @@ video {
   text-align: center;
 }
 
+.font-\[JetBrainsNL\] {
+  font-family: JetBrainsNL;
+}
+
 .font-\[JetBrains\] {
   font-family: JetBrains;
 }
 
 .font-\[SimBraille\] {
   font-family: SimBraille;
-}
-
-.font-\[inherit\] {
-  font-family: inherit;
 }
 
 .text-2xl {
@@ -935,11 +923,6 @@ video {
 .text-gray-100 {
   --tw-text-opacity: 1;
   color: rgb(243 244 246 / var(--tw-text-opacity));
-}
-
-.text-gray-400 {
-  --tw-text-opacity: 1;
-  color: rgb(156 163 175 / var(--tw-text-opacity));
 }
 
 .text-gray-700 {
@@ -988,7 +971,13 @@ video {
 @font-face {
   font-family: "JetBrains";
 
-  src: url("assets/fonts/JetBrains.ttf");
+  src: url("assets/fonts/JetBrainsMonoNerdFont.ttf");
+}
+
+@font-face {
+  font-family: "JetBrainsNL";
+
+  src: url("assets/fonts/JetBrainsMonoNerdFontNL.ttf");
 }
 
 .selection\:bg-blue-500 *::-moz-selection {
