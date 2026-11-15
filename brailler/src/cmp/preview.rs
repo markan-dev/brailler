@@ -3,6 +3,7 @@ use std::rc::Rc;
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
+use yew_cmp::Box;
 
 use braille_parser::token::Token;
 
@@ -12,13 +13,12 @@ use crate::cmp::TokenNode;
 #[component]
 pub fn Preview(#[prop_or_default] tokens: IArray<Rc<Token>>, textarea_ref: NodeRef) -> Html {
     html! {
-        <pre
-            tabindex="-1"
-            class="font-[JetBrainsNL] row-span-2 text-3xl border-gray-900 dark:border-gray-700 px-3 py-2 bg-gray-200 dark:bg-gray-800 rounded shadow border-2 whitespace-pre-wrap break-word overflow-y-scroll scrollbar-thin relative"
+        <Box
+            class="font-[JetBrainsNL] row-span-2 text-2xl lg:text-3xl px-3 py-2 whitespace-pre-wrap scrollbar-thin overflow-scroll"
         >
             for (i, token) in tokens.iter().enumerate() {
                 <TokenNode key={i} {token} textarea_ref={&textarea_ref} />
             }
-        </pre>
+        </Box>
     }
 }

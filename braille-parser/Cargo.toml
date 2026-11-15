@@ -2,7 +2,7 @@
 name = "braille-parser"
 version = "0.1.0"
 edition.workspace = true
-description = "Braille parser"
+description = "Braille parsers"
 readme.workspace = true
 repository.workspace = true
 license.workspace = true

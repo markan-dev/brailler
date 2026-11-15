@@ -26,23 +26,4 @@ impl Token {
             style,
         }
     }
-
-    #[must_use]
-    pub fn unknown(position: usize) -> Self {
-        Self::new(position, "", TType::Unknown, TStyle::Normal)
-    }
-
-    #[must_use]
-    pub fn paren(
-        position: usize,
-        value: impl Into<TValue>,
-        style: TStyle,
-    ) -> Self {
-        Self::new(position, value, TType::Parenthesis, style)
-    }
-
-    #[must_use]
-    pub fn whitespace(position: usize, value: impl Into<TValue>) -> Self {
-        Self::new(position, value, TType::Whitespace, TStyle::Normal)
-    }
 }

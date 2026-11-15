@@ -2,6 +2,7 @@ use auto_enums::auto_enum;
 use braille_parser::literary_g1::LiteraryG1Parser;
 use braille_parser::token::Token;
 use braille_parser::{Parser, ParserMock};
+use implicit_clone::ImplicitClone;
 use serde::{Deserialize, Serialize};
 use strum::{Display, EnumIter, EnumString};
 
@@ -15,6 +16,7 @@ use strum::{Display, EnumIter, EnumString};
     EnumString,
     EnumIter,
     Display,
+    ImplicitClone,
 )]
 pub enum BrailleNotation {
     #[default]

@@ -3,12 +3,13 @@ use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlElement;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
+use yew_cmp::Badge;
 
 use crate::core::node::focus;
 
 #[autoprops]
 #[component]
-pub fn TextArea(
+pub fn BrailleTextArea(
     node_ref: NodeRef,
     onblur: Callback<FocusEvent>,
     oninput: Callback<InputEvent>,
@@ -28,22 +29,21 @@ pub fn TextArea(
 
     let class = classes!(
         if error {
-            "border-red-600 dark:border-red-400"
+            "border-danger"
         } else {
-            "border-gray-900 dark:border-gray-700 focus:border-blue-600 dark:focus:border-blue-400"
+            "border-muted focus:border-primary focus:border-primary"
         },
-        "text-3xl",
+        "text-2xl",
+        "lg:text-3xl",
         "resize-none",
         "font-[SimBraille]",
         "px-3",
         "py-2",
-        "bg-gray-200",
-        "dark:bg-gray-800",
-        "rounded",
+        "bg-secondary",
+        "rounded-lg",
         "shadow",
-        "border-2",
+        "border",
         "focus:outline-none",
-        "scrollbar-thin",
         "relative",
         "h-full",
         "w-full",
@@ -65,11 +65,11 @@ pub fn TextArea(
                 autocapitalize="off"
                 autocorrect="off"
             />
-            <div
-                class="absolute bottom-2 right-2 px-2 py-1 backdrop-blur rounded bg-gray-200/60 dark:bg-gray-800/60"
+            <Badge
+                class="absolute bottom-2 right-2 bg-background/60 backdrop-blur"
             >
                 { char_count }
-            </div>
+            </Badge>
         </div>
     }
 }

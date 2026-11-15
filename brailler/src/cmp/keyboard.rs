@@ -1,10 +1,11 @@
 use braille_parser::braille_char::BRAILLE_DOT_COUNT;
-use implicit_clone::unsync::{IString};
+use implicit_clone::unsync::IString;
 pub use yew::prelude::*;
 pub use yew_autoprops::autoprops;
 
-use crate::cmp::BrailleKey;
+use yew_cmp::Button;
 use crate::state::UseBrailleKeyboardHandle;
+use crate::cmp::BrailleKey;
 
 #[autoprops]
 #[component]
@@ -24,21 +25,17 @@ pub fn Keyboard(
         })
     };
 
-    let onclick = Callback::from(move |_| commit.emit(()));
+    let onclick = Callback::from(move |()| commit.emit(()));
 
     html! {
-        <div class="row-span-2 flex flex-col justify-center gap-2">
-            <div class="grid grid-flow-col grid-rows-3 grid-cols-2 place-items-center gap-2">
+        <div class="row-span-2 flex flex-col items-center justify-center gap-2 fixed bottom-0 inset-x-0 lg:static py-2 bg-background/60 backdrop-blur shadow-lg z-50 lg:shadow-none">
+            <div class="grid grid-flow-col grid-rows-3 grid-cols-4 lg:grid-cols-2 place-items-center gap-2">
                 for (name, pressed) in keys {
                     <BrailleKey key={name.as_str()} name={&name} {pressed} set_state={create_set_state(name.clone())} />
                 }
+                <Button {onclick} no_focus=true class="h-10 col-span-full w-full text-3xl row-start-3 col-start-3 lg:row-start-4 lg:col-start-1"> {""}
+                </Button>
             </div>
-            <button
-                {onclick}
-                tabindex="-1"
-                class="border-gray-900 dark:border-gray-700 bg-gray-200 dark:bg-gray-800 rounded shadow h-8 text-3xl border-2 hover:border-blue-600 flex justify-center items-center hover:dark:border-blue-400 text-blue-600 dark:text-blue-400">
-                {""}
-            </button>
         </div>
     }
 }

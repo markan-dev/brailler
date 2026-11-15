@@ -1,2 +1,9 @@
 [build]
 public_url = "/brailler"
+
+[watch]
+watch = [
+  ".",
+  "../braille-parser",
+  "../yew-cmp",
+]

@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+	:root {
+		--background: 220 20% 98%;
+	  --foreground: 220 13% 18%;
+
+	  --primary: 221 83% 53%;
+	  --secondary: 218 15% 80%;
+
+	  --muted: 220 14% 64%;
+	  --accent: 39 80% 50%;
+	  --danger: 355 75% 55%;
+	}
+
+	.dark {
+	  --background: 220 13% 18%;
+	  --foreground: 220 12% 81%;
+
+	  --primary: 207 82% 66%;
+	  --secondary: 218 13% 24%;
+
+	  --muted: 223 8% 36%;
+	  --accent: 39 67% 69%;
+	  --danger: 355 65% 65%;
+	}
+
+  body {
+    @apply bg-background text-foreground font-[JetBrains] selection:bg-primary selection:text-background;
+  }
+}
+
 @font-face {
 	font-family: "SwellBraille";
 	src: url("assets/fonts/SwellBraille.ttf");

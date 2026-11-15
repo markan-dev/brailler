@@ -1,5 +1,7 @@
 use braille_parser::braille_char::BRAILLE_DOT_COUNT;
 
+use crate::core::Route;
+
 pub const SUPER_MODIFIERS: [&str; 2] = ["Meta", "Control"];
 
 pub const BRAILLE_KEY_NAMES: [&str; BRAILLE_DOT_COUNT] =
@@ -45,3 +47,12 @@ pub const INVALID_KEYS: [&str; 28] = [
 ];
 
 pub const MAX_CHAR_COUNT: usize = 3000;
+
+pub static FOOTER_LINKS: [(&str, &str); 2] = [
+    ("Matrix", "https://matrix.to/#/@supersas:matrix.org"),
+    ("Codeberg", "https://codeberg.org/markan"),
+];
+
+pub static HEADER_LINKS: [Route; 1] = [Route::Home];
+
+pub const LOGO_PATH: &str = "assets/images/favicon.png";

@@ -1,8 +1,9 @@
 use implicit_clone::unsync::IString;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
+use yew_cmp::{Box, Select};
 
-use crate::cmp::{Select, use_notation};
+use crate::cmp::use_notation;
 use crate::core::BrailleNotation;
 
 #[autoprops]
@@ -14,33 +15,28 @@ pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
         notation.set(selected);
     });
 
-    let class = classes!(
-        if invalid_key.is_empty() {
-            "bg-gray-200 dark:bg-gray-800"
-        } else {
-            "bg-red-600 dark:bg-red-400 text-gray-900"
-        },
-        "border-2",
-        "border-gray-900",
-        "dark:border-gray-700",
-        "grow",
-        "px-2",
-        "flex",
-        "items-center",
-        "rounded",
-        "shadow",
-    );
-
     let text = if invalid_key.is_empty() {
         format!("Naciśnięto {pressed_key_count} klawiszy")
     } else {
         format!("Naciśnięto niepoprawny klawisz -> {invalid_key}")
     };
 
+    let class = classes!(
+        (!invalid_key.is_empty()).then_some("text-danger border-danger"),
+        "hidden",
+        "xl:flex",
+        "items-center",
+        "grow"
+    );
+
     html! {
-        <div class="flex gap-2">
-            <Select<BrailleNotation> value={*notation} {onchange} />
-            <div {class}>{ text }</div>
+        <div class="flex gap-2 row-start-2 lg:row-start-auto">
+            <Select<BrailleNotation>
+                class="grow xl:flex-none"
+                value={*notation}
+                {onchange}
+            />
+            <Box {class}>{ text }</Box>
         </div>
     }
 }

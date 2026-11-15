@@ -1,4 +1,4 @@
-use crate::token::{TType, TValue};
+use crate::token::TValue;
 use crate::translate::{digit, letter, punct, upper_letter};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -22,14 +22,5 @@ impl ParserState {
             Self::Verse => vec![],
         };
         sets.into_iter().find_map(|t| t(ch))
-    }
-}
-
-impl From<ParserState> for TType {
-    fn from(value: ParserState) -> Self {
-        match value {
-            ParserState::Number => Self::Number,
-            _ => Self::Letter,
-        }
     }
 }

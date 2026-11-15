@@ -23,15 +23,17 @@ pub fn TokenNode(token: Rc<Token>, textarea_ref: NodeRef) -> Html {
     });
 
     let class = classes!(
-        (token.type_ == TType::Unknown)
-            .then_some("text-red-600 dark:text-red-400"),
+        (token.type_ == TType::Unknown).then_some("text-danger"),
         (token.type_ != TType::Whitespace)
-            .then_some("cursor-pointer hover:bg-blue-500 hover:text-gray-50"),
+            .then_some("cursor-pointer hover:bg-primary hover:text-background"),
         (token.style == TStyle::Italic).then_some("italic"),
     );
 
     let value = match token.type_ {
         TType::Unknown => "#",
+        TType::ParenL => "(",
+        TType::ParenR => ")",
+        TType::Verse => "\n",
         _ => &token.value,
     };
 

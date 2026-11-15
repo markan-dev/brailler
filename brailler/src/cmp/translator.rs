@@ -4,7 +4,7 @@ use implicit_clone::unsync::{IArray, IString};
 use yew::prelude::*;
 use yew_hooks::use_local_storage;
 
-use crate::cmp::{Keyboard, Preview, StatusBar, TextArea, use_notation};
+use crate::cmp::{BrailleTextArea, Keyboard, Preview, StatusBar, use_notation};
 use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
 use crate::core::node::super_pressed;
 use crate::state::{use_braille_keyboard, use_textarea};
@@ -80,8 +80,10 @@ pub fn Translator() -> Html {
     });
 
     html! {
-        <div class="grid grid-cols-[1fr_auto_1fr] grid-rows-[50vh_2rem] gap-2">
-            <TextArea
+        <div
+            class="grid lg:grid-cols-[1fr_auto_1fr] grid-rows-[18rem_2.5rem_18rem] lg:grid-rows-[30rem_2.5rem] gap-2"
+        >
+            <BrailleTextArea
                 node_ref={textarea.node_ref()}
                 onblur={on_textarea_blur}
                 onkeydown={on_textarea_keydown}

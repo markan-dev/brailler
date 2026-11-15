@@ -6,7 +6,7 @@ use crate::cmp::{NotationProvider, Translator};
 pub fn Home() -> Html {
     html! {
         <NotationProvider>
-            <h1 class="text-5xl text-center py-10">{ "Brailler" }</h1>
+            <h1 class="text-5xl text-center pb-12">{ "Brailler" }</h1>
             <Translator />
         </NotationProvider>
     }

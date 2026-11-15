@@ -2,7 +2,9 @@
 pub enum TType {
     Letter,
     Number,
-    Parenthesis,
+    ParenL,
+    ParenR,
+    Verse,
     Whitespace,
     Unknown,
 }
