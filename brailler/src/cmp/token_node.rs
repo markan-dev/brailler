@@ -10,12 +10,12 @@ use crate::core::node::{focus, set_selection_end, set_selection_start};
 
 #[autoprops]
 #[component]
-pub fn TokenNode(token: Rc<Token>, textarea_ref: NodeRef) -> Html {
+pub fn TokenNode(token: Rc<Token>, input_ref: NodeRef) -> Html {
     let onclick = (token.type_ != TType::Whitespace).then(|| {
         let token = token.clone();
         Callback::from(move |_| {
             let textarea =
-                textarea_ref.cast::<HtmlTextAreaElement>().unwrap_throw();
+                input_ref.cast::<HtmlTextAreaElement>().unwrap_throw();
             focus(&textarea);
             set_selection_start(&textarea, token.position as u32);
             set_selection_end(&textarea, (token.position + 1) as u32);

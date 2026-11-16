@@ -1,5 +1,5 @@
-mod keyboard;
-mod textarea;
+mod braille_input;
+mod braille_keyboard;
 
-pub use keyboard::*;
-pub use textarea::*;
+pub use braille_input::*;
+pub use braille_keyboard::*;

@@ -1,6 +1,7 @@
 use yew::prelude::*;
 
-use crate::cmp::{NotationProvider, Translator};
+use crate::cmp::NotationProvider;
+use crate::cmp::translator::Translator;
 
 #[component]
 pub fn Home() -> Html {

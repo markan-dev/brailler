@@ -3,13 +3,13 @@ use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlElement;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
-use yew_cmp::Badge;
 
+use crate::cmp::Badge;
 use crate::core::node::focus;
 
 #[autoprops]
 #[component]
-pub fn BrailleTextArea(
+pub fn BrailleInput(
     node_ref: NodeRef,
     onblur: Callback<FocusEvent>,
     oninput: Callback<InputEvent>,
@@ -55,6 +55,7 @@ pub fn BrailleTextArea(
         <div class="relative">
             <textarea
                 ref={node_ref}
+                inputmode="none"
                 {class}
                 {onblur}
                 {oninput}

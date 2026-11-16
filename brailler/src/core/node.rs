@@ -35,6 +35,10 @@ pub fn set_selection_end(textarea: &HtmlTextAreaElement, end: u32) {
     textarea.set_selection_end(Some(end)).unwrap_throw();
 }
 
+pub fn set_caret_pos(textarea: &HtmlTextAreaElement, pos: u32) {
+    textarea.set_selection_range(pos, pos).unwrap_throw();
+}
+
 #[must_use]
 pub fn selection_start(textarea: &HtmlTextAreaElement) -> u32 {
     textarea.selection_start().unwrap_throw().unwrap_throw()

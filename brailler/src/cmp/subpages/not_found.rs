@@ -1,5 +1,5 @@
 use yew::prelude::*;
-use yew_cmp::Button;
+use crate::cmp::Button;
 use yew_router::prelude::*;
 
 #[component]

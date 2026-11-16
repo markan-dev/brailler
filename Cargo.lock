@@ -37,11 +37,11 @@ dependencies = [
  "serde",
  "serde_json",
  "strum",
+ "tw_merge",
  "wasm-bindgen",
  "web-sys",
  "yew",
  "yew-autoprops",
- "yew-cmp",
  "yew-hooks",
  "yew-router",
 ]
@@ -1031,20 +1031,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "yew-cmp"
-version = "0.1.0"
-dependencies = [
- "implicit-clone",
- "strum",
- "tw_merge",
- "web-sys",
- "yew",
- "yew-autoprops",
- "yew-hooks",
- "yew-router",
 ]
 
 [[package]]

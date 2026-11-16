@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["braille-parser", "brailler", "yew-cmp"]
+members = ["braille-parser", "brailler"]
 
 [workspace.package]
 edition = "2024"

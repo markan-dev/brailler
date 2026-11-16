@@ -1,53 +1,61 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source inline("dark");
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-secondary: hsl(var(--secondary));
+  --color-muted: hsl(var(--muted));
+  --color-accent: hsl(var(--accent));
+  --color-danger: hsl(var(--danger));
+}
+
+:root {
+  --background: 220 20% 98%;
+  --foreground: 220 13% 18%;
+  --primary: 221 83% 53%;
+  --secondary: 218 15% 80%;
+  --muted: 220 14% 64%;
+  --accent: 39 80% 50%;
+  --danger: 355 75% 55%;
+}
+
+.dark {
+  --background: 220 13% 18%;
+  --foreground: 220 12% 81%;
+  --primary: 207 82% 66%;
+  --secondary: 218 13% 24%;
+  --muted: 223 8% 36%;
+  --accent: 39 67% 69%;
+  --danger: 355 65% 65%;
+}
 
 @layer base {
-	:root {
-		--background: 220 20% 98%;
-	  --foreground: 220 13% 18%;
-
-	  --primary: 221 83% 53%;
-	  --secondary: 218 15% 80%;
-
-	  --muted: 220 14% 64%;
-	  --accent: 39 80% 50%;
-	  --danger: 355 75% 55%;
-	}
-
-	.dark {
-	  --background: 220 13% 18%;
-	  --foreground: 220 12% 81%;
-
-	  --primary: 207 82% 66%;
-	  --secondary: 218 13% 24%;
-
-	  --muted: 223 8% 36%;
-	  --accent: 39 67% 69%;
-	  --danger: 355 65% 65%;
-	}
-
   body {
     @apply bg-background text-foreground font-[JetBrains] selection:bg-primary selection:text-background;
   }
 }
 
 @font-face {
-	font-family: "SwellBraille";
-	src: url("assets/fonts/SwellBraille.ttf");
+  font-family: "SwellBraille";
+  src: url("assets/fonts/SwellBraille.ttf");
 }
 
 @font-face {
-	font-family: "SimBraille";
-	src: url("assets/fonts/SimBraille.ttf");
+  font-family: "SimBraille";
+  src: url("assets/fonts/SimBraille.ttf");
 }
 
 @font-face {
-	font-family: "JetBrains";
-	src: url("assets/fonts/JetBrainsMonoNerdFont.ttf");
+  font-family: "JetBrains";
+  src: url("assets/fonts/JetBrainsMonoNerdFont.ttf");
 }
 
 @font-face {
-	font-family: "JetBrainsNL";
-	src: url("assets/fonts/JetBrainsMonoNerdFontNL.ttf");
+  font-family: "JetBrainsNL";
+  src: url("assets/fonts/JetBrainsMonoNerdFontNL.ttf");
 }

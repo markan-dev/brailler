@@ -58,6 +58,18 @@ impl UseBrailleKeyboardHandle {
         self.set_key(key, Key::Reset);
     }
 
+    pub fn toggle(&self, key: &str) {
+        if self.key_state(key).was_pressed() {
+            self.reset(key);
+        } else {
+            self.release(key);
+        }
+    }
+
+    pub fn key_state(&self, key: &str) -> Key {
+        self.map.current()[key]
+    }
+
     pub fn reset_all(&self) {
         for key in BRAILLE_KEY_NAMES {
             self.reset(key);

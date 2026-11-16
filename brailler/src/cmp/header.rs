@@ -1,20 +1,21 @@
-use implicit_clone::ImplicitClone;
-use implicit_clone::unsync::{IArray, IString};
+use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 use yew_hooks::use_theme;
 use yew_router::prelude::*;
 
-use crate::{InlineButton, MobileNav, Nav};
+use crate::cmp::{InlineButton, MobileNav, Nav};
+use crate::core::Route;
+
+pub static HEADER_LINKS: [Route; 1] = [Route::Home];
+pub const LOGO_PATH: &str = "assets/images/favicon.png";
 
 #[autoprops]
 #[component]
-pub fn Header<T>(logo_src: IString, logo_route: T, links: IArray<T>) -> Html
-where
-    T: Routable + ToString + ImplicitClone + Default + 'static,
-{
+pub fn Header() -> Html {
     let mobile_open = use_state(|| false);
     let theme = use_theme("theme".to_string());
+    let links = HEADER_LINKS.into_iter().collect::<IArray<_>>();
 
     let toggle_mobile = {
         let mobile_open = mobile_open.clone();
@@ -34,11 +35,11 @@ where
                 class="grid grid-cols-[1fr_3fr_1fr] h-16 items-center max-w-6xl mx-auto px-4 sm:px-6"
             >
                 <div class="flex justify-start col-span-2 md:col-auto">
-                    <Link<T> to={logo_route}>
-                        <img src={logo_src} class="h-8" />
-                    </Link<T>>
+                    <Link<Route> to={Route::Home}>
+                        <img src={LOGO_PATH} class="h-8" />
+                    </Link<Route>>
                 </div>
-                <Nav<T> links={links.clone()} />
+                <Nav links={links.clone()} />
                 <div class="flex justify-end gap-3">
                     <InlineButton class="w-9" onclick={toggle_theme}>
                         { if theme.is_dark() { "" } else { "" } }
@@ -52,7 +53,7 @@ where
                 </div>
             </div>
             if *mobile_open {
-                <MobileNav<T> {links} {toggle_mobile} />
+                <MobileNav {links} {toggle_mobile} />
             }
         </header>
     }

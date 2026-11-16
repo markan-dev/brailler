@@ -1,21 +1,23 @@
 use implicit_clone::unsync::IString;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
-use yew_cmp::{Box, Select};
 
-use crate::cmp::use_notation;
+use crate::cmp::{Box, Select, use_notation};
 use crate::core::BrailleNotation;
 
 #[autoprops]
 #[component]
-pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
+pub fn TranslatorStatusBar(
+    pressed_key_count: usize,
+    invalid_key: IString,
+) -> Html {
     let notation = use_notation().unwrap();
 
     let onchange = use_callback(notation.clone(), |selected, notation| {
         notation.set(selected);
     });
 
-    let text = if invalid_key.is_empty() {
+    let message = if invalid_key.is_empty() {
         format!("Naciśnięto {pressed_key_count} klawiszy")
     } else {
         format!("Naciśnięto niepoprawny klawisz -> {invalid_key}")
@@ -36,7 +38,7 @@ pub fn StatusBar(pressed_key_count: usize, invalid_key: IString) -> Html {
                 value={*notation}
                 {onchange}
             />
-            <Box {class}>{ text }</Box>
+            <Box {class}>{ message }</Box>
         </div>
     }
 }

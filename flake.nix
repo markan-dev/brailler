@@ -22,6 +22,7 @@
           mkShell {
             buildInputs = [
               trunk
+              tailwindcss_4
               (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
             ];
 

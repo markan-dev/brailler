@@ -1,30 +1,28 @@
-use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 use yew_router::prelude::*;
 
-use crate::InlineButton;
+use crate::cmp::InlineButton;
+use crate::core::Route;
 
 #[autoprops]
 #[component]
-pub fn MobileNav<T>(links: IArray<T>, toggle_mobile: Callback<()>) -> Html
-where
-    T: Routable + ToString + ImplicitClone + 'static,
+pub fn MobileNav(links: IArray<Route>, toggle_mobile: Callback<()>) -> Html
 {
     html! {
         <nav class="md:hidden p-4 flex flex-col gap-2">
             <ul>
                 for route in links.iter() {
                     <li>
-                        <Link<T> key={route.to_string()} to={route}>
+                        <Link<Route> key={route.to_string()} to={route}>
                             <InlineButton
                                 class="px-3 py-2 w-full"
                                 onclick={&toggle_mobile}
                             >
                                 { route.to_string() }
                             </InlineButton>
-                        </Link<T>>
+                        </Link<Route>>
                     </li>
                 }
             </ul>

@@ -33,7 +33,6 @@ where
         "rounded-lg",
         "border",
         "border-muted",
-        "hover:border-primary",
         "hover:bg-muted/60",
         "focus:border-primary",
         "focus:outline-none",
