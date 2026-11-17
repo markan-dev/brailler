@@ -7,15 +7,12 @@ use yew_autoprops::autoprops;
 #[wasm_bindgen]
 extern "C" {
     #[wasm_bindgen(catch, js_namespace = katex, js_name = renderToString)]
-    fn katex_render(
-        tex: &str,
-        options: &js_sys::Object,
-    ) -> Result<String, JsValue>;
+    fn render(tex: &str, options: &js_sys::Object) -> Result<String, JsValue>;
 }
 
 #[autoprops]
 #[component]
-pub fn Math(tex: IString) -> Html {
+pub fn Katex(tex: IString) -> Html {
     let opts = js_sys::Object::new();
 
     let _ = js_sys::Reflect::set(
@@ -24,8 +21,7 @@ pub fn Math(tex: IString) -> Html {
         &JsValue::from_bool(false),
     );
 
-    let html_string =
-        katex_render(&tex, &opts).unwrap_or_else(|_| tex.to_string());
+    let html = render(&tex, &opts).unwrap_or_else(|_| tex.to_string());
 
-    Html::from_html_unchecked(html_string.into())
+    Html::from_html_unchecked(html.into())
 }

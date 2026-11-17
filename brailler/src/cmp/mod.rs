@@ -10,7 +10,7 @@ mod content;
 mod footer;
 mod header;
 mod inline_button;
-mod math;
+mod katex;
 mod mobile_nav;
 mod nav;
 mod nav_link;
