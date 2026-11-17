@@ -15,17 +15,22 @@ use crate::cmp::translator::{
 use crate::cmp::use_notation;
 use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
 use crate::core::node::{focus, super_pressed};
-use crate::state::{BInputAction, BrailleInputState, use_braille_keyboard};
+use crate::state::{
+    BInputAction,
+    BKeyboardAction,
+    BrailleInputState,
+    BrailleKeyboardState,
+};
 
 #[component]
 pub fn Translator() -> Html {
     let input_storage = use_local_storage::<String>("input".to_string());
     let notation = use_notation().unwrap();
     let invalid_key = use_state(IString::default);
-    let keyboard = use_braille_keyboard();
+    let keyboard = use_reducer_eq(BrailleKeyboardState::default);
 
     let initial_value = (*input_storage).clone().unwrap_or_default();
-    let input = use_reducer(|| BrailleInputState::new(initial_value));
+    let input = use_reducer_eq(|| BrailleInputState::new(initial_value));
 
     use_effect_with(input.value(), move |value| {
         input_storage.set(value.to_string());
@@ -39,7 +44,7 @@ pub fn Translator() -> Html {
         (invalid_key.clone(), keyboard.clone()),
         |_, (invalid_key, keyboard)| {
             invalid_key.set("".into());
-            keyboard.reset_all();
+            keyboard.dispatch(BKeyboardAction::Reset);
         },
     );
 
@@ -53,9 +58,7 @@ pub fn Translator() -> Html {
                 if !IGNORED_KEYS.contains(&key.as_str()) {
                     event.prevent_default();
                 }
-
-                keyboard.press(&key);
-
+                keyboard.dispatch(BKeyboardAction::Press(key.clone().into()));
                 if INVALID_KEYS.contains(&key.as_str()) {
                     invalid_key.set(key.into());
                 }
@@ -68,7 +71,7 @@ pub fn Translator() -> Html {
         |(), (keyboard, input)| {
             if let Some(ch) = keyboard.resolve_chord() {
                 input.dispatch(BInputAction::Insert(ch.to_string().into()));
-                keyboard.reset_all();
+                keyboard.dispatch(BKeyboardAction::Reset);
             }
         },
     );
@@ -77,7 +80,7 @@ pub fn Translator() -> Html {
         (keyboard.clone(), resolve_chord.clone()),
         |event: KeyboardEvent, (keyboard, resolve_chord)| {
             let key = event.key();
-            keyboard.release(&key);
+            keyboard.dispatch(BKeyboardAction::Release(key.into()));
             resolve_chord.emit(());
         },
     );
@@ -91,7 +94,7 @@ pub fn Translator() -> Html {
         |key: IString, (input, keyboard)| {
             let elem = input.node_ref().cast::<HtmlElement>().unwrap_throw();
             focus(&elem);
-            keyboard.toggle(&key);
+            keyboard.dispatch(BKeyboardAction::Toggle(key));
         },
     );
 

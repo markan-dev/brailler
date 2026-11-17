@@ -80,7 +80,7 @@ fn validate(textarea: &HtmlTextAreaElement) {
     set_caret_pos(textarea, caret_pos);
 }
 
-#[derive(Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum BInputAction {
     Insert(IString),
     Delete(i32),
@@ -88,7 +88,7 @@ pub enum BInputAction {
     Validate,
 }
 
-#[derive(Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct BrailleInputState {
     node_ref: NodeRef,
     value: IString,

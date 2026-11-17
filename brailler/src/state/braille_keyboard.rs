@@ -1,10 +1,11 @@
+use std::collections::HashMap;
 use std::iter::repeat_with;
+use std::rc::Rc;
 
 use braille_parser::braille_char::{self, BRAILLE_DOT_COUNT};
 use implicit_clone::ImplicitClone;
 use implicit_clone::unsync::IString;
 use yew::prelude::*;
-use yew_hooks::{UseMapHandle, use_map};
 
 use crate::config::BRAILLE_KEY_NAMES;
 
@@ -22,81 +23,95 @@ impl Key {
     }
 }
 
-#[derive(Clone, PartialEq, ImplicitClone)]
-pub struct UseBrailleKeyboardHandle {
-    map: UseMapHandle<&'static str, Key>,
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum BKeyboardAction {
+    Press(IString),
+    Release(IString),
+    Toggle(IString),
+    Reset,
 }
 
-#[hook]
-pub fn use_braille_keyboard() -> UseBrailleKeyboardHandle {
-    UseBrailleKeyboardHandle {
-        map: use_map(
-            BRAILLE_KEY_NAMES
-                .into_iter()
-                .zip(repeat_with(Key::default))
-                .collect(),
-        ),
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BrailleKeyboardState {
+    map: HashMap<&'static str, Key>,
+}
+
+impl Default for BrailleKeyboardState {
+    fn default() -> Self {
+        let map = BRAILLE_KEY_NAMES
+            .into_iter()
+            .zip(repeat_with(Key::default))
+            .collect();
+        Self { map }
     }
 }
 
-impl UseBrailleKeyboardHandle {
-    fn set_key(&self, key: &str, state: Key) {
-        if let Some(key) = BRAILLE_KEY_NAMES.iter().find(|&&k| k == key) {
-            self.map.update(key, state);
-        }
+impl Reducible for BrailleKeyboardState {
+    type Action = BKeyboardAction;
+
+    fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
+        let new = match action {
+            BKeyboardAction::Press(key) => self.with_key(&key, Key::Pressed),
+            BKeyboardAction::Release(key) => self.with_key(&key, Key::Released),
+            BKeyboardAction::Toggle(key) => self.toggle(&key),
+            BKeyboardAction::Reset => self.reset(),
+        };
+        Rc::new(new)
+    }
+}
+
+impl BrailleKeyboardState {
+    pub const fn new(map: HashMap<&'static str, Key>) -> Self {
+        Self { map }
     }
 
-    pub fn press(&self, key: &str) {
-        self.set_key(key, Key::Pressed);
+    fn with_key(&self, key: &str, state: Key) -> Self {
+        BRAILLE_KEY_NAMES
+            .into_iter()
+            .find(|n| *n == key)
+            .map_or_else(
+                || self.clone(),
+                |key| {
+                    let mut map = self.map.clone();
+                    map.insert(key, state);
+                    Self::new(map)
+                },
+            )
     }
 
-    pub fn release(&self, key: &str) {
-        self.set_key(key, Key::Released);
-    }
-
-    pub fn reset(&self, key: &str) {
-        self.set_key(key, Key::Reset);
-    }
-
-    pub fn toggle(&self, key: &str) {
-        if self.key_state(key).was_pressed() {
-            self.reset(key);
+    fn toggle(&self, key: &str) -> Self {
+        let state = if self.map[key].was_pressed() {
+            Key::Reset
         } else {
-            self.release(key);
-        }
+            Key::Released
+        };
+        self.with_key(key, state)
     }
 
-    pub fn key_state(&self, key: &str) -> Key {
-        self.map.current()[key]
-    }
-
-    pub fn reset_all(&self) {
-        for key in BRAILLE_KEY_NAMES {
-            self.reset(key);
-        }
+    fn reset(&self) -> Self {
+        let map = self
+            .map
+            .keys()
+            .copied()
+            .zip(repeat_with(Key::default))
+            .collect();
+        Self::new(map)
     }
 
     pub fn pressed_keys(&self) -> [(IString, bool); BRAILLE_DOT_COUNT] {
-        let map = self.map.current();
-        BRAILLE_KEY_NAMES.map(|key| (key.into(), map[key].was_pressed()))
+        BRAILLE_KEY_NAMES.map(|key| (key.into(), self.map[key].was_pressed()))
     }
 
     pub fn pressed_key_count(&self) -> usize {
-        self.map
-            .current()
-            .values()
-            .filter(|v| v.was_pressed())
-            .count()
+        self.map.values().filter(|v| v.was_pressed()).count()
     }
 
     pub fn resolve_chord(&self) -> Option<char> {
-        let map = self.map.current();
-
-        let pressed = map.values().any(|s| s == &Key::Pressed);
-        let released = map.values().any(|s| s == &Key::Released);
+        let pressed = self.map.values().any(|s| s == &Key::Pressed);
+        let released = self.map.values().any(|s| s == &Key::Released);
 
         (!pressed && released).then(|| {
-            let dots = BRAILLE_KEY_NAMES.map(|key| map[key] == Key::Released);
+            let dots = BRAILLE_KEY_NAMES.map(|key| self.map[key].was_pressed());
             braille_char::from_dots(dots)
         })
     }
