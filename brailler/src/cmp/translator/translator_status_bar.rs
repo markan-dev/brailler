@@ -18,14 +18,13 @@ pub fn TranslatorStatusBar(
     });
 
     let text = if invalid_key.is_empty() {
-        pressed_key_count.to_string().into()
+        format!("Naciśnięto klawiszy {pressed_key_count}")
     } else {
-        invalid_key.clone()
+        format!("Nieprawidłowy klawisz {}", invalid_key.to_uppercase())
     };
 
     let class = classes!(
         (!invalid_key.is_empty()).then_some("text-danger border-danger"),
-        "text-end",
         "hidden",
         "xl:flex",
         "items-center",
