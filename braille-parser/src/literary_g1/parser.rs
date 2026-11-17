@@ -18,18 +18,15 @@ impl Iterator for LiteraryG1Parser<'_> {
     fn next(&mut self) -> Option<Self::Item> {
         let (i, ch) = self.input.next()?;
         match (self.state, ch) {
-            (ParserState::Verse, ' ' | '\n') => {
+            (ParserState::Verse, ' ') => {
                 self.state = ParserState::Normal;
                 self.style = TStyle::Normal;
                 Some(Token::new(i, "", TType::Verse, self.style))
             }
-            (_, ch) if ch.is_whitespace() => {
-                let value = match ch {
-                    '\n' => "\n",
-                    _ => " ",
-                };
+            (_, ' ' | '\n') => {
                 self.state = ParserState::Normal;
                 self.style = TStyle::Normal;
+                let value = ch.to_string();
                 Some(Token::new(i, value, TType::Whitespace, self.style))
             }
             (_, '⠜') => {
