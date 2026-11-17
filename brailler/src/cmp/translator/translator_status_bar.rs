@@ -17,7 +17,7 @@ pub fn TranslatorStatusBar(
         notation.set(selected);
     });
 
-    let message = if invalid_key.is_empty() {
+    let text = if invalid_key.is_empty() {
         pressed_key_count.to_string().into()
     } else {
         invalid_key.clone()
@@ -25,10 +25,11 @@ pub fn TranslatorStatusBar(
 
     let class = classes!(
         (!invalid_key.is_empty()).then_some("text-danger border-danger"),
+        "text-end",
         "hidden",
         "xl:flex",
         "items-center",
-        "grow"
+        "grow",
     );
 
     html! {
@@ -38,7 +39,7 @@ pub fn TranslatorStatusBar(
                 value={*notation}
                 {onchange}
             />
-            <Box {class}>{ format!("Naciśnięto {message}") }</Box>
+            <Box {class}>{ text }</Box>
         </div>
     }
 }
