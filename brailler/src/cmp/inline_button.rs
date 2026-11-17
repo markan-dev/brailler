@@ -13,11 +13,14 @@ pub fn InlineButton(
     onclick: Callback<()>,
 ) -> Html {
     let class = tw_merge!(
-        "text-3xl",
         "rounded-lg",
+        "text-lg",
         "select-none",
         "hover:bg-muted/60",
         "cursor-pointer",
+        "flex",
+        "justify-center",
+        "items-center",
         &class.to_string()
     );
 

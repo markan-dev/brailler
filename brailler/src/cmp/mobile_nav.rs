@@ -17,7 +17,7 @@ pub fn MobileNav(links: IArray<Route>, toggle_mobile: Callback<()>) -> Html
                     <li>
                         <Link<Route> key={route.to_string()} to={route}>
                             <InlineButton
-                                class="px-3 py-2 w-full"
+                                class="px-3 py-2 w-full text-2xl"
                                 onclick={&toggle_mobile}
                             >
                                 { route.to_string() }

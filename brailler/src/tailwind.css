@@ -38,7 +38,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-foreground font-[JetBrains] selection:bg-primary selection:text-background;
+    @apply bg-background text-foreground font-[JetBrainsMono] selection:bg-primary selection:text-background;
   }
 }
 
@@ -53,11 +53,6 @@
 }
 
 @font-face {
-  font-family: "JetBrains";
-  src: url("assets/fonts/JetBrainsMonoNerdFont.ttf");
-}
-
-@font-face {
-  font-family: "JetBrainsNL";
-  src: url("assets/fonts/JetBrainsMonoNerdFontNL.ttf");
+  font-family: "JetBrainsMono";
+  src: url("assets/fonts/JetBrainsMono.ttf");
 }
