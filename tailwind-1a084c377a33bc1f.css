@@ -574,6 +574,7 @@
   }
 }
 :root {
+  color-scheme: light;
   --background: 220 20% 98%;
   --foreground: 220 13% 18%;
   --primary: 221 83% 53%;
@@ -583,6 +584,7 @@
   --danger: 355 75% 55%;
 }
 .dark {
+  color-scheme: dark;
   --background: 220 13% 18%;
   --foreground: 220 12% 81%;
   --primary: 207 82% 66%;
