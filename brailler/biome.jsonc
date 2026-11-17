@@ -1,0 +1,9 @@
+{
+  "tailwind": {
+    "stylesheet": "src/tailwind.css"
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2
+  }
+}
