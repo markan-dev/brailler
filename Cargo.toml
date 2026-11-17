@@ -12,6 +12,7 @@ categories = ["braille", "tools"]
 
 [workspace.dependencies]
 auto_enums = "0.8"
+gloo = "0.13"
 implicit-clone = "0.6"
 serde = "1.0"
 serde_json = "1.0"

@@ -18,9 +18,9 @@ pub fn TranslatorStatusBar(
     });
 
     let message = if invalid_key.is_empty() {
-        format!("Naciśnięto {pressed_key_count} klawiszy")
+        pressed_key_count.to_string().into()
     } else {
-        format!("Naciśnięto niepoprawny klawisz -> {invalid_key}")
+        invalid_key.clone()
     };
 
     let class = classes!(
@@ -38,7 +38,7 @@ pub fn TranslatorStatusBar(
                 value={*notation}
                 {onchange}
             />
-            <Box {class}>{ message }</Box>
+            <Box {class}>{ format!("Naciśnięto {message}") }</Box>
         </div>
     }
 }

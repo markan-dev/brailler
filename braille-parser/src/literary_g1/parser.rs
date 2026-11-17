@@ -3,7 +3,7 @@ use std::str::Chars;
 
 use crate::literary_g1::ParserState;
 use crate::parser::Parser;
-use crate::token::{TStyle, TType, Token};
+use crate::token::{TStyle, TValue, Token};
 
 pub struct LiteraryG1Parser<'a> {
     input: Enumerate<Chars<'a>>,
@@ -21,13 +21,14 @@ impl Iterator for LiteraryG1Parser<'_> {
             (ParserState::Verse, ' ') => {
                 self.state = ParserState::Normal;
                 self.style = TStyle::Normal;
-                Some(Token::new(i, "", TType::Verse, self.style))
+                let value = TValue::Text("\n".into(), self.style);
+                Some(Token::new(i, value))
             }
             (_, ' ' | '\n') => {
                 self.state = ParserState::Normal;
                 self.style = TStyle::Normal;
-                let value = ch.to_string();
-                Some(Token::new(i, value, TType::Whitespace, self.style))
+                let value = TValue::Text(ch.to_string().into(), self.style);
+                Some(Token::new(i, value))
             }
             (_, '⠜') => {
                 self.state = ParserState::Verse;
@@ -35,12 +36,9 @@ impl Iterator for LiteraryG1Parser<'_> {
             }
             (_, '⠶') => {
                 self.paren_open = !self.paren_open;
-                let type_ = if self.paren_open {
-                    TType::ParenL
-                } else {
-                    TType::ParenR
-                };
-                Some(Token::new(i, "", type_, self.style))
+                let ch = if self.paren_open { "(" } else { ")" };
+                let value = TValue::Text(ch.into(), self.style);
+                Some(Token::new(i, value))
             }
             (ParserState::Normal, '⠨') => {
                 self.state = ParserState::CapitalNext;
@@ -59,20 +57,14 @@ impl Iterator for LiteraryG1Parser<'_> {
                 self.next()
             }
             _ => {
-                let token = self.state.translate(ch).map_or_else(
-                    || Token::new(i, "", TType::Unknown, self.style),
-                    |val| {
-                        let type_ = match self.state {
-                            ParserState::Number => TType::Number,
-                            _ => TType::Letter,
-                        };
-                        Token::new(i, val, type_, self.style)
-                    },
-                );
+                let value = self
+                    .state
+                    .translate(ch)
+                    .map_or_default(|text| TValue::Text(text, self.style));
                 if self.state == ParserState::CapitalNext {
                     self.state = ParserState::Normal;
                 }
-                Some(token)
+                Some(Token::new(i, value))
             }
         }
     }

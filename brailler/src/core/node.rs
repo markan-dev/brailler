@@ -1,6 +1,6 @@
 use web_sys::wasm_bindgen::prelude::*;
 use web_sys::{HtmlElement, HtmlTextAreaElement};
-use yew::KeyboardEvent;
+use yew::{KeyboardEvent, NodeRef};
 
 use crate::config::SUPER_MODIFIERS;
 
@@ -27,12 +27,8 @@ pub fn set_range_text(
         .unwrap_throw();
 }
 
-pub fn set_selection_start(textarea: &HtmlTextAreaElement, start: u32) {
-    textarea.set_selection_start(Some(start)).unwrap_throw();
-}
-
-pub fn set_selection_end(textarea: &HtmlTextAreaElement, end: u32) {
-    textarea.set_selection_end(Some(end)).unwrap_throw();
+pub fn textarea_from(node_ref: &NodeRef) -> HtmlTextAreaElement {
+    node_ref.cast().unwrap_throw()
 }
 
 pub fn set_caret_pos(textarea: &HtmlTextAreaElement, pos: u32) {

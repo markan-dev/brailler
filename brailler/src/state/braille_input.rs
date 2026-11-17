@@ -2,7 +2,6 @@ use std::rc::Rc;
 
 use braille_parser::braille_char;
 use implicit_clone::unsync::IString;
-use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlTextAreaElement;
 use yew::prelude::*;
 
@@ -12,6 +11,7 @@ use crate::core::node::{
     selection_start,
     set_caret_pos,
     set_range_text,
+    textarea_from,
 };
 
 pub fn validate_value(input: &str) -> String {
@@ -90,28 +90,17 @@ pub enum BInputAction {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct BrailleInputState {
-    node_ref: NodeRef,
     value: IString,
+    node_ref: NodeRef,
 }
 
 impl BrailleInputState {
-    pub fn new(value: String) -> Self {
-        Self {
-            node_ref: NodeRef::default(),
-            value: value.into(),
-        }
-    }
-
-    fn textarea_element(&self) -> HtmlTextAreaElement {
-        self.node_ref.cast::<HtmlTextAreaElement>().unwrap_throw()
+    pub const fn new(value: IString, node_ref: NodeRef) -> Self {
+        Self { value, node_ref }
     }
 
     pub fn value(&self) -> IString {
         self.value.clone()
-    }
-
-    pub const fn node_ref(&self) -> &NodeRef {
-        &self.node_ref
     }
 }
 
@@ -119,7 +108,7 @@ impl Reducible for BrailleInputState {
     type Action = BInputAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
-        let textarea = self.textarea_element();
+        let textarea = textarea_from(&self.node_ref);
         match action {
             BInputAction::Insert(text) => insert(&textarea, &text),
             BInputAction::Delete(offset) => delete(&textarea, offset),

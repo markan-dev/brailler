@@ -1,5 +1,5 @@
 use crate::Parser;
-use crate::token::{TStyle, TType, Token};
+use crate::token::{TStyle, TValue, Token};
 
 pub struct ParserMock {
     is_first: bool,
@@ -13,12 +13,8 @@ impl Iterator for ParserMock {
             return None;
         }
         self.is_first = false;
-        Some(Token::new(
-            0,
-            "Not Implemented",
-            TType::Letter,
-            TStyle::Normal,
-        ))
+        let value = TValue::Text("Not Implemented".into(), TStyle::Normal);
+        Some(Token::new(0, value))
     }
 }
 

@@ -1,7 +1,7 @@
-use crate::token::TValue;
+use crate::token::CowStr;
 
 #[must_use]
-pub fn digit(ch: char) -> Option<TValue> {
+pub fn digit(ch: char) -> Option<CowStr> {
     let s = match ch {
         '⠚' => "0",
         '⠁' => "1",
@@ -19,7 +19,7 @@ pub fn digit(ch: char) -> Option<TValue> {
 }
 
 #[must_use]
-pub fn punct(ch: char) -> Option<TValue> {
+pub fn punct(ch: char) -> Option<CowStr> {
     let s = match ch {
         '⠂' => ",",
         '⠆' => ";",
@@ -37,7 +37,7 @@ pub fn punct(ch: char) -> Option<TValue> {
 }
 
 #[must_use]
-pub fn letter(ch: char) -> Option<TValue> {
+pub fn letter(ch: char) -> Option<CowStr> {
     let s = match ch {
         '⠁' => "a",
         '⠃' => "b",
@@ -80,6 +80,6 @@ pub fn letter(ch: char) -> Option<TValue> {
 }
 
 #[must_use]
-pub fn upper_letter(ch: char) -> Option<TValue> {
+pub fn upper_letter(ch: char) -> Option<CowStr> {
     letter(ch).map(|ch| ch.to_uppercase().into())
 }

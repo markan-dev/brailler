@@ -16,7 +16,7 @@ mod nav;
 mod nav_link;
 mod notation_provider;
 mod select;
-mod token_node;
+mod token_value;
 
 pub use anchor::*;
 pub use app::*;
@@ -32,4 +32,4 @@ pub use nav::*;
 pub use nav_link::*;
 pub use notation_provider::*;
 pub use select::*;
-pub use token_node::*;
+pub use token_value::*;

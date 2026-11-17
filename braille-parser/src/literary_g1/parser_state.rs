@@ -1,4 +1,4 @@
-use crate::token::TValue;
+use crate::token::CowStr;
 use crate::translate::{digit, letter, punct, upper_letter};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -13,7 +13,7 @@ pub enum ParserState {
 
 impl ParserState {
     #[must_use]
-    pub fn translate(self, ch: char) -> Option<TValue> {
+    pub fn translate(self, ch: char) -> Option<CowStr> {
         let sets = match self {
             Self::Normal => vec![letter, punct],
             Self::Number => vec![digit, punct],
