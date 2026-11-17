@@ -249,6 +249,9 @@
   .h-8 {
     height: calc(var(--spacing) * 8);
   }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
@@ -404,19 +407,12 @@
   .text-center {
     text-align: center;
   }
-  .font-\[JetBrainsNL\] {
-    font-family: JetBrainsNL;
-  }
   .font-\[SimBraille\] {
     font-family: SimBraille;
   }
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
   .text-5xl {
     font-size: var(--text-5xl);
@@ -596,7 +592,7 @@
 @layer base {
   body {
     background-color: hsl(var(--background));
-    font-family: JetBrains;
+    font-family: JetBrainsMono;
     color: hsl(var(--foreground));
     & *::selection {
       background-color: hsl(var(--primary));
@@ -621,12 +617,8 @@
   src: url("assets/fonts/SimBraille.ttf");
 }
 @font-face {
-  font-family: "JetBrains";
-  src: url("assets/fonts/JetBrainsMonoNerdFont.ttf");
-}
-@font-face {
-  font-family: "JetBrainsNL";
-  src: url("assets/fonts/JetBrainsMonoNerdFontNL.ttf");
+  font-family: "JetBrainsMono";
+  src: url("assets/fonts/JetBrainsMono.ttf");
 }
 @property --tw-border-style {
   syntax: "*";
