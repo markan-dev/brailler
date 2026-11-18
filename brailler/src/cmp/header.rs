@@ -42,13 +42,13 @@ pub fn Header() -> Html {
                 <Nav links={links.clone()} />
                 <div class="flex justify-end gap-3">
                     <InlineButton
-                        class="w-9 h-9 text-lg"
+                        class="size-9 text-3xl"
                         onclick={toggle_theme}
                     >
                         { if theme.is_dark() { "" } else { "" } }
                     </InlineButton>
                     <InlineButton
-                        class="w-9 h-9 text-2xl md:hidden"
+                        class="size-9 text-3xl md:hidden"
                         onclick={&toggle_mobile}
                     >
                         { if *mobile_open { "" } else { "󰍜" } }

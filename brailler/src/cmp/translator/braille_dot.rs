@@ -18,6 +18,7 @@ pub fn BrailleDot(
         } else {
             "bg-secondary text-foreground border-muted hover:bg-secondary"
         },
+        "size-10",
         "lg:pointer-events-none",
     );
 

@@ -47,12 +47,12 @@ pub fn BrailleKeyboard(
                     <BrailleDot id={i + 1} key={name.as_str()} {name} {pressed} onclick={mk_toggle(name)} />
                 }
             </div>
-            <Button no_focus=true onclick={resolve_chord} class="lg:hidden">
+            <Button no_focus=true onclick={resolve_chord} class="lg:hidden size-10 text-2xl">
                 { "" }
             </Button>
-            <div class="lg:hidden grid grid-cols-2 grid-rows-3 gap-2">
+            <div class="lg:hidden grid grid-cols-2 grid-rows-3 auto-cols-10 auto-rows-10 gap-2">
                 for (value, action) in keyboard {
-                    <Button no_focus=true onclick={mk_dispatcher(action)}>
+                    <Button no_focus=true class="text-2xl size-10" onclick={mk_dispatcher(action)}>
                         { value }
                     </Button>
                 }
