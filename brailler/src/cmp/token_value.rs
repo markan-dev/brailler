@@ -2,6 +2,8 @@ use braille_parser::token::{TStyle, TValue};
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
+use crate::config::UNKNOWN_TOKEN_CHAR;
+
 #[autoprops]
 #[component]
 pub fn TokenValue(value: &TValue, selected: bool) -> Html {
@@ -15,7 +17,7 @@ pub fn TokenValue(value: &TValue, selected: bool) -> Html {
     );
 
     let text = match value {
-        TValue::Unknown => "#",
+        TValue::Unknown => UNKNOWN_TOKEN_CHAR,
         TValue::Text(text, _) => text,
     };
 

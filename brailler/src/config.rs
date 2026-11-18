@@ -45,3 +45,5 @@ pub const INVALID_KEYS: [&str; 28] = [
 ];
 
 pub const MAX_CHAR_COUNT: usize = 3000;
+
+pub const UNKNOWN_TOKEN_CHAR: &str = "#";
