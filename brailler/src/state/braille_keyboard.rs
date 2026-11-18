@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::iter::{repeat, repeat_with};
+use std::iter::repeat;
 use std::rc::Rc;
 
 use braille_parser::braille_char::{self, BRAILLE_DOT_COUNT};
@@ -9,9 +9,8 @@ use yew::prelude::*;
 
 use crate::config::BRAILLE_KEY_NAMES;
 
-#[derive(Clone, Copy, Default, PartialEq, Eq, ImplicitClone, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, ImplicitClone, Debug)]
 pub enum Key {
-    #[default]
     Reset,
     Pressed,
     Released,
@@ -25,12 +24,12 @@ impl Key {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum BKeyboardAction {
-    Press(IString),
+    Press(IString, bool),
     Release(IString),
     Toggle(IString),
     ResetAllKeys,
-    SetVisible(bool),
-    SetInvalidKey(IString),
+    Focus,
+    Blur,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -44,13 +43,16 @@ impl Reducible for BrailleKeyboardState {
     type Action = BKeyboardAction;
 
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
+        let new = (*self).clone();
         let new = match action {
-            BKeyboardAction::Press(key) => self.with_key(&key, Key::Pressed),
-            BKeyboardAction::Release(key) => self.with_key(&key, Key::Released),
-            BKeyboardAction::Toggle(key) => self.toggle(&key),
-            BKeyboardAction::ResetAllKeys => self.reset_all_keys(),
-            BKeyboardAction::SetVisible(state) => self.with_visible(state),
-            BKeyboardAction::SetInvalidKey(key) => self.with_invalid_key(key),
+            BKeyboardAction::Press(key, invalid) => new
+                .with_invalid_key(if invalid { key.clone() } else { "".into() })
+                .with_key(&key, Key::Pressed),
+            BKeyboardAction::Release(key) => new.with_key(&key, Key::Released),
+            BKeyboardAction::Toggle(key) => new.toggle(&key),
+            BKeyboardAction::ResetAllKeys => new.reset_all_keys(),
+            BKeyboardAction::Focus => new.with_visible(true),
+            BKeyboardAction::Blur => new.with_visible(false),
         };
         Rc::new(new)
     }
@@ -71,36 +73,28 @@ impl Default for BrailleKeyboardState {
 
 impl BrailleKeyboardState {
     #[must_use]
-    fn with_key(&self, key: &str, state: Key) -> Self {
-        let mut map = self.map.clone();
+    fn with_key(mut self, key: &str, state: Key) -> Self {
         if let Some(key) = BRAILLE_KEY_NAMES.into_iter().find(|n| *n == key) {
-            map.insert(key, state);
+            self.map.insert(key, state);
         }
-
-        Self {
-            map,
-            ..self.clone()
-        }
+        self
     }
 
     #[must_use]
-    fn with_visible(&self, visible: bool) -> Self {
-        Self {
-            visible,
-            ..self.clone()
-        }
+    fn with_visible(self, visible: bool) -> Self {
+        Self { visible, ..self }
     }
 
     #[must_use]
-    fn with_invalid_key(&self, invalid_key: IString) -> Self {
+    fn with_invalid_key(self, invalid_key: IString) -> Self {
         Self {
             invalid_key,
-            ..self.clone()
+            ..self
         }
     }
 
     #[must_use]
-    fn toggle(&self, key: &str) -> Self {
+    fn toggle(self, key: &str) -> Self {
         let state = if self.map[key].was_pressed() {
             Key::Reset
         } else {
@@ -110,17 +104,11 @@ impl BrailleKeyboardState {
     }
 
     #[must_use]
-    fn reset_all_keys(&self) -> Self {
-        let map = self
-            .map
-            .keys()
-            .copied()
-            .zip(repeat_with(Key::default))
-            .collect();
-        Self {
-            map,
-            ..self.clone()
+    fn reset_all_keys(mut self) -> Self {
+        for key in BRAILLE_KEY_NAMES {
+            self.map.insert(key, Key::Reset);
         }
+        self
     }
 
     #[must_use]

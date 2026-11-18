@@ -14,7 +14,7 @@ static FOOTER_LINKS: [(&str, &str); 2] = [
 pub fn Footer() -> Html {
     html! {
         <footer
-            class="w-full mb-[9.5rem] lg:mb-0 bg-secondary text-foreground/60 px-4 py-10 text-sm"
+            class="w-full bg-secondary text-foreground/60 px-4 py-10 text-sm"
         >
             <ul class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <li>

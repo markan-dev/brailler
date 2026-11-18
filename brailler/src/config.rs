@@ -5,7 +5,7 @@ pub const SUPER_MODIFIERS: [&str; 2] = ["Meta", "Control"];
 pub const BRAILLE_KEY_NAMES: [&str; BRAILLE_DOT_COUNT] =
     ["f", "d", "s", "j", "k", "l"];
 
-pub const IGNORED_KEYS: [&str; 31] = [
+pub const PASSTHRU_KEYS: [&str; 31] = [
     " ",
     "0",
     "1",

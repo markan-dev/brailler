@@ -90,6 +90,7 @@ pub enum BInputAction {
     Validate,
     Focus,
     UpdateSelection,
+    RemoveSelection,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -137,6 +138,12 @@ impl Reducible for BrailleInputState {
             BInputAction::Validate => validate(&textarea),
             BInputAction::Focus => focus(&textarea),
             BInputAction::UpdateSelection => (),
+            BInputAction::RemoveSelection => {
+                return Rc::new(Self {
+                    selection: 0..0,
+                    ..(*self).clone()
+                });
+            }
         }
 
         let start = selection_start(&textarea);

@@ -11,7 +11,7 @@ use crate::cmp::translator::{
     TranslatorStatusBar,
 };
 use crate::cmp::use_notation;
-use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
+use crate::config::{INVALID_KEYS, MAX_CHAR_COUNT, PASSTHRU_KEYS};
 use crate::core::node::super_pressed;
 use crate::state::{
     BInputAction,
@@ -39,76 +39,76 @@ pub fn Translator() -> Html {
         notation.parse(input).map(Rc::from).collect::<IArray<_>>()
     });
 
-    let onfocus = use_callback(keyboard.clone(), |_, keyboard| {
-        keyboard.dispatch(BKeyboardAction::SetVisible(true));
-    });
+    let kb_dispatch = keyboard.dispatcher();
+    let in_dispatch = input.dispatcher();
+
+    let onfocus = use_callback(
+        (in_dispatch.clone(), kb_dispatch.clone()),
+        |_, (input, kb)| {
+            input.dispatch(BInputAction::UpdateSelection);
+            kb.dispatch(BKeyboardAction::Focus);
+        },
+    );
 
     let onblur = use_callback(
-        (input.clone(), keyboard.clone()),
-        |_, (input, keyboard)| {
-            keyboard.dispatch(BKeyboardAction::SetInvalidKey("".into()));
-            keyboard.dispatch(BKeyboardAction::SetVisible(false));
-            keyboard.dispatch(BKeyboardAction::ResetAllKeys);
-            input.dispatch(BInputAction::UpdateSelection);
+        (in_dispatch.clone(), kb_dispatch.clone()),
+        |_, (input, kb)| {
+            input.dispatch(BInputAction::RemoveSelection);
+            kb.dispatch(BKeyboardAction::Blur);
         },
     );
 
-    let onkeydown = use_callback(
-        keyboard.clone(),
-        move |event: KeyboardEvent, keyboard| {
-            keyboard.dispatch(BKeyboardAction::SetInvalidKey("".into()));
-
+    let onkeydown =
+        use_callback(kb_dispatch.clone(), |event: KeyboardEvent, kb| {
             let key = event.key();
-            if !super_pressed(&event) {
-                if !IGNORED_KEYS.contains(&key.as_str()) {
-                    event.prevent_default();
-                }
-                keyboard.dispatch(BKeyboardAction::Press(key.clone().into()));
-                if INVALID_KEYS.contains(&key.as_str()) {
-                    keyboard
-                        .dispatch(BKeyboardAction::SetInvalidKey(key.into()));
-                }
+            if super_pressed(&event) {
+                return;
             }
-        },
-    );
+
+            if !PASSTHRU_KEYS.contains(&key.as_str()) {
+                event.prevent_default();
+            }
+
+            let is_invalid = INVALID_KEYS.contains(&key.as_str());
+            kb.dispatch(BKeyboardAction::Press(key.into(), is_invalid));
+        });
 
     let resolve_chord = use_callback(
-        (keyboard.clone(), input.clone()),
-        |(), (keyboard, input)| {
-            if let Some(ch) = keyboard.resolve_chord() {
+        (keyboard.clone(), in_dispatch.clone()),
+        |(), (kb, input)| {
+            if let Some(ch) = kb.resolve_chord() {
                 input.dispatch(BInputAction::Insert(ch.to_string().into()));
-                keyboard.dispatch(BKeyboardAction::ResetAllKeys);
+                kb.dispatch(BKeyboardAction::ResetAllKeys);
             }
         },
     );
 
     let onkeyup = use_callback(
-        (keyboard.clone(), resolve_chord.clone()),
-        |event: KeyboardEvent, (keyboard, resolve_chord)| {
-            let key = event.key();
-            keyboard.dispatch(BKeyboardAction::Release(key.into()));
+        (kb_dispatch.clone(), resolve_chord.clone()),
+        |event: KeyboardEvent, (kb, resolve_chord)| {
+            kb.dispatch(BKeyboardAction::Release(event.key().into()));
             resolve_chord.emit(());
         },
     );
 
-    let oninput = use_callback(input.clone(), |_, input| {
+    let oninput = use_callback(in_dispatch.clone(), |_, input| {
         input.dispatch(BInputAction::Validate);
     });
 
     let toggle_key = use_callback(
-        (input.clone(), keyboard.clone()),
-        |key: IString, (input, keyboard)| {
+        (in_dispatch.clone(), kb_dispatch),
+        |key: IString, (input, kb)| {
             input.dispatch(BInputAction::Focus);
-            keyboard.dispatch(BKeyboardAction::Toggle(key));
+            kb.dispatch(BKeyboardAction::Toggle(key));
         },
     );
 
-    let dispatch_action = use_callback(input.clone(), |action, input| {
+    let dispatch_action = use_callback(in_dispatch.clone(), |action, input| {
         input.dispatch(BInputAction::Focus);
         input.dispatch(action);
     });
 
-    let onselectionchange = use_callback(input.clone(), |_, input| {
+    let onselectionchange = use_callback(in_dispatch, |_, input| {
         input.dispatch(BInputAction::UpdateSelection);
     });
 
