@@ -7,7 +7,6 @@ use crate::cmp::Button;
 use crate::cmp::translator::BrailleDot;
 use crate::state::BInputAction;
 
-
 #[autoprops]
 #[component]
 pub fn BrailleKeyboard(
@@ -15,6 +14,7 @@ pub fn BrailleKeyboard(
     toggle_key: Callback<IString>,
     dispatch_action: Callback<BInputAction>,
     resolve_chord: Callback<()>,
+    visible: bool,
 ) -> Html {
     let keyboard = [
         ("󰭜", BInputAction::Delete(-1)),
@@ -36,10 +36,25 @@ pub fn BrailleKeyboard(
         Callback::from(move |()| dispatch_action.emit(action.clone()))
     };
 
+    let onmousedown = Callback::from(|e: MouseEvent| e.prevent_default());
+
+    let class = classes!(
+        if visible { "flex" } else { "hidden lg:flex" },
+        "row-span-2",
+        "items-center",
+        "justify-center",
+        "gap-4",
+        "bottom-0",
+        "inset-x-0",
+        "fixed",
+        "lg:static",
+        "py-2",
+        "bg-background/60",
+        "backdrop-blur",
+    );
+
     html! {
-        <div
-            class="row-span-2 flex items-center justify-center gap-4 fixed bottom-0 inset-x-0 lg:static py-2 bg-background/60 backdrop-blur"
-        >
+        <div {class} {onmousedown}>
             <div
                 class="grid grid-flow-col grid-rows-3 grid-cols-2 place-items-center gap-2"
             >

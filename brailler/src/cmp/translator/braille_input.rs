@@ -1,4 +1,3 @@
-use gloo::events::EventListener;
 use implicit_clone::unsync::IString;
 use wasm_bindgen::UnwrapThrowExt;
 use web_sys::HtmlElement;
@@ -6,17 +5,18 @@ use yew::prelude::*;
 use yew_autoprops::autoprops;
 
 use crate::cmp::Badge;
-use crate::core::node::{focus, textarea_from};
+use crate::core::node::focus;
 
 #[autoprops]
 #[component]
 pub fn BrailleInput(
     node_ref: NodeRef,
     onblur: Callback<FocusEvent>,
+    onfocus: Callback<FocusEvent>,
     oninput: Callback<InputEvent>,
     onkeydown: Callback<KeyboardEvent>,
     onkeyup: Callback<KeyboardEvent>,
-    onselectionchange: Callback<()>,
+    onselectionchange: Callback<Event>,
     value: IString,
     max_char_count: usize,
     error: bool,
@@ -24,16 +24,6 @@ pub fn BrailleInput(
     use_effect_with(node_ref.clone(), |node_ref| {
         let element = node_ref.cast::<HtmlElement>().unwrap_throw();
         focus(&element);
-    });
-
-    use_effect_with(node_ref.clone(), move |node_ref| {
-        let textarea = textarea_from(node_ref);
-        let listener =
-            EventListener::new(&textarea, "selectionchange", move |_| {
-                onselectionchange.emit(());
-            });
-
-        move || drop(listener)
     });
 
     let class = classes!(
@@ -67,6 +57,8 @@ pub fn BrailleInput(
                 inputmode="none"
                 {class}
                 {onblur}
+                {onfocus}
+                {onselectionchange}
                 {oninput}
                 {onkeydown}
                 {onkeyup}

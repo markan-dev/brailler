@@ -1,3 +1,4 @@
+use std::ops::Range;
 use std::rc::Rc;
 
 use braille_parser::braille_char;
@@ -7,6 +8,7 @@ use yew::prelude::*;
 
 use crate::config::MAX_CHAR_COUNT;
 use crate::core::node::{
+    focus,
     selection_end,
     selection_start,
     set_caret_pos,
@@ -86,21 +88,40 @@ pub enum BInputAction {
     Delete(i32),
     MoveCaret(i32),
     Validate,
+    Focus,
+    UpdateSelection,
 }
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct BrailleInputState {
     value: IString,
+    selection: Range<usize>,
     node_ref: NodeRef,
 }
 
 impl BrailleInputState {
-    pub const fn new(value: IString, node_ref: NodeRef) -> Self {
-        Self { value, node_ref }
+    #[must_use]
+    pub fn new(value: IString) -> Self {
+        Self {
+            value,
+            selection: 0..0,
+            node_ref: NodeRef::default(),
+        }
     }
 
+    #[must_use]
     pub fn value(&self) -> IString {
         self.value.clone()
+    }
+
+    #[must_use]
+    pub fn selection(&self) -> Range<usize> {
+        self.selection.clone()
+    }
+
+    #[must_use]
+    pub fn node_ref(&self) -> NodeRef {
+        self.node_ref.clone()
     }
 }
 
@@ -114,11 +135,18 @@ impl Reducible for BrailleInputState {
             BInputAction::Delete(offset) => delete(&textarea, offset),
             BInputAction::MoveCaret(offset) => move_caret(&textarea, offset),
             BInputAction::Validate => validate(&textarea),
+            BInputAction::Focus => focus(&textarea),
+            BInputAction::UpdateSelection => (),
         }
+
+        let start = selection_start(&textarea);
+        let end = selection_end(&textarea);
         let new = Self {
-            node_ref: self.node_ref.clone(),
             value: textarea.value().into(),
+            selection: start as usize..end as usize,
+            node_ref: self.node_ref(),
         };
+
         Rc::new(new)
     }
 }

@@ -1,8 +1,6 @@
 use std::rc::Rc;
 
 use implicit_clone::unsync::{IArray, IString};
-use wasm_bindgen::UnwrapThrowExt;
-use web_sys::HtmlElement;
 use yew::prelude::*;
 use yew_hooks::use_local_storage;
 
@@ -14,13 +12,7 @@ use crate::cmp::translator::{
 };
 use crate::cmp::use_notation;
 use crate::config::{IGNORED_KEYS, INVALID_KEYS, MAX_CHAR_COUNT};
-use crate::core::node::{
-    focus,
-    selection_end,
-    selection_start,
-    super_pressed,
-    textarea_from,
-};
+use crate::core::node::super_pressed;
 use crate::state::{
     BInputAction,
     BKeyboardAction,
@@ -31,43 +23,40 @@ use crate::state::{
 #[component]
 pub fn Translator() -> Html {
     let input_storage = use_local_storage::<String>("input".to_string());
-    let input_ref = use_node_ref();
     let input = {
         let initial = (*input_storage).clone().unwrap_or_default().into();
-        let node_ref = input_ref.clone();
-        use_reducer_eq(|| BrailleInputState::new(initial, node_ref))
+        use_reducer_eq(|| BrailleInputState::new(initial))
     };
-    let input_selection = use_state_eq(|| 0..0);
-
-    let notation = use_notation().unwrap();
-    let invalid_key = use_state(IString::default);
-    let keyboard = use_reducer_eq(BrailleKeyboardState::default);
 
     use_effect_with(input.value(), move |value| {
         input_storage.set(value.to_string());
     });
 
+    let notation = use_notation().unwrap();
+    let keyboard = use_reducer_eq(BrailleKeyboardState::default);
+
     let output = use_memo((input.value(), *notation), |(input, notation)| {
         notation.parse(input).map(Rc::from).collect::<IArray<_>>()
     });
 
+    let onfocus = use_callback(keyboard.clone(), |_, keyboard| {
+        keyboard.dispatch(BKeyboardAction::SetVisible(true));
+    });
+
     let onblur = use_callback(
-        (
-            input_selection.clone(),
-            invalid_key.clone(),
-            keyboard.clone(),
-        ),
-        |_, (input_selection, invalid_key, keyboard)| {
-            invalid_key.set("".into());
-            input_selection.set(0..0);
-            keyboard.dispatch(BKeyboardAction::Reset);
+        (input.clone(), keyboard.clone()),
+        |_, (input, keyboard)| {
+            keyboard.dispatch(BKeyboardAction::SetInvalidKey("".into()));
+            keyboard.dispatch(BKeyboardAction::SetVisible(false));
+            keyboard.dispatch(BKeyboardAction::ResetAllKeys);
+            input.dispatch(BInputAction::UpdateSelection);
         },
     );
 
     let onkeydown = use_callback(
-        (keyboard.clone(), invalid_key.clone()),
-        move |event: KeyboardEvent, (keyboard, invalid_key)| {
-            invalid_key.set("".into());
+        keyboard.clone(),
+        move |event: KeyboardEvent, keyboard| {
+            keyboard.dispatch(BKeyboardAction::SetInvalidKey("".into()));
 
             let key = event.key();
             if !super_pressed(&event) {
@@ -76,7 +65,8 @@ pub fn Translator() -> Html {
                 }
                 keyboard.dispatch(BKeyboardAction::Press(key.clone().into()));
                 if INVALID_KEYS.contains(&key.as_str()) {
-                    invalid_key.set(key.into());
+                    keyboard
+                        .dispatch(BKeyboardAction::SetInvalidKey(key.into()));
                 }
             }
         },
@@ -87,7 +77,7 @@ pub fn Translator() -> Html {
         |(), (keyboard, input)| {
             if let Some(ch) = keyboard.resolve_chord() {
                 input.dispatch(BInputAction::Insert(ch.to_string().into()));
-                keyboard.dispatch(BKeyboardAction::Reset);
+                keyboard.dispatch(BKeyboardAction::ResetAllKeys);
             }
         },
     );
@@ -106,32 +96,21 @@ pub fn Translator() -> Html {
     });
 
     let toggle_key = use_callback(
-        (input_ref.clone(), keyboard.clone()),
-        |key: IString, (input_ref, keyboard)| {
-            let elem = input_ref.cast::<HtmlElement>().unwrap_throw();
-            focus(&elem);
+        (input.clone(), keyboard.clone()),
+        |key: IString, (input, keyboard)| {
+            input.dispatch(BInputAction::Focus);
             keyboard.dispatch(BKeyboardAction::Toggle(key));
         },
     );
 
-    let dispatch_action = use_callback(
-        (input_ref.clone(), input.clone()),
-        |action, (input_ref, input)| {
-            let elem = input_ref.cast::<HtmlElement>().unwrap_throw();
-            focus(&elem);
-            input.dispatch(action);
-        },
-    );
+    let dispatch_action = use_callback(input.clone(), |action, input| {
+        input.dispatch(BInputAction::Focus);
+        input.dispatch(action);
+    });
 
-    let onselectionchange = use_callback(
-        (input_ref.clone(), input_selection.clone()),
-        |(), (input_ref, input_selection)| {
-            let textarea = textarea_from(input_ref);
-            let start = selection_start(&textarea);
-            let end = selection_end(&textarea);
-            input_selection.set(start as usize..end as usize);
-        },
-    );
+    let onselectionchange = use_callback(input.clone(), |_, input| {
+        input.dispatch(BInputAction::UpdateSelection);
+    });
 
     html! {
         <div
@@ -143,23 +122,22 @@ pub fn Translator() -> Html {
                 {onselectionchange}
                 {onkeyup}
                 {oninput}
-                node_ref={&input_ref}
+                {onfocus}
+                node_ref={input.node_ref()}
                 value={input.value()}
                 max_char_count={MAX_CHAR_COUNT}
-                error={!invalid_key.is_empty()}
+                error={keyboard.is_error()}
             />
             <BrailleKeyboard
                 {toggle_key}
                 {dispatch_action}
                 {resolve_chord}
+                visible={keyboard.visible()}
                 keys={keyboard.pressed_keys()}
             />
-            <BraillePreview
-                tokens={&*output}
-                selection={(*input_selection).clone()}
-            />
+            <BraillePreview tokens={&*output} selection={input.selection()} />
             <TranslatorStatusBar
-                invalid_key={&*invalid_key}
+                invalid_key={keyboard.invalid_key()}
                 pressed_key_count={keyboard.pressed_key_count()}
             />
         </div>
