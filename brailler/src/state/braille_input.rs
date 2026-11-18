@@ -8,7 +8,6 @@ use yew::prelude::*;
 
 use crate::config::MAX_CHAR_COUNT;
 use crate::core::node::{
-    focus,
     selection_end,
     selection_start,
     set_caret_pos,
@@ -88,7 +87,6 @@ pub enum BInputAction {
     Delete(i32),
     MoveCaret(i32),
     Validate,
-    Focus,
     UpdateSelection,
     RemoveSelection,
 }
@@ -132,25 +130,24 @@ impl Reducible for BrailleInputState {
     fn reduce(self: Rc<Self>, action: Self::Action) -> Rc<Self> {
         let textarea = textarea_from(&self.node_ref);
         match action {
-            BInputAction::Insert(text) => insert(&textarea, &text),
+            BInputAction::Insert(ref text) => insert(&textarea, text),
             BInputAction::Delete(offset) => delete(&textarea, offset),
             BInputAction::MoveCaret(offset) => move_caret(&textarea, offset),
             BInputAction::Validate => validate(&textarea),
-            BInputAction::Focus => focus(&textarea),
-            BInputAction::UpdateSelection => (),
-            BInputAction::RemoveSelection => {
-                return Rc::new(Self {
-                    selection: 0..0,
-                    ..(*self).clone()
-                });
-            }
+            _ => (),
         }
 
-        let start = selection_start(&textarea);
-        let end = selection_end(&textarea);
+        let selection = if action == BInputAction::RemoveSelection {
+            0..0
+        } else {
+            let start = selection_start(&textarea);
+            let end = selection_end(&textarea);
+            start as usize..end as usize
+        };
+
         let new = Self {
             value: textarea.value().into(),
-            selection: start as usize..end as usize,
+            selection,
             node_ref: self.node_ref(),
         };
 

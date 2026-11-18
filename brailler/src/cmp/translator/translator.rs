@@ -95,16 +95,11 @@ pub fn Translator() -> Html {
         input.dispatch(BInputAction::Validate);
     });
 
-    let toggle_key = use_callback(
-        (in_dispatch.clone(), kb_dispatch),
-        |key: IString, (input, kb)| {
-            input.dispatch(BInputAction::Focus);
-            kb.dispatch(BKeyboardAction::Toggle(key));
-        },
-    );
+    let toggle_key = use_callback(kb_dispatch, |key: IString, kb| {
+        kb.dispatch(BKeyboardAction::Toggle(key));
+    });
 
     let dispatch_action = use_callback(in_dispatch.clone(), |action, input| {
-        input.dispatch(BInputAction::Focus);
         input.dispatch(action);
     });
 
