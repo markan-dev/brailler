@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-use std::iter::repeat;
 use std::rc::Rc;
 
 use braille_parser::braille_char::{self, BRAILLE_DOT_COUNT};
@@ -22,11 +20,19 @@ impl Key {
     }
 }
 
+#[must_use]
+fn key_index(key: &str) -> Option<usize> {
+    BRAILLE_KEY_NAMES
+        .into_iter()
+        .enumerate()
+        .find_map(|(i, name)| (name == key).then_some(i))
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum BKeyboardAction {
     Press(IString, bool),
     Release(IString),
-    Toggle(IString),
+    ToggleDot(usize),
     ResetAllKeys,
     Focus,
     Blur,
@@ -34,7 +40,7 @@ pub enum BKeyboardAction {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BrailleKeyboardState {
-    map: HashMap<&'static str, Key>,
+    keys: [Key; BRAILLE_DOT_COUNT],
     visible: bool,
     invalid_key: IString,
 }
@@ -49,7 +55,7 @@ impl Reducible for BrailleKeyboardState {
                 .with_invalid_key(if invalid { key.clone() } else { "".into() })
                 .with_key(&key, Key::Pressed),
             BKeyboardAction::Release(key) => new.with_key(&key, Key::Released),
-            BKeyboardAction::Toggle(key) => new.toggle(&key),
+            BKeyboardAction::ToggleDot(index) => new.toggle_dot(index),
             BKeyboardAction::ResetAllKeys => new.reset_all_keys(),
             BKeyboardAction::Focus => new.with_visible(true),
             BKeyboardAction::Blur => new.with_visible(false),
@@ -59,12 +65,8 @@ impl Reducible for BrailleKeyboardState {
 }
 impl Default for BrailleKeyboardState {
     fn default() -> Self {
-        let map = BRAILLE_KEY_NAMES
-            .into_iter()
-            .zip(repeat(Key::Reset))
-            .collect();
         Self {
-            map,
+            keys: [Key::Reset; _],
             visible: false,
             invalid_key: "".into(),
         }
@@ -74,8 +76,8 @@ impl Default for BrailleKeyboardState {
 impl BrailleKeyboardState {
     #[must_use]
     fn with_key(mut self, key: &str, state: Key) -> Self {
-        if let Some(key) = BRAILLE_KEY_NAMES.into_iter().find(|n| *n == key) {
-            self.map.insert(key, state);
+        if let Some(i) = key_index(key) {
+            self.keys[i] = state;
         }
         self
     }
@@ -94,21 +96,21 @@ impl BrailleKeyboardState {
     }
 
     #[must_use]
-    fn toggle(self, key: &str) -> Self {
-        let state = if self.map[key].was_pressed() {
+    fn toggle_dot(mut self, index: usize) -> Self {
+        self.keys[index] = if self.keys[index].was_pressed() {
             Key::Reset
         } else {
             Key::Released
         };
-        self.with_key(key, state)
+        self
     }
 
     #[must_use]
-    fn reset_all_keys(mut self) -> Self {
-        for key in BRAILLE_KEY_NAMES {
-            self.map.insert(key, Key::Reset);
+    fn reset_all_keys(self) -> Self {
+        Self {
+            keys: [Key::Reset; _],
+            ..self
         }
-        self
     }
 
     #[must_use]
@@ -127,22 +129,22 @@ impl BrailleKeyboardState {
     }
 
     #[must_use]
-    pub fn pressed_keys(&self) -> [(IString, bool); BRAILLE_DOT_COUNT] {
-        BRAILLE_KEY_NAMES.map(|key| (key.into(), self.map[key].was_pressed()))
+    pub fn pressed_keys(&self) -> [bool; BRAILLE_DOT_COUNT] {
+        self.keys.map(Key::was_pressed)
     }
 
     #[must_use]
     pub fn pressed_key_count(&self) -> usize {
-        self.map.values().filter(|v| v.was_pressed()).count()
+        self.keys.iter().filter(|v| v.was_pressed()).count()
     }
 
     #[must_use]
     pub fn resolve_chord(&self) -> Option<char> {
-        let pressed = self.map.values().any(|s| s == &Key::Pressed);
-        let released = self.map.values().any(|s| s == &Key::Released);
+        let pressed = self.keys.iter().any(|s| s == &Key::Pressed);
+        let released = self.keys.iter().any(|s| s == &Key::Released);
 
         (!pressed && released).then(|| {
-            let dots = BRAILLE_KEY_NAMES.map(|key| self.map[key].was_pressed());
+            let dots = self.pressed_keys();
             braille_char::from_dots(dots)
         })
     }
