@@ -7,7 +7,7 @@ use yew_router::prelude::*;
 use crate::cmp::{BtnColor, BtnSize, Button, MobileNav, Nav};
 use crate::core::Route;
 
-pub static HEADER_LINKS: [Route; 2] = [Route::Home, Route::NotFound];
+pub static HEADER_LINKS: [Route; 1] = [Route::Home];
 pub const LOGO_PATH: &str = "assets/images/favicon.png";
 
 #[autoprops]
