@@ -34,7 +34,7 @@ pub fn Header() -> Html {
                         <img src={LOGO_PATH} class="h-8" />
                     </Link<Route>>
                 </div>
-                <Nav links={links.clone()} />
+                <Nav links={&links} />
                 <div class="flex justify-end gap-3">
                     <Button
                         size={BtnSize::Square}
