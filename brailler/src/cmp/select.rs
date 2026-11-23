@@ -27,7 +27,7 @@ where
         + 'static,
 {
     let class = tw_merge!(
-        "px-2",
+        "px-3",
         "h-10",
         "bg-secondary",
         "rounded-lg",
