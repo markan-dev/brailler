@@ -1,6 +1,7 @@
 use yew::prelude::*;
-use crate::cmp::Button;
 use yew_router::prelude::*;
+
+use crate::cmp::Button;
 
 #[component]
 pub fn NotFound() -> Html {

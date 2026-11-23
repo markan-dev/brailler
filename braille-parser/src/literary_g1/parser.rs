@@ -35,7 +35,7 @@ impl Iterator for LiteraryG1Parser<'_> {
                 self.next()
             }
             (_, '⠶') => {
-                self.paren_open = !self.paren_open;
+                self.paren_open.toggle();
                 let ch = if self.paren_open { "(" } else { ")" };
                 let value = TValue::Text(ch.into(), self.style);
                 Some(Token::new(i, value))

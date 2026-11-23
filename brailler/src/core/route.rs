@@ -5,7 +5,7 @@ use yew_router::Routable;
 #[derive(Clone, Copy, Routable, PartialEq, ImplicitClone, Display)]
 pub enum Route {
     #[at("/")]
-    #[strum(serialize = "HOME")]
+    #[strum(serialize = "Home")]
     Home,
     #[not_found]
     #[at("/404")]

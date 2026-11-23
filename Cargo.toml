@@ -34,6 +34,7 @@ cast_sign_loss = "allow"
 complexity = { level = "warn", priority = -1 }
 correctness = { level = "deny", priority = -1 }
 derive_partial_eq_without_eq = "allow"
+expl_impl_clone_on_copy = "allow"
 future_not_send = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"

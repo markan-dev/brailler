@@ -1,31 +1,26 @@
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
-use yew_hooks::use_theme;
+use yew_hooks::{use_bool_toggle, use_theme};
 use yew_router::prelude::*;
 
-use crate::cmp::{InlineButton, MobileNav, Nav};
+use crate::cmp::{BtnColor, BtnSize, Button, MobileNav, Nav};
 use crate::core::Route;
 
-pub static HEADER_LINKS: [Route; 1] = [Route::Home];
+pub static HEADER_LINKS: [Route; 2] = [Route::Home, Route::NotFound];
 pub const LOGO_PATH: &str = "assets/images/favicon.png";
 
 #[autoprops]
 #[component]
 pub fn Header() -> Html {
-    let mobile_open = use_state(|| false);
-    let theme = use_theme("theme".to_string());
     let links = HEADER_LINKS.into_iter().collect::<IArray<_>>();
+    let mobile_open = use_bool_toggle(false);
+    let theme = use_theme("theme".to_string());
 
-    let toggle_mobile = {
-        let mobile_open = mobile_open.clone();
-        Callback::from(move |()| mobile_open.set(!*mobile_open))
-    };
-
-    let toggle_theme = {
-        let theme = theme.clone();
-        Callback::from(move |()| theme.toggle())
-    };
+    let toggle_mobile = use_callback(mobile_open.clone(), |(), mobile_open| {
+        mobile_open.toggle();
+    });
+    let toggle_theme = use_callback(theme.clone(), |(), theme| theme.toggle());
 
     html! {
         <header
@@ -41,18 +36,22 @@ pub fn Header() -> Html {
                 </div>
                 <Nav links={links.clone()} />
                 <div class="flex justify-end gap-3">
-                    <InlineButton
-                        class="size-9 text-3xl"
+                    <Button
+                        size={BtnSize::Square}
+                        color={BtnColor::Transparent}
+                        class="text-3xl"
                         onclick={toggle_theme}
                     >
                         { if theme.is_dark() { "" } else { "" } }
-                    </InlineButton>
-                    <InlineButton
-                        class="size-9 text-3xl md:hidden"
+                    </Button>
+                    <Button
+                        size={BtnSize::Square}
+                        color={BtnColor::Transparent}
+                        class="text-3xl md:hidden"
                         onclick={&toggle_mobile}
                     >
                         { if *mobile_open { "" } else { "󰍜" } }
-                    </InlineButton>
+                    </Button>
                 </div>
             </div>
             if *mobile_open {

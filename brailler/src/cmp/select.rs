@@ -28,7 +28,7 @@ where
 {
     let class = tw_merge!(
         "px-2",
-        "py-1",
+        "h-10",
         "bg-secondary",
         "rounded-lg",
         "border",
