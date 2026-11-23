@@ -27,7 +27,7 @@ pub enum BtnSize {
 pub enum BtnColor {
     #[tw(
         default,
-        class = "bg-primary text-background border-primary hover:bg-primary/90 shadow"
+        class = "bg-primary text-background border-primary hover:bg-primary/90 focus:bg-primary/90 shadow"
     )]
     Primary,
     #[tw(
