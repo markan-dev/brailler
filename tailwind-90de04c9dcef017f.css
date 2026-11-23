@@ -19,7 +19,6 @@
     --text-3xl--line-height: calc(2.25 / 1.875);
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
-    --font-weight-semibold: 600;
     --radius-lg: 0.5rem;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
@@ -246,16 +245,18 @@
   .hidden {
     display: none;
   }
-  .size-9 {
-    width: calc(var(--spacing) * 9);
-    height: calc(var(--spacing) * 9);
-  }
   .size-10 {
     width: calc(var(--spacing) * 10);
     height: calc(var(--spacing) * 10);
   }
   .h-8 {
     height: calc(var(--spacing) * 8);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
   }
   .h-16 {
     height: calc(var(--spacing) * 16);
@@ -361,8 +362,8 @@
   .border-primary {
     border-color: hsl(var(--primary));
   }
-  .bg-background {
-    background-color: hsl(var(--background));
+  .border-transparent {
+    border-color: transparent;
   }
   .bg-background\/60 {
     background-color: hsl(var(--background));
@@ -438,10 +439,6 @@
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
-  .font-semibold {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
-  }
   .whitespace-pre-wrap {
     white-space: pre-wrap;
   }
@@ -450,9 +447,6 @@
   }
   .text-danger {
     color: hsl(var(--danger));
-  }
-  .text-foreground {
-    color: hsl(var(--foreground));
   }
   .text-foreground\/60 {
     color: hsl(var(--foreground));
@@ -492,9 +486,6 @@
         background-color: color-mix(in oklab, hsl(var(--muted)) 60%, transparent);
       }
     }
-    .hover\:bg-primary:hover {
-      background-color: hsl(var(--primary));
-    }
     .hover\:bg-primary\/90:hover {
       background-color: hsl(var(--primary));
     }
@@ -502,12 +493,6 @@
       .hover\:bg-primary\/90:hover {
         background-color: color-mix(in oklab, hsl(var(--primary)) 90%, transparent);
       }
-    }
-    .hover\:bg-secondary:hover {
-      background-color: hsl(var(--secondary));
-    }
-    .hover\:text-background:hover {
-      color: hsl(var(--background));
     }
     .hover\:underline:hover {
       text-decoration-line: underline;
@@ -637,10 +622,6 @@
   inherits: false;
   initial-value: solid;
 }
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
 @property --tw-shadow {
   syntax: "*";
   inherits: false;
@@ -746,7 +727,6 @@
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
-      --tw-font-weight: initial;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
       --tw-shadow-alpha: 100%;
