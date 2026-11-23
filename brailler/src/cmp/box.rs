@@ -9,7 +9,7 @@ pub fn Box(
     #[prop_or_default] class: Classes,
 ) -> Html {
     let class = tw_merge!(
-        "px-2",
+        "px-3",
         "py-1",
         "bg-secondary",
         "rounded-lg",
