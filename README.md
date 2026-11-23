@@ -31,9 +31,10 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 
 - **Real-time translation**
 - **Multiple notations:**
-  - literal
-  - mathematical
-  - chemical
+  - literal (1st grade)
+  - literal (2nd grade) (not implemented)
+  - mathematical (not implemented)
+  - chemical (not implemented)
 - **Miss-click alerts**
 - **Input dot-grid display**
 - **Offline functionality**
