@@ -21,9 +21,8 @@ pub fn MobileNav(links: IArray<Route>, toggle_mobile: Callback<()>) -> Html
                                 size={BtnSize::Wide}
                                 class="text-2xl"
                                 onclick={&toggle_mobile}
-                            >
-                                { route.to_string() }
-                            </Button>
+                                value={route.to_string()}
+                            />
                         </Link<Route>>
                     </li>
                 }

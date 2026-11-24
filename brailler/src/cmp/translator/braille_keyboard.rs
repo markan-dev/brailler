@@ -39,7 +39,7 @@ pub fn BrailleKeyboard(
     let onmousedown = Callback::from(|e: MouseEvent| e.prevent_default());
 
     let class = classes!(
-        if visible { "flex" } else { "hidden lg:flex" },
+        if visible { "flex" } else { "hidden" },
         "row-span-2",
         "items-center",
         "justify-center",
@@ -48,6 +48,8 @@ pub fn BrailleKeyboard(
         "inset-x-0",
         "fixed",
         "lg:static",
+        "lg:flex",
+        "lg:pointer-events-none",
         "py-2",
         "bg-background/60",
         "backdrop-blur",
@@ -59,17 +61,28 @@ pub fn BrailleKeyboard(
                 class="grid grid-flow-col grid-rows-3 grid-cols-2 place-items-center gap-2"
             >
                 for (i, pressed) in keys.iter().enumerate() {
-                    <BrailleDot id={i + 1} key={BRAILLE_KEY_NAMES[i]} name={BRAILLE_KEY_NAMES[i]} {pressed} onclick={mk_toggle(i)} />
+                    <BrailleDot
+                        {pressed}
+                        id={i + 1}
+                        key={BRAILLE_KEY_NAMES[i]}
+                        onclick={mk_toggle(i)}
+                    />
                 }
             </div>
-            <Button no_focus=true onclick={resolve_chord} class="lg:hidden size-10 text-2xl">
-                { "" }
-            </Button>
+            <Button
+                no_focus=true
+                value=""
+                onclick={resolve_chord}
+                class="lg:hidden size-10 text-2xl"
+            />
             <div class="lg:hidden grid grid-cols-2 grid-rows-3 auto-cols-10 auto-rows-10 gap-2">
                 for (value, action) in keyboard {
-                    <Button no_focus=true class="text-2xl size-10" onclick={mk_dispatcher(action)}>
-                        { value }
-                    </Button>
+                    <Button
+                        {value}
+                        no_focus=true
+                        class="text-2xl size-10"
+                        onclick={mk_dispatcher(action)}
+                    />
                 }
             </div>
         </div>

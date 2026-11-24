@@ -28,9 +28,9 @@ pub fn BrailleInput(
 
     let class = classes!(
         if error {
-            "border-danger"
+            "border-danger outline-danger/60"
         } else {
-            "border-muted focus:border-primary focus:border-primary"
+            "border-muted focus-visible:border-primary"
         },
         "text-2xl",
         "lg:text-3xl",
@@ -42,10 +42,8 @@ pub fn BrailleInput(
         "rounded-lg",
         "shadow",
         "border",
-        "focus:outline-none",
         "relative",
-        "h-full",
-        "w-full",
+        "size-full",
     );
 
     let char_count = format!("{}/{}", value.chars().count(), max_char_count);

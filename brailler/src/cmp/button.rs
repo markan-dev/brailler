@@ -6,7 +6,7 @@ use yew_autoprops::autoprops;
 
 #[derive(TwClass)]
 #[tw(
-    class = "cursor-pointer select-none focus:outline-none flex items-center justify-center rounded-lg text-lg border"
+    class = "cursor-pointer select-none rounded-lg border focus-visible:border-primary"
 )]
 struct BtnStyle {
     size: BtnSize,
@@ -27,7 +27,7 @@ pub enum BtnSize {
 pub enum BtnColor {
     #[tw(
         default,
-        class = "bg-primary text-background border-primary hover:bg-primary/90 focus:bg-primary/90 shadow"
+        class = "bg-primary text-background border-primary hover:bg-primary/90 shadow"
     )]
     Primary,
     #[tw(
@@ -43,7 +43,7 @@ pub enum BtnColor {
 #[autoprops]
 #[component]
 pub fn Button(
-    #[prop_or_default] children: Html,
+    #[prop_or_default] value: IString,
     #[prop_or(BtnSize::Default)] size: &BtnSize,
     #[prop_or(BtnColor::Primary)] color: &BtnColor,
     #[prop_or_default] class: Classes,
@@ -62,8 +62,14 @@ pub fn Button(
         .with_class(class.to_string());
 
     html! {
-        <button {class} {title} {tabindex} {onmousedown} {onclick}>
-            { children }
-        </button>
+        <input
+            type="button"
+            {class}
+            {value}
+            {title}
+            {tabindex}
+            {onmousedown}
+            {onclick}
+        />
     }
 }

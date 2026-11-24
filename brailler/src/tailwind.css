@@ -38,7 +38,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-foreground font-[JetBrainsMono] selection:bg-primary selection:text-background;
+    @apply bg-background text-foreground font-[JetBrainsMono] selection:bg-primary selection:text-background **:focus-visible:outline-2 **:focus-visible:outline-primary/60;
   }
 }
 

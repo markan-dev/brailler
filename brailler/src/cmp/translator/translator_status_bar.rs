@@ -2,7 +2,8 @@ use implicit_clone::unsync::IString;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
-use crate::cmp::{Box, Select, use_notation};
+use crate::cmp::translator::use_notation;
+use crate::cmp::{Box, Select};
 use crate::core::BrailleNotation;
 
 #[autoprops]

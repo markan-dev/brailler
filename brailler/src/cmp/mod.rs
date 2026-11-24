@@ -1,3 +1,4 @@
+pub mod layout;
 pub mod subpages;
 pub mod translator;
 
@@ -6,28 +7,14 @@ mod app;
 mod badge;
 mod r#box;
 mod button;
-mod content;
-mod footer;
-mod header;
 mod katex;
-mod mobile_nav;
-mod nav;
-mod nav_link;
-mod notation_provider;
 mod select;
-mod token_value;
+mod title;
 
 pub use anchor::*;
 pub use app::*;
 pub use badge::*;
 pub use r#box::*;
 pub use button::*;
-pub use content::*;
-pub use footer::*;
-pub use header::*;
-pub use mobile_nav::*;
-pub use nav::*;
-pub use nav_link::*;
-pub use notation_provider::*;
 pub use select::*;
-pub use token_value::*;
+pub use title::*;

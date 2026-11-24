@@ -1,8 +1,8 @@
 use yew::prelude::*;
 use yew_router::prelude::*;
 
+use crate::cmp::layout::{Content, Footer, Header};
 use crate::cmp::subpages::{Home, NotFound};
-use crate::cmp::{Content, Footer, Header};
 use crate::core::Route;
 
 fn switch(routes: Route) -> Html {

@@ -11,13 +11,16 @@ pub fn NavLink(to: Route) -> Html {
     let navigator = use_navigator().unwrap();
     let cur_route = use_route().unwrap_or_default();
 
-    let color = if to == cur_route {
-        BtnColor::Active
-    } else {
-        BtnColor::Inversed
-    };
+    let class = classes!((to == cur_route).then_some("underline"), "text-lg");
 
     let onclick = { Callback::from(move |()| navigator.push(&to)) };
 
-    html! { <Button {onclick} {color}>{ to.to_string() }</Button> }
+    html! {
+        <Button
+            {onclick}
+            {class}
+            color={BtnColor::Transparent}
+            value={to.to_string()}
+        />
+    }
 }

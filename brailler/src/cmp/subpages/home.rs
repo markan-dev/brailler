@@ -1,13 +1,13 @@
 use yew::prelude::*;
 
-use crate::cmp::NotationProvider;
-use crate::cmp::translator::Translator;
+use crate::cmp::Title;
+use crate::cmp::translator::{NotationProvider, Translator};
 
 #[component]
 pub fn Home() -> Html {
     html! {
         <NotationProvider>
-            <h1 class="text-5xl text-center pb-12">{ "Brailler" }</h1>
+            <Title text="Brailler" />
             <Translator />
         </NotationProvider>
     }

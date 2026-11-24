@@ -58,7 +58,10 @@ impl Reducible for BrailleKeyboardState {
             BKeyboardAction::ToggleDot(index) => new.toggle_dot(index),
             BKeyboardAction::ResetAllKeys => new.reset_all_keys(),
             BKeyboardAction::Focus => new.with_visible(true),
-            BKeyboardAction::Blur => new.reset_all_keys().with_visible(false),
+            BKeyboardAction::Blur => new
+                .reset_all_keys()
+                .with_invalid_key("".into())
+                .with_visible(false),
         };
         Rc::new(new)
     }

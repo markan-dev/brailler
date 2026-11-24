@@ -2,7 +2,7 @@ use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
 
-use crate::cmp::NavLink;
+use crate::cmp::layout::NavLink;
 use crate::core::Route;
 
 #[autoprops]
@@ -13,9 +13,7 @@ pub fn Nav(links: IArray<Route>) -> Html
         <nav class="hidden md:block">
             <ul class="flex justify-center gap-6">
                 for to in links {
-                    <li>
-                        <NavLink {to} />
-                    </li>
+                    <li><NavLink {to} /></li>
                 }
             </ul>
         </nav>

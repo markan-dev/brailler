@@ -9,8 +9,8 @@ use crate::cmp::translator::{
     BrailleKeyboard,
     BraillePreview,
     TranslatorStatusBar,
+    use_notation,
 };
-use crate::cmp::use_notation;
 use crate::config::{INVALID_KEYS, MAX_CHAR_COUNT, PASSTHRU_KEYS};
 use crate::core::node::super_pressed;
 use crate::state::{

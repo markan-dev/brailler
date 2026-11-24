@@ -3,7 +3,8 @@ use std::{ops::Range, rc::Rc};
 use implicit_clone::unsync::IArray;
 use yew::prelude::*;
 use yew_autoprops::autoprops;
-use crate::cmp::{Box, TokenValue};
+use crate::cmp::Box;
+use crate::cmp::translator::TokenValue;
 
 use braille_parser::token::Token;
 
