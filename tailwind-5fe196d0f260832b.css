@@ -304,8 +304,8 @@
   .grid-rows-3 {
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
-  .grid-rows-\[18rem_auto_18rem\] {
-    grid-template-rows: 18rem auto 18rem;
+  .grid-rows-\[18rem_2\.5rem_18rem\] {
+    grid-template-rows: 18rem 2.5rem 18rem;
   }
   .flex-col {
     flex-direction: column;
