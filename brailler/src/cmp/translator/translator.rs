@@ -109,7 +109,7 @@ pub fn Translator() -> Html {
 
     html! {
         <div
-            class="grid lg:grid-cols-[1fr_auto_1fr] grid-rows-[18rem_2.5rem_18rem] lg:grid-rows-[30rem_auto] gap-2"
+            class="grid lg:grid-cols-[1fr_auto_1fr] grid-rows-[18rem_auto_18rem] lg:grid-rows-[30rem_2.5rem] gap-2"
         >
             <BrailleInput
                 {onblur}
