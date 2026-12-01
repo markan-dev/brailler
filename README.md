@@ -1,20 +1,8 @@
 # Brailler
 
-<!--toc:start-->
-- [Brailler](#brailler)
-  - [Overview](#overview)
-  - [Features](#features)
-  - [Prerequisites](#prerequisites)
-  - [Using Nix](#using-nix)
-  - [Running](#running)
-    - [Development](#development)
-    - [Production](#production)
-  - [License](#license)
-<!--toc:end-->
+![showcase](examples/showcase.gif)
 
 ## Overview
-
-![showcase](examples/showcase.gif)
 
 > [!WARNING]
 > This project is currently under development.
