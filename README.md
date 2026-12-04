@@ -18,11 +18,7 @@ It allows Braille input using the `F`/`D`/`S` and `J`/`K`/`L` keys, matching the
 ## Features
 
 - **Real-time translation**
-- **Multiple notations:**
-  - literal (1st grade)
-  - literal (2nd grade) (not implemented)
-  - mathematical (not implemented)
-  - chemical (not implemented)
+- **Multiple notations**
 - **Miss-click alerts**
 - **Input dot-grid display**
 - **Offline functionality**
@@ -63,6 +59,13 @@ trunk build --release
 ```
 
 The compiled output will be in the `dist/` directory.
+
+## Roadmap
+
+- [x] literal (1st grade)
+- [ ] literal (2nd grade) (not implemented)
+- [ ] mathematical (not implemented)
+- [ ] chemical (not implemented)
 
 ## License
 
