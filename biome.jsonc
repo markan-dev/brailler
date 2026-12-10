@@ -1,6 +1,6 @@
 {
-  "parser": {
-    "tailwindDirectives": true
+  "tailwind": {
+    "stylesheet": "src/tailwind.css"
   },
   "formatter": {
     "indentStyle": "space",
