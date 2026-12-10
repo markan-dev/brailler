@@ -33,7 +33,7 @@ pub fn Header() -> Html {
                 <div class="flex justify-start col-span-2 md:col-auto">
                     <Link<Route>
                         to={Route::Home}
-                        classes="p-1 focus-visible:border-primary border border-transparent rounded-lg"
+                        classes="p-1 border border-transparent rounded-lg"
                     >
                         <img src={LOGO_PATH} class="h-8" />
                     </Link<Route>>

@@ -5,9 +5,7 @@ use yew::prelude::*;
 use yew_autoprops::autoprops;
 
 #[derive(TwClass)]
-#[tw(
-    class = "cursor-pointer select-none rounded-lg border focus-visible:border-primary"
-)]
+#[tw(class = "cursor-pointer select-none rounded-lg border")]
 struct BtnStyle {
     size: BtnSize,
     color: BtnColor,

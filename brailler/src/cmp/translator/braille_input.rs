@@ -28,9 +28,9 @@ pub fn BrailleInput(
 
     let class = classes!(
         if error {
-            "border-danger outline-danger/60"
+            "border-danger outline-danger/30"
         } else {
-            "border-muted focus-visible:border-primary"
+            "border-muted focus-visible:border-primary outline-primary/30"
         },
         "text-2xl",
         "lg:text-3xl",
